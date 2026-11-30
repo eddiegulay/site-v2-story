@@ -124,13 +124,13 @@ scene_steps=[
 scenes=story('', 2, scene_steps)
 
 TIF='https://www.nbs.go.tz/uploads/statistics/documents/en-1751295876-2024_Tanzania_in_Figure_Engl.pdf'
-facts_items=[('6,269','secondary schools across Tanzania Mainland'),
-('128,696','secondary school teachers, the people Twiga is built for'),
-('3.3<small>million</small>','students in Forms 1 to 6 who learn from them')]
+facts_items=[('128,696','secondary school teachers live a day like this'),
+('3.3<small>million</small>','students in Forms 1 to 6 learn from them'),
+('6,269','secondary schools across Tanzania Mainland')]
 facts_li=''.join(f'<li data-reveal><p class="facts__n">{n}</p><p class="facts__p">{t}</p></li>' for n,t in facts_items)
 facts=f'''
 <section class="facts" data-ch="2" data-tone="sand">
-  <h3 class="facts__k" data-reveal>Did you know?</h3>
+  <h3 class="facts__k" data-reveal>That is one teacher&rsquo;s day. <em>Now multiply it.</em></h3>
   <ul class="facts__l">{facts_li}</ul>
   <p class="facts__src" data-reveal>Tanzania Mainland, 2024, provisional. Source: Ministry of Education, Science and Technology, in NBS <a class="ul" href="{TIF}" target="_blank" rel="noopener">Tanzania in Figures 2024</a>.</p>
 </section>'''
