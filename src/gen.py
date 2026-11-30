@@ -243,9 +243,10 @@ film=f'''
     <h2 class="film__t" data-reveal>Twiga in <em>three minutes.</em></h2>
     <p class="film__p" data-reveal>The story on this page, from the classroom to the code, in one short film.</p>
   </div>
-  <figure class="film__frame">
+  <figure class="film__frame" tabindex="-1">
     <video class="film__v" controls playsinline preload="none" poster="assets/media/pitch-poster.jpg" aria-label="Twiga film, 3 minutes 4 seconds"><source media="(max-width:900px)" src="assets/media/pitch-720.mp4" type="video/mp4"><source src="assets/media/pitch-1080.mp4" type="video/mp4"></video>
-    <button class="film__play" aria-label="Play the film, 3 minutes 4 seconds"><span class="pill pill--red">Play the film&ensp;3:04</span></button>
+    <button class="film__play" aria-label="Play the film, 3 minutes 4 seconds"><span class="film__cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg>Play the film&ensp;3:04</span></button>
+    <div class="fc"><button class="fc__pp" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-pause" d="M8 5.5v13M16 5.5v13"/></svg></button><span class="fc__t">0:00</span><div class="fc__bar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="184" aria-valuenow="0"><i class="fc__buf"></i><i class="fc__fill"></i></div><span class="fc__d">3:04</span><button class="fc__sp" aria-label="Playback speed">1&times;</button><button class="fc__mute" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-snd" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="i-on" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/><path class="i-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="fc__fs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
   </figure>
 </section>'''
 

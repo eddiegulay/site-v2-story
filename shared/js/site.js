@@ -31,12 +31,40 @@
   var hv=$('.hero__video video');
   if(hv){ if(rm){hv.removeAttribute('autoplay');hv.pause()} else if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()}).observe(hv)} }
 
-  /* film: our own play button, native controls once playing, pause when scrolled away */
+  /* film: custom minimal controls (play, seek, time, speed, sound, full screen) */
   var film=$('.film'), fv=$('.film__v'), fb=$('.film__play');
   if(fv&&fb){
+    var fr=$('.film__frame'), pp=$('.fc__pp'), bar=$('.fc__bar'), fill=$('.fc__fill'), buf=$('.fc__buf'), tc=$('.fc__t'), td=$('.fc__d'), spd=$('.fc__sp'), mu=$('.fc__mute'), fsb=$('.fc__fs');
+    var RATES=[1,1.25,1.5,2], ri=0, hideT, drag=false;
     fv.controls=false;
-    fb.addEventListener('click',function(){film.classList.add('is-playing');fv.controls=true;var p=fv.play();if(p&&p.catch)p.catch(function(){})});
-    fv.addEventListener('play',function(){html.classList.add('film-on')}); fv.addEventListener('pause',function(){html.classList.remove('film-on')});
+    var fmt=function(t){t=Math.max(0,t|0);return (t/60|0)+':'+('0'+t%60).slice(-2)};
+    var play=function(){var p=fv.play();if(p&&p.catch)p.catch(function(){})};
+    var toggle=function(){fv.paused?play():fv.pause()};
+    var ui=function(){film.classList.add('ui');clearTimeout(hideT);if(!fv.paused&&!drag)hideT=setTimeout(function(){film.classList.remove('ui')},2200)};
+    var draw=function(){var d=fv.duration||1;fill.style.width=(fv.currentTime/d*100)+'%';tc.textContent=fmt(fv.currentTime);bar.setAttribute('aria-valuenow',fv.currentTime|0)};
+    var seek=function(e){var r=bar.getBoundingClientRect(),k=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));if(fv.duration){fv.currentTime=k*fv.duration;draw()}};
+    fb.addEventListener('click',function(){film.classList.add('is-playing');play();fr.focus({preventScroll:true})});
+    fv.addEventListener('click',toggle); pp.addEventListener('click',toggle);
+    fv.addEventListener('play',function(){html.classList.add('film-on');film.classList.remove('is-paused');pp.setAttribute('aria-label','Pause');ui()});
+    fv.addEventListener('pause',function(){html.classList.remove('film-on');film.classList.add('is-paused');pp.setAttribute('aria-label','Play');ui()});
+    fv.addEventListener('loadedmetadata',function(){td.textContent=fmt(fv.duration);bar.setAttribute('aria-valuemax',fv.duration|0)});
+    fv.addEventListener('timeupdate',draw);
+    fv.addEventListener('progress',function(){var b=fv.buffered;if(b.length&&fv.duration)buf.style.width=(b.end(b.length-1)/fv.duration*100)+'%'});
+    fv.addEventListener('ended',function(){film.classList.add('ui')});
+    bar.addEventListener('pointerdown',function(e){drag=true;bar.classList.add('drag');bar.setPointerCapture(e.pointerId);seek(e);ui()});
+    bar.addEventListener('pointermove',function(e){if(drag)seek(e)});
+    bar.addEventListener('pointerup',function(){drag=false;bar.classList.remove('drag');ui()});
+    spd.addEventListener('click',function(){ri=(ri+1)%RATES.length;fv.playbackRate=RATES[ri];spd.textContent=RATES[ri]+'\u00d7';ui()});
+    mu.addEventListener('click',function(){fv.muted=!fv.muted;film.classList.toggle('is-muted',fv.muted);mu.setAttribute('aria-label',fv.muted?'Unmute':'Mute');ui()});
+    fsb.addEventListener('click',function(){var d=document;
+      if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
+      else if(fr.requestFullscreen)fr.requestFullscreen(); else if(fr.webkitRequestFullscreen)fr.webkitRequestFullscreen(); else if(fv.webkitEnterFullscreen)fv.webkitEnterFullscreen()});
+    fr.addEventListener('pointermove',ui);
+    fr.addEventListener('keydown',function(e){var k=e.key;
+      if(e.target.tagName==='BUTTON'&&(k===' '||k==='Enter'))return;
+      if(k===' '||k==='k'){e.preventDefault();toggle()}
+      else if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();fv.currentTime+=k==='ArrowRight'?5:-5;draw();ui()}
+      else if(k==='m')mu.click(); else if(k==='f')fsb.click()});
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){if(!es[0].isIntersecting&&!fv.paused)fv.pause()},{threshold:.2}).observe(fv);
   }
 
