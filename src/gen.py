@@ -236,6 +236,19 @@ meeting=f'''
   <figure class="meeting__team shot">{hpic('h-team',(1600,2400),'','Twiga team members and teachers standing together in a school computer lab','90vw')}{tag('Pamoja tunajenga')}</figure>
 </section>'''
 
+film=f'''
+<section class="film" data-ch="8" data-tone="dark">
+  <div class="film__head">
+    <p class="lbl"><span class="lbl__t">The film</span></p>
+    <h2 class="film__t" data-reveal>Twiga in under <em>three minutes.</em></h2>
+    <p class="film__p" data-reveal>The story on this page, from the classroom to the code, in one short film.</p>
+  </div>
+  <figure class="film__frame">
+    <video class="film__v" controls playsinline preload="none" poster="assets/media/pitch-poster.jpg" aria-label="Twiga film, 2 minutes 48 seconds"><source media="(max-width:900px)" src="assets/media/pitch-720.mp4" type="video/mp4"><source src="assets/media/pitch-1080.mp4" type="video/mp4"></video>
+    <button class="film__play" aria-label="Play the film, 2 minutes 48 seconds"><span class="pill pill--red">Play the film&ensp;2:48</span></button>
+  </figure>
+</section>'''
+
 voice=f'''
 <section class="voice" data-ch="8" data-tone="sand">
   <figure class="voice__photo shot"><span class="voice__ph">Teacher photo, with consent</span>{tag('Teacher')}</figure>
@@ -318,7 +331,7 @@ page=f'''<!doctype html>
 <body>
 {chrome}
 <main>
-{hero}{question}{scenes}{facts}{work}{limits}{''.join(chapter(c) for c in chapters)}{meeting}{voice}{quote}
+{hero}{question}{scenes}{facts}{work}{limits}{''.join(chapter(c) for c in chapters)}{meeting}{film}{voice}{quote}
 </main>
 {footer}
 {drawer}

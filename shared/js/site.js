@@ -31,6 +31,15 @@
   var hv=$('.hero__video video');
   if(hv){ if(rm){hv.removeAttribute('autoplay');hv.pause()} else if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()}).observe(hv)} }
 
+  /* film: our own play button, native controls once playing, pause when scrolled away */
+  var film=$('.film'), fv=$('.film__v'), fb=$('.film__play');
+  if(fv&&fb){
+    fv.controls=false;
+    fb.addEventListener('click',function(){film.classList.add('is-playing');fv.controls=true;var p=fv.play();if(p&&p.catch)p.catch(function(){})});
+    fv.addEventListener('play',function(){html.classList.add('film-on')}); fv.addEventListener('pause',function(){html.classList.remove('film-on')});
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){if(!es[0].isIntersecting&&!fv.paused)fv.pause()},{threshold:.2}).observe(fv);
+  }
+
   /* film grain: pre-made noise tiles, swapped at ~12fps */
   (function(){
     var cv=$('canvas.grain'); if(!cv||!cv.getContext) return;
@@ -109,6 +118,9 @@
     gsap.to(pr,{p:1,ease:'none',onUpdate:function(){set(pr.p)},scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.8,
       onRefresh:function(){measure();set(pr.p)}}});
   })();
+
+  /* ---------- film frame opens up as it arrives ---------- */
+  gsap.fromTo('.film__frame',{scale:.9},{scale:1,ease:'none',scrollTrigger:{trigger:'.film__frame',start:'top bottom',end:'top 30%',scrub:true}});
 
   /* ---------- evidence photo: slow push-in ---------- */
   gsap.fromTo('.proof__bg img',{scale:1.18},{scale:1,ease:'none',scrollTrigger:{trigger:'.proof',start:'top bottom',end:'bottom top',scrub:true}});

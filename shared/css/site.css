@@ -221,6 +221,20 @@ html:not(.js) .story--dark,html.rm .story--dark{background:var(--ink);color:var(
 .proof__t{font:400 clamp(28px,2.7vw,42px)/1.18 var(--serif);letter-spacing:-.012em}
 .hl{color:var(--yellow)}
 
+/* ---------- FILM ---------- */
+.film{padding:20vh var(--pad) 18vh}
+.film__head{max-width:820px;margin-bottom:8vh}
+.film__t{font:400 clamp(32px,3.4vw,54px)/1.08 var(--serif);letter-spacing:-.015em}
+.film__p{margin-top:16px;font-size:18px;line-height:1.55;color:var(--fg-2);max-width:30em}
+.film__frame{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.film__v{width:100%;height:100%;object-fit:cover}
+.film__play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(20,20,18,0) 40%,rgba(20,20,18,.45));transition:opacity .5s var(--ease)}
+.film__play .pill{height:48px;padding:0 26px;font-size:13px}
+.film__play:hover .pill{background:#B8361A}
+.film.is-playing .film__play{opacity:0;pointer-events:none}
+html:not(.js) .film__play{display:none}
+html.js.film-on .wapill{opacity:0;pointer-events:none}
+
 /* ---------- A TEACHER'S VOICE ---------- */
 .voice{display:grid;grid-template-columns:5fr 6fr;gap:7vw;align-items:center;padding:20vh var(--pad)}
 .voice__photo{aspect-ratio:4/5;width:min(100%,64vh);justify-self:end;background:#D3C3A6}
@@ -300,7 +314,7 @@ html:not(.js) .hero__belief,html.rm .hero__belief{position:relative;order:2;left
 html:not(.js) .hero__belief .lbl,html.rm .hero__belief .lbl{color:var(--ink)}
 html:not(.js) .hero__bp,html.rm .hero__bp{color:var(--ink)}
 html:not(.js) [data-tone=sand],html.rm [data-tone=sand]{background:var(--sand)}
-html:not(.js) .work,html.rm .work{background:var(--ink);color:var(--cream);--fg:var(--cream);--fg-2:var(--mute-d);--rule:rgba(243,238,228,.24)}
+html:not(.js) .work,html.rm .work,html:not(.js) .film,html.rm .film{background:var(--ink);color:var(--cream);--fg:var(--cream);--fg-2:var(--mute-d);--rule:rgba(243,238,228,.24)}
 
 /* ---------- MOBILE ---------- */
 @media (max-width:900px){
@@ -323,6 +337,7 @@ html:not(.js) .work,html.rm .work{background:var(--ink);color:var(--cream);--fg:
   .facts__l{grid-template-columns:1fr;gap:7vh}
   .facts__l li{border-left:0;padding:0}
   .proof{min-height:110vh;padding:12vh 22px}
+  .film{padding:12vh 22px}
   .voice{grid-template-columns:1fr;padding:14vh 22px;gap:6vh}
   .voice__photo{justify-self:start;width:78vw}
   .col{padding:16vh 22px 12vh}
