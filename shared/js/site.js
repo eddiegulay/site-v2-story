@@ -193,9 +193,10 @@
 
   /* ---------- dark panels: arrive as a frame, open to full bleed, close to a frame ---------- */
   $$('.panel').forEach(function(p){
-    var sec=p.closest('section'), F='inset(10% 3% 10% 3%)', O='inset(0% 0% 0% 0%)';
-    gsap.fromTo(p,{clipPath:F},{clipPath:O,ease:'none',scrollTrigger:{trigger:sec,start:'top 80%',end:'top top',scrub:true}});
-    gsap.fromTo(p,{clipPath:O},{clipPath:F,ease:'none',immediateRender:false,scrollTrigger:{trigger:sec,start:'bottom bottom',end:'bottom 20%',scrub:true}});
+    var box=p.parentNode, sec=p.closest('section');
+    var F=mobile?'inset(8vh 5vw 8vh 5vw)':'inset(14vh 12vw 14vh 12vw)', O='inset(0vh 0vw 0vh 0vw)';
+    gsap.fromTo(box,{clipPath:F},{clipPath:O,ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:'top top',scrub:true}});
+    gsap.fromTo(box,{clipPath:O},{clipPath:F,ease:'none',immediateRender:false,scrollTrigger:{trigger:sec,start:'bottom bottom',end:'bottom top',scrub:true}});
   });
 
   /* ---------- meeting ring ---------- */
