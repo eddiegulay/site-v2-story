@@ -1,0 +1,7 @@
+presentation/
+shots/
+parts/
+__pycache__/
+*.pyc
+.DS_Store
+.cache/
