@@ -5,7 +5,7 @@ S=H+'/site'; A=S+'/assets'
 if os.path.exists(A): shutil.rmtree(A)
 os.makedirs(A)
 for d in ['css','js','vendor','fonts']: shutil.copytree(H+'/shared/'+d, A+'/'+d)
-os.makedirs(A+'/logos'); [shutil.copy(H+'/shared/logos/'+f, A+'/logos/') for f in ['qr-whatsapp.svg','taic-white.png','kthais-white.png','favicon.svg','meta-white.png','neon-white.png','aaltoai-white.png','tib-white.png']]
+os.makedirs(A+'/logos'); [shutil.copy(H+'/shared/logos/'+f, A+'/logos/') for f in ['qr-whatsapp.svg','favicon.svg','taic-ink.png','kthais-ink.png','meta-ink.png','neon-ink.png','aaltoai-ink.png','tib-ink.png']]
 html=open(H+'/src/page.html').read()
 os.makedirs(A+'/media')
 import re

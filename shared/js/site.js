@@ -195,8 +195,8 @@
 
   /* ---------- dark panels: the whole block arrives as a smaller frame, scales up to full bleed as one, scales back down on the way out ---------- */
   $$('.panel').forEach(function(p){
-    var box=p.parentNode, sec=p.closest('section'), k=mobile?.9:.78;
-    gsap.fromTo(box,{scale:k,transformOrigin:'50% 0%'},{scale:1,ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:'top top',scrub:true}});
+    var box=p.parentNode, sec=p.closest('section,footer'), k=mobile?.9:.78, short=function(){return sec.offsetHeight<innerHeight};
+    gsap.fromTo(box,{scale:k,transformOrigin:'50% 0%'},{scale:1,ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:function(){return short()?'bottom bottom':'top top'},scrub:true}});
     gsap.fromTo(box,{scale:1,transformOrigin:'50% 100%'},{scale:k,ease:'none',immediateRender:false,scrollTrigger:{trigger:sec,start:'bottom bottom',end:'bottom top',scrub:true}});
   });
 
@@ -227,7 +227,7 @@
       var i=act.indexOf(s); if(st.isActive){if(i<0)act.push(s)}else if(i>=0)act.splice(i,1);
       var cur=act.length?act[act.length-1].dataset.tone:''; ['dark','sand'].forEach(function(k){html.classList.toggle('tone-'+k,cur===k)})}})});
     ScrollTrigger.create({start:0,end:'max',onUpdate:function(st){html.classList.toggle('brand-off',st.scroll()>innerHeight*.6&&st.direction===1)}});
-    ScrollTrigger.create({trigger:'.foot__credit',start:'top 85%',end:'bottom top',onToggle:function(st){html.classList.toggle('at-foot',st.isActive)}});
+    ScrollTrigger.create({trigger:'.credits',start:'top 85%',end:'max',onToggle:function(st){html.classList.toggle('at-foot',st.isActive)}});
     ScrollTrigger.sort(); ScrollTrigger.refresh();
     window.addEventListener('load',function(){ScrollTrigger.refresh()});
     $$('img[loading="lazy"]').forEach(function(im){if(!im.complete)im.addEventListener('load',debRefresh,{once:true})});
