@@ -11,15 +11,8 @@ def pic(n, cls='', alt='', eager=False, sizes=None):
     return (f'<picture class="{cls}"><source type="image/webp" srcset="assets/media/{n}.webp">'
             f'<img src="assets/media/{n}.jpg" width="{w}" height="{h}" alt="{alt}" loading="{ld}" decoding="async"></picture>')
 
-def scene_pic(n, alt):
-    return (f'<picture class="scene__media"><source media="(max-width:760px)" type="image/webp" srcset="assets/media/{n}-m.webp">'
-            f'<source media="(max-width:760px)" srcset="assets/media/{n}-m.jpg"><source type="image/webp" srcset="assets/media/{n}.webp">'
-            f'<img src="assets/media/{n}.jpg" width="1600" height="900" alt="{alt}" loading="lazy" decoding="async"></picture>')
-
 def ph(kind, text):
     return f'<span class="ph" data-ph="{kind}">[{kind}: {text}]</span>'
-
-def chip(cls): return f'<i class="chip {cls}" aria-hidden="true"></i>'
 
 def wa_pill(label='Send Hi on WhatsApp'):
     return f'<a class="pill pill--red" href="{WA}" target="_blank" rel="noopener">{label}</a>'
@@ -31,64 +24,52 @@ def label(n, text=''):
     t=f'<span class="lbl__t">{text}</span>' if text else ''
     return f'<p class="lbl"><span class="lbl__n">[{n}]</span>{t}</p>'
 
+def hpic(n, widths, cls='', alt='', sizes='100vw', eager=False):
+    w,h=S[f'{n}-{widths[-1]}']; ld='eager' if eager else 'lazy'
+    ss=lambda ext: ', '.join(f'assets/media/{n}-{W}.{ext} {W}w' for W in widths)
+    return (f'<picture class="{cls}"><source type="image/webp" srcset="{ss("webp")}" sizes="{sizes}">'
+            f'<img src="assets/media/{n}-{widths[0]}.jpg" srcset="{ss("jpg")}" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" loading="{ld}" decoding="async"></picture>')
+
+def tag(t): return f'<span class="tag">{t}</span>'
+
+def ann_ring(): return '<svg class="ann" viewBox="0 0 400 400" aria-hidden="true"><circle class="viz__ring" pathLength="1" cx="200" cy="200" r="150"/><circle class="viz__dot viz__mv" cx="200" cy="50" r="8"/></svg>'
+def ann_box(): return '<svg class="ann" viewBox="0 0 400 400" aria-hidden="true"><rect class="viz__ring" pathLength="1" x="90" y="70" width="220" height="260"/><circle class="viz__dot" cx="90" cy="70" r="7"/><circle class="viz__dot" cx="310" cy="330" r="7"/></svg>'
+
 # ---------- sections ----------
 hero=f'''
 <section class="hero" id="top" data-ch="0">
-  <h1 class="hero__t" aria-label="Every teacher deserves a companion">
-    <span class="ln"><span>Every</span></span>
-    <span class="ln"><span>teacher</span></span>
-    <span class="ln"><span>deserves a</span></span>
-    <span class="ln"><span><em>companion</em></span></span>
-  </h1>
-  <p class="hero__sub">Twiga is an open-source AI teaching companion for Tanzania&rsquo;s secondary school teachers, on WhatsApp.</p>
-  <p class="hero__cue" aria-hidden="true">Scroll</p>
-  {chip('chip--tan hero__c1')}{chip('chip--slate hero__c2')}
+  <div class="hero__head">
+    <h1 class="hero__t" aria-label="Every teacher deserves a companion">
+      <span class="ln"><span><em>Every</em> teacher</span></span>
+      <span class="ln"><span>deserves a</span></span>
+      <span class="ln"><span>companion</span></span>
+    </h1>
+    <p class="hero__sub">Twiga is an open-source AI teaching companion for Tanzania&rsquo;s secondary school teachers, on WhatsApp.</p>
+  </div>
+  <div class="hero__frame"><div class="hero__img">{hpic('h-classroom',(1600,2400),'','A teacher&rsquo;s phone on a classroom desk with a Twiga chat open about map reading','92vw',True)}</div></div>
 </section>'''
 
 belief=f'''
 <section class="belief" id="ch01" data-ch="1">
-  <span class="belief__line" aria-hidden="true"></span>
-  <div class="belief__col">
+  <div class="col">
     {label('01')}
     <h2 class="belief__t" data-reveal>Teachers shape everything that comes after them.</h2>
     <p class="belief__p" data-reveal>Twiga starts from a simple belief. A skilled teacher, given the right support at the right moment, can do extraordinary things for a classroom. So we built a companion that stays beside Tanzania&rsquo;s teachers before, during and after class.</p>
   </div>
-  {pic('t-phonehands','belief__img','A teacher holding a phone with a Twiga chat open, at a computer desk')}
+</section>
+<section class="pair" data-ch="1">
+  <figure class="pair__photo shot">{hpic('h-lab',(1000,1600),'','A teacher holding a phone with a Twiga chat open, at a computer desk','(max-width:760px) 90vw, 40vw')}{ann_ring()}{tag('On WhatsApp')}</figure>
+  <div class="pair__txt"><p class="pair__t" data-reveal>Every classroom is different, and every teacher&rsquo;s day is full.</p><p class="pair__p" data-reveal>So we asked one question.</p></div>
 </section>'''
 
-collage_tiles=[('t-boardclose','c1',.35),('t-room','c2',.75),('t-books','c3',.5),('t-handbag','c4',1.0),('t-desk','c5',.6),('t-teacherlab','c6',.85),('t-boardwide','c7',.45),('t-crowd','c8',.7),('t-after','c9',1.1),('t-before','c10',.55),('t-podium','c11',.9),('t-during','c12',.3)]
-collage=f'''
-<section class="collage" data-ch="1">
-  <div class="collage__field" aria-hidden="true">
-    {''.join(pic(n,f'ctile ctile--{c}','') .replace('<picture ',f'<picture data-speed="{s}" ') for n,c,s in collage_tiles)}
-    {chip('chip--red cchip cc1')}{chip('chip--olive cchip cc2')}{chip('chip--tan cchip cc3')}{chip('chip--slate cchip cc4')}{chip('chip--olive cchip cc5')}
-  </div>
-  <div class="collage__sticky"><p class="collage__t" data-reveal>Every classroom is different, and every teacher&rsquo;s day is full.<br>So we asked one question.</p></div>
-</section>'''
-
-q_tiles=['t-books','t-boardclose','t-phonehands','t-room','t-desk','t-teacherlab','t-handbag','t-boardwide','t-crowd','t-during','t-after','t-before']
 question=f'''
 <section class="question" id="ch02" data-ch="2">
-  <div class="question__stage">
-    <div class="question__field" aria-hidden="true">
-      {''.join(pic(n,'qtile','') for n in q_tiles)}
-      {''.join(chip('qchip chip--'+c) for c in ['red','tan','olive','slate','tan','olive'])}
-    </div>
-    <div class="question__c">
-      {label('02')}
-      <h2 class="question__t">What does a teacher <em>need</em> today?</h2>
-    </div>
+  <div class="col col--c">
+    {label('02')}
+    <h2 class="question__t" data-reveal>What does a teacher <em>need</em> today?</h2>
+    <p class="question__p" data-reveal>We visited classrooms in Dar es Salaam and listened to teachers talk about their day. <em>This is what they told us.</em></p>
+    <p data-reveal><button class="pill pill--ink source__btn" aria-expanded="false" aria-controls="drawer">How we listened</button></p>
   </div>
-</section>'''
-
-source=f'''
-<section class="source" data-ch="2">
-  <div class="source__c">
-    <p class="source__t" data-reveal>We visited classrooms in Dar es Salaam and listened to teachers talk about their day <button class="pill pill--ink source__btn" aria-expanded="false" aria-controls="drawer">How we listened</button> <em>This is what they told us.</em></p>
-  </div>
-  {pic('t-teacherlab','source__img s1','')}
-  {pic('t-boardwide','source__img s2','')}
-  {chip('chip--slate source__ch1')}{chip('chip--tan source__ch2')}
 </section>'''
 
 drawer=f'''
@@ -103,37 +84,44 @@ drawer=f'''
 
 def ring_net():
     import math
-    s='<svg class="viz viz--net" viewBox="0 0 400 400" aria-hidden="true">'
+    s='<svg class="ann ann--net" viewBox="0 0 400 400" aria-hidden="true">'
     pts=[(200+150*math.cos(a),200+150*math.sin(a)) for a in [i*2*math.pi/9-math.pi/2 for i in range(9)]]
-    for x,y in pts: s+=f'<line class="viz__ln" x1="200" y1="200" x2="{x:.1f}" y2="{y:.1f}"/>'
-    for x,y in pts: s+=f'<circle class="viz__dot" cx="{x:.1f}" cy="{y:.1f}" r="7"/>'
-    s+='<circle class="viz__hub" cx="200" cy="200" r="20"/></svg>'; return s
+    for x,y in pts: s+=f'<line class="viz__ln" pathLength="1" x1="200" y1="200" x2="{x:.1f}" y2="{y:.1f}"/>'
+    for x,y in pts: s+=f'<circle class="viz__dot" cx="{x:.1f}" cy="{y:.1f}" r="6"/>'
+    s+='<circle class="viz__hub" cx="200" cy="200" r="16"/></svg>'; return s
 def ring_arc():
-    return ('<svg class="viz viz--arc" viewBox="0 0 400 400" aria-hidden="true"><circle class="viz__ring" cx="200" cy="200" r="160" pathLength="1"/>'
-            '<circle class="viz__dot viz__mv" cx="200" cy="40" r="9"/><circle class="viz__hub" cx="200" cy="200" r="20"/></svg>')
+    return ('<svg class="ann" viewBox="0 0 400 400" aria-hidden="true"><circle class="viz__ring" cx="200" cy="200" r="150" pathLength="1"/>'
+            '<circle class="viz__dot viz__mv" cx="200" cy="50" r="8"/></svg>')
 def ring_half():
-    return ('<svg class="viz viz--half" viewBox="0 0 400 400" aria-hidden="true"><path class="viz__ring" pathLength="1" d="M40 200 A160 160 0 0 1 360 200"/>'
-            '<path class="viz__ring viz__ring--dim" pathLength="1" d="M360 200 A160 160 0 0 1 40 200"/>'
-            '<circle class="viz__dot" cx="40" cy="200" r="9"/><circle class="viz__dot" cx="360" cy="200" r="9"/><circle class="viz__hub" cx="200" cy="200" r="20"/></svg>')
-def ring_row():
-    s='<svg class="viz viz--row" viewBox="0 0 520 200" aria-hidden="true">'
-    for i in range(5): s+=f'<circle class="viz__ring" pathLength="1" cx="{100+80*i}" cy="100" r="70"/>'
-    s+='<circle class="viz__hub" cx="420" cy="100" r="20"/></svg>'; return s
+    return ('<svg class="ann" viewBox="0 0 400 400" aria-hidden="true"><path class="viz__ring" pathLength="1" d="M50 200 A150 150 0 0 1 350 200"/>'
+            '<path class="viz__ring viz__ring--dim" pathLength="1" d="M350 200 A150 150 0 0 1 50 200"/>'
+            '<circle class="viz__dot" cx="50" cy="200" r="8"/><circle class="viz__dot" cx="350" cy="200" r="8"/></svg>')
 
-scenes=[('st-room','Adults seated at desks in a classroom, seen from behind',ring_net(),'One teacher, <em>a full room.</em>','Many subjects, many students, one person at the front holding it all together.',ph('STAT','average number of students per teacher')),
-('st-board','A chalkboard with a topic written on it',ring_arc(),'Often, the teacher <em>is the textbook.</em>','When there aren&rsquo;t enough books, every explanation starts at the board.',ph('STAT','textbook-to-student ratio')),
-('st-books','Hands writing in an exercise book',ring_half(),'Then come <em>the exercise books.</em>','Questions to write, work to check, feedback for every student who is trying to keep up.',ph('STAT','exercise books marked per teacher each week')),
-('st-desk','A desk with a computer monitor and notebooks',ring_row(),'And tomorrow&rsquo;s class <em>still needs preparing.</em>','The day doesn&rsquo;t end when the bell rings.',ph('STAT','hours teachers spend preparing outside class each week'))]
-stats='<section class="scenes" data-ch="2" data-tone="dark"><div class="scenes__stage">'+''.join(f'''
-  <article class="scene scene--{i}">
-    {scene_pic(n,alt)}
-    <div class="scene__shade" aria-hidden="true"></div>
-    <div class="scene__viz">{viz}</div>
-    <div class="scene__txt"><p class="scene__t">{t}</p><p class="scene__p">{p}</p>{st}</div>
-    <p class="scene__n" aria-hidden="true">0{i+1} / 04</p>
-  </article>''' for i,(n,alt,viz,t,p,st) in enumerate(scenes))+'</div></section>'
+def slide(img, ann, t, cls=''):
+    return f'<div class="slide {cls}">{img}{ann}{tag(t)}</div>'
 
-breather='<section class="breather" data-ch="2"><p data-reveal>Let&rsquo;s look closer.</p></section>'
+def story(sid, ch, steps, dark=False, split=False, cap=''):
+    tone=' data-tone="dark"' if dark else ''
+    cls='story'+(' story--dark' if dark else '')+(' story--split' if split else ' story--center')
+    slides=''.join(slide(st['img'],st['ann'],st['tag'],st.get('cls','')) for st in steps)
+    txts=''.join(f'<div class="story__txt{" story__txt--r" if (not split and i%2) else ""}">{st["txt"]}</div>' for i,st in enumerate(steps))
+    idattr=f' id="{sid}"' if sid else ''
+    return f'''
+<section class="{cls}"{idattr} data-ch="{ch}"{tone} style="--n:{len(steps)}">
+  <div class="story__stage">
+    <div class="story__txts">{txts}</div>
+    <figure class="story__frame shot">{slides}</figure>
+  </div>
+</section>'''
+
+def st_img(n, alt): return pic(n,'',alt)
+scene_steps=[
+ dict(img=st_img('st-room','Adults seated at desks in a classroom, seen from behind'),ann=ring_net(),tag='1 teacher',txt=f'<p class="story__t">One teacher, <em>a full room.</em></p><p class="story__p">Many subjects, many students, one person at the front holding it all together.</p>{ph("STAT","average number of students per teacher")}'),
+ dict(img=st_img('st-board','A chalkboard with a topic written on it'),ann=ring_arc(),tag='The board',txt=f'<p class="story__t">Often, the teacher <em>is the textbook.</em></p><p class="story__p">When there aren&rsquo;t enough books, every explanation starts at the board.</p>{ph("STAT","textbook-to-student ratio")}'),
+ dict(img=st_img('st-books','Hands writing in an exercise book'),ann=ring_half(),tag='Marking',txt=f'<p class="story__t">Then come <em>the exercise books.</em></p><p class="story__p">Questions to write, work to check, feedback for every student who is trying to keep up.</p>{ph("STAT","exercise books marked per teacher each week")}'),
+ dict(img=st_img('st-desk','A desk with a computer monitor and notebooks'),ann=ann_box(),tag='After hours',txt=f'<p class="story__t">And tomorrow&rsquo;s class <em>still needs preparing.</em></p><p class="story__p">The day doesn&rsquo;t end when the bell rings.</p>{ph("STAT","hours teachers spend preparing outside class each week")}'),
+]
+scenes=story('', 2, scene_steps)
 
 work=f'''
 <section class="work" id="ch03" data-ch="3">
@@ -144,17 +132,15 @@ work=f'''
       <p class="work__p" data-reveal>Explaining one idea three ways, reading a room, answering the question nobody planned for.</p>
       {ph('STAT','a figure that shows the range of what teachers do in a day')}
     </div>
-    <figure class="work__clip">
-      <span class="tape" aria-hidden="true"></span>
+    <figure class="work__clip shot">
       <video muted loop playsinline preload="none" poster="assets/media/c-board.jpg" data-src="assets/media/c-board.mp4" aria-label="A teacher writing on a chalkboard"></video>
-      <svg class="viz viz--clip" viewBox="0 0 400 400" aria-hidden="true"><circle class="viz__ring" pathLength="1" cx="200" cy="200" r="150"/><circle class="viz__dot" cx="50" cy="200" r="9"/><circle class="viz__dot" cx="350" cy="200" r="9"/></svg>
+      {ann_ring()}{tag('The board')}
     </figure>
   </div>
   <div class="work__row work__row--flip">
-    <figure class="work__clip">
-      <span class="tape" aria-hidden="true"></span>
+    <figure class="work__clip shot">
       <video muted loop playsinline preload="none" poster="assets/media/c-hands.jpg" data-src="assets/media/c-hands.mp4" aria-label="A hand on an open exercise book"></video>
-      <svg class="viz viz--clip" viewBox="0 0 400 400" aria-hidden="true"><circle class="viz__ring" pathLength="1" cx="200" cy="200" r="150"/><circle class="viz__ring viz__ring--in" pathLength="1" cx="200" cy="200" r="100"/></svg>
+      {ann_box()}{tag('Marking')}
     </figure>
     <div class="work__txt">
       <h2 class="work__t" data-reveal>Done while <em>stretched</em> thin.</h2>
@@ -170,74 +156,45 @@ limits_items=[('Books','Too few to <em>go round</em>','In many classrooms studen
 ('Support','Few people <em>to ask</em>','When a hard question comes up in the middle of a lesson, there is rarely anyone to turn to.','')]
 limits=f'''
 <section class="limits" id="ch04" data-ch="4">
-  <div class="limits__c">
+  <div class="col">
     {label('04')}
     <h2 class="limits__t" data-reveal>What holds teachers <em>back?</em></h2>
     <ul class="limits__l">{''.join(f"""<li data-reveal><p class="limits__k">{k}</p><p class="limits__big">{b}</p><p class="limits__p">{p}</p>{st}</li>""" for k,b,p,st in limits_items)}</ul>
   </div>
-  {pic('t-books','limits__img l1','')}{pic('t-boardclose','limits__img l2','')}
-  {chip('chip--slate limits__ch1')}{chip('chip--tan limits__ch2')}{chip('chip--red limits__ch3')}
-</section>'''
-
-practice=f'''
-<section class="practice" data-ch="4">
-  <div class="practice__col">
-    {pic('t-during','practice__img p1','A teacher pointing to a chalkboard during a lesson')}
-    {pic('t-phonehands','practice__img p2','')}
-    {pic('t-handbag','practice__img p3','')}
-    {chip('chip--olive practice__ch1')}
-  </div>
-  <div class="practice__txt">
-    <p data-reveal>Twiga is an AI teaching companion that lives inside WhatsApp, the app teachers already use, so there is nothing new to install. A teacher sends Hi and asks in English or Kiswahili. Answers come from Tanzania Institute of Education textbook content, across the full secondary curriculum, Forms 1 to 6.</p>
-    <p data-reveal><em>Here&rsquo;s how Twiga puts that into practice, through a teacher&rsquo;s day.</em></p>
+</section>
+<section class="pair pair--flip" data-ch="4">
+  <figure class="pair__photo shot">{hpic('h-chat',(1000,1600),'','A Twiga WhatsApp chat on a teacher&rsquo;s phone with a classroom game for practising word stress','(max-width:760px) 90vw, 40vw')}{ann_box()}{tag('English or Kiswahili')}</figure>
+  <div class="pair__txt">
+    <p class="pair__p" data-reveal>Twiga is an AI teaching companion that lives inside WhatsApp, the app teachers already use, so there is nothing new to install. A teacher sends Hi and asks in English or Kiswahili. Answers come from Tanzania Institute of Education textbook content, across the full secondary curriculum, Forms 1 to 6.</p>
+    <p class="pair__p" data-reveal><em>Here&rsquo;s how Twiga puts that into practice, through a teacher&rsquo;s day.</em></p>
   </div>
 </section>'''
 
 chapters=[
  dict(n='05',id='ch05',k='Before class',t='Walk into every lesson <em>ready.</em>',p='Ask about a topic, a difficult question or a new way to explain an idea, and get a clear answer grounded in the curriculum.',
-      photo='pn-before',ring='photo',chat='chat-difficult-questions-01',subj='Form 2 Civics',
+      photo='pn-before',chat='chat-difficult-questions-01',subj='Form 2 Civics',
       body='Teachers bring the questions they expect students to ask. Twiga helps them think through the answer before the lesson starts, in the language they will teach in.',
-      intro='Before class, teachers use Twiga to:',items=[('Prepare a topic','see what the TIE syllabus covers and how it fits together.'),('Anticipate questions','think through the hard ones before a student asks.'),('Find another way in','for the idea that didn&rsquo;t land last time.')],
-      col=['t-before','t-teacherlab','t-boardclose','t-phonehands']),
+      intro='Before class, teachers use Twiga to:',items=[('Prepare a topic','see what the TIE syllabus covers and how it fits together.'),('Anticipate questions','think through the hard ones before a student asks.'),('Find another way in','for the idea that didn&rsquo;t land last time.')]),
  dict(n='06',id='ch06',k='During class',t='A second pair of <em>hands.</em>',p='When a student asks something unexpected, get a quick, real-life way to explain it, in English or Kiswahili.',
-      photo='pn-during',ring='photo',chat='chat-how-not-what-02',subj='Form 1 Mathematics',
+      photo='pn-during',chat='chat-how-not-what-02',subj='Form 1 Mathematics',
       body='A lesson rarely goes exactly to plan. Twiga is there in the moment, with an example from everyday life that a class will recognise.',
-      intro='During class, teachers use Twiga for:',items=[('Quick explanations','in plain words, while the class waits.'),('Real-life examples','that connect the topic to students&rsquo; lives.'),('Both languages','English or Kiswahili, whichever the class needs.')],
-      col=['t-during','t-boardwide','t-room','t-handbag']),
+      intro='During class, teachers use Twiga for:',items=[('Quick explanations','in plain words, while the class waits.'),('Real-life examples','that connect the topic to students&rsquo; lives.'),('Both languages','English or Kiswahili, whichever the class needs.')]),
  dict(n='07',id='ch07',k='After class',t='Close the <em>loop.</em>',p='Practice papers and marking schemes for revision, so the next class starts where this one ended.',
-      photo='pn-after',ring='photo',chat='chat-marking-schemes-02',subj='Form 4 Geography',
+      photo='pn-after',chat='chat-marking-schemes-02',subj='Form 4 Geography',
       body='After the bell, the work continues. Twiga helps turn today&rsquo;s lesson into practice and feedback, so students can keep up.',
-      intro='After class, teachers use Twiga to:',items=[('Make practice questions','in the NECTA style students will meet.'),('Draft marking schemes','clear answers to mark against.'),('Plan what to revisit','so the next lesson builds on this one.')],
-      col=['t-after','t-books','t-desk','t-boardclose']),
+      intro='After class, teachers use Twiga to:',items=[('Make practice questions','in the NECTA style students will meet.'),('Draft marking schemes','clear answers to mark against.'),('Plan what to revisit','so the next lesson builds on this one.')]),
 ]
 def chapter(c):
     items=''.join(f'<li><p class="dark__k">{a}</p><p class="dark__v">{b}</p></li>' for a,b in c['items'])
-    col=''.join(pic(n,f'dark__img d{i+1}','') for i,n in enumerate(c['col']))
     cw,chh=S[c['chat']]
-    return f'''
-<section class="chap" id="{c['id']}" data-ch="{int(c['n'])}">
-  <header class="chap__head">
-    <p class="lbl"><span class="lbl__n">[{c['n']}]</span><span class="lbl__t">{c['k']}</span></p>
-    <h2 class="chap__t" data-reveal>{c['t']}</h2>
-    <p class="chap__p" data-reveal>{c['p']}</p>
-  </header>
-  <div class="chap__media">
-    <figure class="chap__photo">{pic(c['photo'],'','')}<svg class="viz viz--photo" viewBox="0 0 400 400" aria-hidden="true"><circle class="viz__ring" pathLength="1" cx="200" cy="200" r="150"/><circle class="viz__dot viz__mv" cx="200" cy="50" r="9"/></svg></figure>
-    <figure class="chap__chat">
-      <picture><source type="image/webp" srcset="assets/media/{c['chat']}.webp"><img src="assets/media/{c['chat']}.jpg" width="{cw}" height="{chh}" alt="A real Twiga WhatsApp chat about {c['subj']}" loading="lazy" decoding="async"></picture>
-      <figcaption>Real Twiga chat, {c['subj']}. From the Twiga teacher guide.</figcaption>
-    </figure>
-    <p class="chap__body" data-reveal>{c['body']}</p>
-  </div>
-</section>
-<section class="dark" data-ch="{int(c['n'])}" data-tone="dark">
-  <div class="dark__txt">
-    <p class="dark__intro">{c['intro']}</p>
-    <ul class="dark__l">{items}</ul>
-    {wa_pill()}
-  </div>
-  <div class="dark__col">{col}</div>
-</section>'''
+    chat=(f'<picture><source type="image/webp" srcset="assets/media/{c["chat"]}.webp"><img src="assets/media/{c["chat"]}.jpg" width="{cw}" height="{chh}" alt="A real Twiga WhatsApp chat about {c["subj"]}" loading="lazy" decoding="async"></picture>'
+          f'<span class="slide__cap">Real Twiga chat, {c["subj"]}. From the Twiga teacher guide.</span>')
+    t1=(f'<p class="lbl"><span class="lbl__n">[{c["n"]}]</span><span class="lbl__t">{c["k"]}</span></p>'
+        f'<h2 class="chap__t">{c["t"]}</h2><p class="chap__p">{c["p"]}</p><p class="chap__body">{c["body"]}</p>')
+    t2=f'<p class="dark__intro">{c["intro"]}</p><ul class="dark__l">{items}</ul>{wa_pill()}'
+    steps=[dict(img=pic(c['photo'],'',''),ann=ann_ring(),tag=c['k'],txt=t1),
+           dict(img=chat,ann='',tag=c['subj'],txt=t2,cls='slide--chat')]
+    return story(c['id'], int(c['n']), steps, dark=True, split=True)
 
 meeting=f'''
 <section class="meeting" id="ch08" data-ch="8">
@@ -257,16 +214,15 @@ meeting=f'''
       <figcaption>Real Twiga chat, Form 1 Mathematics. The sources are the textbooks it drew on.</figcaption>
     </figure>
   </div>
-  <div class="meeting__strip" aria-hidden="true">{pic('t-team','ms1','')}{pic('t-crowd','ms2','')}{pic('t-podium','ms3','')}{chip('chip--red ms4')}{chip('chip--slate ms5')}</div>
+  <figure class="meeting__team shot">{hpic('h-team',(1600,2400),'','Twiga team members and teachers standing together in a school computer lab','90vw')}{tag('Pamoja tunajenga')}</figure>
 </section>'''
 
 quote=f'''
 <section class="quote" data-ch="8">
-  <div class="quote__photos" aria-hidden="true">{pic('t-teacherlab','qp1','')}{pic('t-boardwide','qp2','')}{pic('t-handbag','qp3','')}{pic('t-crowd','qp4','')}{chip('chip--tan qp5')}{chip('chip--olive qp6')}</div>
   <blockquote class="quote__c">
     {ph('QUOTE','a teacher&rsquo;s own words, with consent, to replace the line below')}
     <p class="quote__t" aria-label="Support one teacher, and you reach every student they will ever teach.">
-      <span class="ln"><span>Support</span></span><span class="ln"><span>one <em>teacher</em>,</span></span><span class="ln"><span>and you</span></span><span class="ln"><span>reach every</span></span><span class="ln"><span><em>student</em></span></span><span class="ln"><span>they will</span></span><span class="ln"><span>ever teach.</span></span>
+      <span class="ln"><span>Support one <em>teacher</em>,</span></span><span class="ln"><span>and you reach</span></span><span class="ln"><span>every <em>student</em></span></span><span class="ln"><span>they will ever teach.</span></span>
     </p>
   </blockquote>
 </section>'''
@@ -304,7 +260,7 @@ footer=f'''
 menu_items=''.join(f'<li><a href="#ch{n}"><span>[{n}]</span>{t}</a></li>' for n,t in CH)
 chrome=f'''
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{MARK}</svg>
-<div class="grain" aria-hidden="true"></div>
+<canvas class="grain" aria-hidden="true"></canvas>
 <div class="loader" aria-hidden="true"><svg class="loader__mark"><use href="#twiga-mark"/></svg></div>
 <header class="top">
   <a class="top__brand" href="#top" aria-label="Twiga, back to top"><svg class="top__mark" aria-hidden="true"><use href="#twiga-mark"/></svg><span>Twiga</span></a>
@@ -334,7 +290,7 @@ page=f'''<!doctype html>
 <body>
 {chrome}
 <main>
-{hero}{belief}{collage}{question}{source}{stats}{breather}{work}{limits}{practice}{''.join(chapter(c) for c in chapters)}{meeting}{quote}
+{hero}{belief}{question}{scenes}{work}{limits}{''.join(chapter(c) for c in chapters)}{meeting}{quote}
 </main>
 {footer}
 {drawer}

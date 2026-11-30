@@ -1,5 +1,5 @@
-import os, subprocess
-from PIL import Image
+import os, sys, json, subprocess
+from PIL import Image, ImageOps
 DM='/workspace/twiga/drive-media/'; V2='/workspace/twiga/website-build/v2/shared/media/'; SRC=V2+'src/'
 O='shared/media/'; T='/tmp/v3grade/'; os.makedirs(O,exist_ok=True); os.makedirs(T,exist_ok=True)
 G="eq=contrast=1.06:saturation=0.78:gamma=0.97,colorbalance=rs=0.035:gs=0.01:bs=-0.04:rm=0.03:bm=-0.03,curves=all='0/0.05 0.5/0.5 1/0.95'"
@@ -21,6 +21,30 @@ tiles={
  't-after':(SRC+'pn-after.png',(0,0,1,1),640,1),
  't-boardwide':(SRC+'ft-board.png',(0,0,1,1),720,1),
 }
+# hi-res photos: python3 src/make_media.py hires <originals folder>
+# name: (file in ORIG, video time in s or None, frac box l,t,r,b, widths)
+hires={
+ 'h-classroom':('PXL_20260522_084510216.jpg',None,(0,0,1,1),(1600,2400)),
+ 'h-lab':('PXL_20260718_124053574.mp4',28,(.06,0,.62,1),(1000,1600)),
+ 'h-chat':('PXL_20260718_124053574.mp4',34,(.3,0,.86,1),(1000,1600)),
+ 'h-team':('PXL_20260522_090446639.jpg',None,(0,0,1,1),(1600,2400)),
+}
+def export_hires(orig):
+    sz=json.load(open('src/sizes.json'))
+    for n,(f,ts,(l,t,r,b),widths) in hires.items():
+        src=os.path.join(orig,f)
+        if ts is not None:
+            fr=T+n+'-frame.png'; subprocess.run(['ffmpeg','-v','error','-y','-ss',str(ts),'-i',src,'-frames:v','1',fr],check=True); src=fr
+        im=Image.open(src); im=ImageOps.exif_transpose(im).convert('RGB'); w,h=im.size
+        im=im.crop((int(l*w),int(t*h),int(r*w),int(b*h))); p=T+n+'.png'; im.save(p)
+        subprocess.run(['ffmpeg','-v','error','-y','-i',p,'-vf',G,T+n+'-g.png'],check=True); im=Image.open(T+n+'-g.png').convert('RGB')
+        for W in widths:
+            o=im.resize((W,round(im.height*W/im.width)),Image.LANCZOS)
+            o.save(O+f'{n}-{W}.webp',quality=74,method=6); o.save(O+f'{n}-{W}.jpg',quality=78,optimize=True,progressive=True)
+            sz[f'{n}-{W}']=list(o.size); print(n,W,o.size)
+    json.dump(sz,open('src/sizes.json','w'))
+if len(sys.argv)>2 and sys.argv[1]=='hires':
+    export_hires(sys.argv[2]); sys.exit()
 for n,(src,(l,t,r,b),L,graded) in tiles.items():
     im=Image.open(src).convert('RGB'); w,h=im.size
     im=im.crop((int(l*w),int(t*h),int(r*w),int(b*h))); s=L/max(im.size); im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
