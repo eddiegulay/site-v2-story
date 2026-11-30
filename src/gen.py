@@ -237,6 +237,14 @@ joins=[('Teachers','Send Hi on WhatsApp',WA,'+255 743 464 912. No new app to ins
 ('Partners and companies','Support Twiga',SITE,'Help more teachers get a companion.',ph('CONTACT','partnerships email or form')),
 ('Developers','Contribute on GitHub',GH,'Python, MIT licence. Issues welcome.',''),
 ('Schools and communities','Bring Twiga to your school',SITE,'Set your teachers up together.',ph('LINK','school sign-up page'))]
+CREDITS=[('Twiga is built by',[('taic-white.png',720,182,'Tanzania AI Community','Tanzania AI Community, Dar es Salaam','https://ai.or.tz/'),
+                               ('kthais-white.png',720,143,'KTH AI Society','KTH AI Society, Stockholm','https://kthais.com/')]),
+ ('Partners',[('aaltoai-white.png',760,170,'Aalto AI Society','Aalto AI Society, development partner','https://www.aaltoai.com/'),
+              ('tib-white.png',580,189,'TIB, Leibniz Information Centre for Science and Technology','TIB, research partner, MOU signed','https://www.tib.eu/en/')]),
+ ('Supported by',[('meta-white.png',230,178,'Meta','Meta, Llama Impact Grant 2024','https://www.meta.com/'),
+                  ('neon-white.png',466,244,'Neon','Neon, database infrastructure','https://neon.com/')])]
+credits=''.join(f'''
+    <div class="foot__grp"><p class="foot__k">{k}</p><div class="foot__logos">{''.join(f'<a href="{u}" target="_blank" rel="noopener"><figure><img src="assets/logos/{f}" width="{w}" height="{h}" alt="{alt}" loading="lazy"><figcaption>{cap}</figcaption></figure></a>' for f,w,h,alt,cap,u in L)}</div></div>''' for k,L in CREDITS)
 footer=f'''
 <footer class="foot" data-tone="dark" data-ch="5" id="join">
   <div class="foot__top">
@@ -247,13 +255,7 @@ footer=f'''
     </div>
     <ul class="foot__l">{''.join(f"""<li><p class="foot__k">{k}</p><a href="{u}" target="_blank" rel="noopener">{a}</a><p class="foot__p">{p}</p>{x}</li>""" for k,a,u,p,x in joins)}</ul>
   </div>
-  <div class="foot__credit">
-    <p class="foot__k">Twiga is built by</p>
-    <div class="foot__logos">
-      <figure><img src="assets/logos/taic-white.png" width="720" height="182" alt="Tanzania AI Community" loading="lazy"><figcaption>Tanzania AI Community, Dar es Salaam</figcaption></figure>
-      <figure><img src="assets/logos/kthais-white.png" width="720" height="143" alt="KTH AI Society" loading="lazy"><figcaption>KTH AI Society, Stockholm</figcaption></figure>
-    </div>
-    {ph('CONFIRM','supporter and funder logos, if any')}
+  <div class="foot__credit">{credits}
   </div>
   <div class="foot__bar">
     <svg class="foot__mark" aria-hidden="true"><use href="#twiga-mark"/></svg>

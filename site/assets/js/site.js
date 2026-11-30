@@ -65,7 +65,12 @@
       if(k===' '||k==='k'){e.preventDefault();toggle()}
       else if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();fv.currentTime+=k==='ArrowRight'?5:-5;draw();ui()}
       else if(k==='m')mu.click(); else if(k==='f')fsb.click()});
-    if('IntersectionObserver' in window) new IntersectionObserver(function(es){if(!es[0].isIntersecting&&!fv.paused)fv.pause()},{threshold:.2}).observe(fv);
+    var resume=false;
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting){if(!fv.paused){resume=true;fv.pause()}}
+      else if(resume){resume=false;play()}
+    },{threshold:.2}).observe(fv);
+    pp.addEventListener('click',function(){resume=false}); fv.addEventListener('click',function(){resume=false});
   }
 
   /* film grain: pre-made noise tiles, swapped at ~12fps */

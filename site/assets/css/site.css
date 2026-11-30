@@ -299,9 +299,12 @@ html:not(.js) .foot,html.rm .foot{background:var(--ink)}
 .foot__l a{font:400 clamp(24px,2.2vw,34px)/1.15 var(--serif);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
 .foot__l a:hover{background-size:100% 1px}
 .foot__p{font-size:14px;color:#CFC8BB;margin-top:6px}
-.foot__credit{padding:6vh 0 9vh;border-top:1px solid rgba(243,238,228,.2)}
-.foot__logos{display:flex;gap:7vw;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
+.foot__credit{padding:6vh 0 9vh;border-top:1px solid rgba(243,238,228,.2);display:flex;flex-wrap:wrap;gap:5vh 6vw}
+.foot__logos a{display:block;text-decoration:none;color:inherit;opacity:.85;transition:opacity .3s var(--ease)}
+.foot__logos a:hover{opacity:1}
+.foot__logos{display:flex;gap:3.5vw;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
 .foot__logos img{height:44px;width:auto}
+.foot__logos img[src*="tib-"]{height:58px;margin-bottom:-7px}
 .foot__logos figcaption{font:400 12px/1.4 var(--sans);color:var(--mute-d);margin-top:12px}
 .foot__bar{display:flex;align-items:center;gap:28px;flex-wrap:wrap;font:400 12px/1.4 var(--sans);color:var(--mute-d);padding-top:26px;border-top:1px solid rgba(243,238,228,.2)}
 .foot__bar a{margin-right:16px}
