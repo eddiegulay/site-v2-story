@@ -78,7 +78,7 @@
   (function(){
     var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), o=$('.hero__o'), veil=$('.hero__veil'), vid=$('.hero__video'), bel=$('.hero__belief'), sub=$('.hero__sub');
     if(!o) return;
-    var K={x:.58,y:.86}, M={};
+    var HOLE={x:.8,y:.88}, COUNTER={x:.56,y:.76}, M={}, pr={p:0};
     function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))}
     function smooth(t){return t*t*(3-2*t)}
     function measure(){
@@ -88,26 +88,26 @@
       var cs=getComputedStyle(o), c=document.createElement('canvas').getContext('2d');
       c.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
       var m=c.measureText('O'), top=rO.top-rI.top+rL.top+parseFloat(getComputedStyle(ln).paddingTop);
-      var cy=top+m.fontBoundingBoxAscent-(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2, cx=rO.left+rO.width/2;
+      var cy=top+m.fontBoundingBoxAscent-(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2, cx=rO.left+(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2, iw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight, ih=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
       M.ox=cx-rH.left; M.oy=cy-rH.top; M.cx=cx-rS.left; M.cy=cy-rS.top;
-      M.rx=rO.width*K.x/2; M.ry=(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)*K.y/2;
-      M.dx=rS.width/2-M.cx; M.dy=rS.height/2-M.cy;
-      M.S=Math.sqrt(Math.pow(rS.width/2/M.rx,2)+Math.pow(rS.height/2/M.ry,2))*1.05;
+      M.rx=iw*HOLE.x/2; M.ry=ih*HOLE.y/2;
+      var fx=Math.max(M.cx,rS.width-M.cx), fy=Math.max(M.cy,rS.height-M.cy);
+      M.S=Math.sqrt(Math.pow(fx/(iw*COUNTER.x/2),2)+Math.pow(fy/(ih*COUNTER.y/2),2))*1.04;
     }
     function set(p){
       if(!M.S) return;
-      var z=smooth(seg(p,.03,.56)), tr=smooth(seg(p,.03,.4)), s=Math.exp(Math.log(M.S)*z), done=z>=1;
-      gsap.set(head,{transformOrigin:M.ox+'px '+M.oy+'px',x:M.dx*tr,y:M.dy*tr,scale:s,autoAlpha:done?0:1});
-      veil.style.setProperty('--x',(M.cx+M.dx*tr)+'px'); veil.style.setProperty('--y',(M.cy+M.dy*tr)+'px');
+      var z=smooth(seg(p,.02,.6)), s=Math.exp(Math.log(M.S)*z), done=z>=1;
+      gsap.set(head,{transformOrigin:M.ox+'px '+M.oy+'px',scale:s,autoAlpha:done?0:1});
+      veil.style.setProperty('--x',M.cx+'px'); veil.style.setProperty('--y',M.cy+'px');
       veil.style.setProperty('--rx',(M.rx*s)+'px'); veil.style.setProperty('--ry',(M.ry*s)+'px');
       veil.style.visibility=done?'hidden':'visible';
       gsap.set(vid,{scale:1.18-.18*z});
       if(p>0) gsap.set(sub,{opacity:1-seg(p,.02,.1)});
-      vid.style.setProperty('--dim',seg(p,.5,.64));
-      var b=seg(p,.58,.7); gsap.set(bel,{opacity:b,y:40*(1-b)});
+      vid.style.setProperty('--dim',seg(p,.56,.68));
+      var b=seg(p,.62,.74); gsap.set(bel,{opacity:b,y:40*(1-b)});
     }
-    ScrollTrigger.create({trigger:sec,start:'top top',end:'bottom bottom',scrub:true,
-      onRefresh:function(st){measure();set(st.progress)},onUpdate:function(st){set(st.progress)}});
+    gsap.to(pr,{p:1,ease:'none',onUpdate:function(){set(pr.p)},scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.8,
+      onRefresh:function(){measure();set(pr.p)}}});
   })();
 
   /* ---------- evidence photo: slow push-in ---------- */
