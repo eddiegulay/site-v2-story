@@ -174,14 +174,16 @@
   /* ---------- stories: pinned frame, next photo rises inside it, text swaps ---------- */
   $$('.story').forEach(function(sec){
     if(mobile && sec.classList.contains('story--split')){sec.classList.add('is-static'); return}
-    var slides=$$('.slide',sec), txts=$$('.story__txt',sec), n=slides.length;
+    var slides=$$('.slide',sec), txts=$$('.story__txt',sec), n=slides.length, ti=slides.map(function(s,i){return +(s.dataset.t||i)});
     var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:1,invalidateOnRefresh:true}});
     slides.forEach(function(sl,i){
       var pic=$('picture img',sl), at=i;
       if(i>0){
         tl.fromTo(sl,{y:0,yPercent:100},{y:0,yPercent:0,duration:.45,ease:'power2.inOut'},at-.4);
-        tl.to(txts[i-1],{opacity:0,y:-24,duration:.2},at-.4);
-        tl.fromTo(txts[i],{opacity:0,y:24},{opacity:1,y:0,duration:.25},at-.15);
+        if(ti[i]!==ti[i-1]){
+          tl.to(txts[ti[i-1]],{opacity:0,y:-24,duration:.2},at-.4);
+          tl.fromTo(txts[ti[i]],{opacity:0,y:24},{opacity:1,y:0,duration:.25},at-.15);
+        }
       }
       if(pic && !sl.classList.contains('slide--chat')) tl.fromTo(pic,{scale:1.06,yPercent:i?4:0},{scale:1.12,yPercent:-1,duration:n-at+.4},Math.max(0,at-.4));
       drawAnn(sl,tl,i?at-.15:0);
@@ -189,7 +191,14 @@
     tl.to({},{duration:.3},n-.4);
   });
 
-  /* ---------- [08] meeting ring ---------- */
+  /* ---------- dark panels: arrive as a frame, open to full bleed, close to a frame ---------- */
+  $$('.panel').forEach(function(p){
+    var sec=p.closest('section'), F='inset(10% 3% 10% 3%)', O='inset(0% 0% 0% 0%)';
+    gsap.fromTo(p,{clipPath:F},{clipPath:O,ease:'none',scrollTrigger:{trigger:sec,start:'top 80%',end:'top top',scrub:true}});
+    gsap.fromTo(p,{clipPath:O},{clipPath:F,ease:'none',immediateRender:false,scrollTrigger:{trigger:sec,start:'bottom bottom',end:'bottom 20%',scrub:true}});
+  });
+
+  /* ---------- meeting ring ---------- */
   gsap.fromTo('.meeting__ring .viz__ring',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'.meeting__chat',start:'top 60%',end:'center 45%',scrub:1}});
 
   /* ---------- quote ---------- */
@@ -212,7 +221,7 @@
     setCh(1);
     /* tone blending: cream, sand, near-black; the most recently entered section wins */
     var act=[];
-    $$('[data-tone]').forEach(function(s){ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:function(st){
+    $$('[data-tone]').forEach(function(s){ScrollTrigger.create({trigger:s,start:s.dataset.ts||'top 55%',end:s.dataset.te||'bottom 45%',onToggle:function(st){
       var i=act.indexOf(s); if(st.isActive){if(i<0)act.push(s)}else if(i>=0)act.splice(i,1);
       var cur=act.length?act[act.length-1].dataset.tone:''; ['dark','sand'].forEach(function(k){html.classList.toggle('tone-'+k,cur===k)})}})});
     ScrollTrigger.create({start:0,end:'max',onUpdate:function(st){html.classList.toggle('brand-off',st.scroll()>innerHeight*.6&&st.direction===1)}});
