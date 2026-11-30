@@ -27,6 +27,10 @@
     vids.forEach(function(v){io.observe(v)});
   }
 
+  /* hero video: play only while on screen, never under reduced motion */
+  var hv=$('.hero__video video');
+  if(hv){ if(rm){hv.removeAttribute('autoplay');hv.pause()} else if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()}).observe(hv)} }
+
   /* film grain: pre-made noise tiles, swapped at ~12fps */
   (function(){
     var cv=$('canvas.grain'); if(!cv||!cv.getContext) return;
@@ -70,15 +74,44 @@
 
   if(rm){ reducedMotion(); return; }
 
-  /* ---------- hero: frame widens, image counter-scales so it never stretches ---------- */
+  /* ---------- hero: zoom through the O of "companion" into the video ---------- */
   (function(){
-    var fr=$('.hero__frame'), im=$('.hero__img'); if(!fr) return;
-    var S0=mobile?.9:.81;
-    function set(p){var s=S0+(1-S0)*p; gsap.set(fr,{scaleX:s}); gsap.set(im,{scaleX:1/s})}
-    set(0);
-    ScrollTrigger.create({trigger:'.hero',start:'top top',end:function(){return '+='+innerHeight*.8},scrub:true,onUpdate:function(st){set(st.progress)}});
-    gsap.fromTo('.hero__img img',{scale:1.08},{scale:1,ease:'none',scrollTrigger:{trigger:fr,start:'top bottom',end:'bottom top',scrub:true}});
+    var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), o=$('.hero__o'), veil=$('.hero__veil'), vid=$('.hero__video'), bel=$('.hero__belief'), sub=$('.hero__sub');
+    if(!o) return;
+    var K={x:.58,y:.86}, M={};
+    function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))}
+    function smooth(t){return t*t*(3-2*t)}
+    function measure(){
+      gsap.set(head,{clearProps:'transform,opacity,visibility'});
+      var inner=o.parentNode, ln=inner.parentNode;
+      var rS=stage.getBoundingClientRect(), rO=o.getBoundingClientRect(), rI=inner.getBoundingClientRect(), rL=ln.getBoundingClientRect(), rH=head.getBoundingClientRect();
+      var cs=getComputedStyle(o), c=document.createElement('canvas').getContext('2d');
+      c.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+      var m=c.measureText('O'), top=rO.top-rI.top+rL.top+parseFloat(getComputedStyle(ln).paddingTop);
+      var cy=top+m.fontBoundingBoxAscent-(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2, cx=rO.left+rO.width/2;
+      M.ox=cx-rH.left; M.oy=cy-rH.top; M.cx=cx-rS.left; M.cy=cy-rS.top;
+      M.rx=rO.width*K.x/2; M.ry=(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)*K.y/2;
+      M.dx=rS.width/2-M.cx; M.dy=rS.height/2-M.cy;
+      M.S=Math.sqrt(Math.pow(rS.width/2/M.rx,2)+Math.pow(rS.height/2/M.ry,2))*1.05;
+    }
+    function set(p){
+      if(!M.S) return;
+      var z=smooth(seg(p,.03,.56)), tr=smooth(seg(p,.03,.4)), s=Math.exp(Math.log(M.S)*z), done=z>=1;
+      gsap.set(head,{transformOrigin:M.ox+'px '+M.oy+'px',x:M.dx*tr,y:M.dy*tr,scale:s,autoAlpha:done?0:1});
+      veil.style.setProperty('--x',(M.cx+M.dx*tr)+'px'); veil.style.setProperty('--y',(M.cy+M.dy*tr)+'px');
+      veil.style.setProperty('--rx',(M.rx*s)+'px'); veil.style.setProperty('--ry',(M.ry*s)+'px');
+      veil.style.visibility=done?'hidden':'visible';
+      gsap.set(vid,{scale:1.18-.18*z});
+      if(p>0) gsap.set(sub,{opacity:1-seg(p,.02,.1)});
+      vid.style.setProperty('--dim',seg(p,.5,.64));
+      var b=seg(p,.58,.7); gsap.set(bel,{opacity:b,y:40*(1-b)});
+    }
+    ScrollTrigger.create({trigger:sec,start:'top top',end:'bottom bottom',scrub:true,
+      onRefresh:function(st){measure();set(st.progress)},onUpdate:function(st){set(st.progress)}});
   })();
+
+  /* ---------- evidence photo: slow push-in ---------- */
+  gsap.fromTo('.proof__bg img',{scale:1.18},{scale:1,ease:'none',scrollTrigger:{trigger:'.proof',start:'top bottom',end:'bottom top',scrub:true}});
 
   /* ---------- annotations: rings draw, dots and tag pop ---------- */
   $$('.viz__ring,.viz__ln').forEach(function(l){l.setAttribute('pathLength','1')});
@@ -130,16 +163,18 @@
     /* reveals */
     ScrollTrigger.batch('[data-reveal]',{start:'top 88%',once:true,onEnter:function(b){gsap.to(b,{opacity:1,y:0,duration:1.1,ease:E,stagger:.08,overwrite:true})}});
     /* chrome state */
-    ScrollTrigger.create({trigger:'.belief',start:'top 80%',onToggle:function(s){html.classList.toggle('past-hero',s.isActive||s.progress>0)},end:'max'});
+    ScrollTrigger.create({trigger:'.hero__mark',start:'top 80%',onToggle:function(s){html.classList.toggle('past-hero',s.isActive||s.progress>0)},end:'max'});
     /* chapter counter + rail + menu */
     var num=$('.wapill__n b'), rail=$$('.rail a'), mlinks=$$('.menu a');
     function setCh(n){n=Math.max(1,n); num.textContent=(n<10?'0':'')+n;
       rail.forEach(function(a,i){a.classList.toggle('on',i===n-1)}); mlinks.forEach(function(a,i){a.classList.toggle('on',i===n-1)})}
     $$('[data-ch]').forEach(function(s){ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:function(st){if(st.isActive)setCh(+s.dataset.ch)}})});
     setCh(1);
-    /* tone blending: cream <-> near-black */
-    var dark=$$('[data-tone="dark"]'), act=new Set();
-    dark.forEach(function(s,i){ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:function(st){st.isActive?act.add(i):act.delete(i);html.classList.toggle('tone-dark',act.size>0)}})});
+    /* tone blending: cream, sand, near-black; the most recently entered section wins */
+    var act=[];
+    $$('[data-tone]').forEach(function(s){ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:function(st){
+      var i=act.indexOf(s); if(st.isActive){if(i<0)act.push(s)}else if(i>=0)act.splice(i,1);
+      var cur=act.length?act[act.length-1].dataset.tone:''; ['dark','sand'].forEach(function(k){html.classList.toggle('tone-'+k,cur===k)})}})});
     ScrollTrigger.create({start:0,end:'max',onUpdate:function(st){html.classList.toggle('brand-off',st.scroll()>innerHeight*.6&&st.direction===1)}});
     ScrollTrigger.create({trigger:'.foot__credit',start:'top 85%',end:'bottom top',onToggle:function(st){html.classList.toggle('at-foot',st.isActive)}});
     ScrollTrigger.sort(); ScrollTrigger.refresh();

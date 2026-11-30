@@ -112,3 +112,13 @@ Check: the JS sharpness check returns zero failing images; screenshot the hero a
 - `src/make_media.py:3` hard-codes `/workspace/twiga/...` paths that don't exist on this machine.
 - The STAT, QUOTE, SOURCE and CONFIRM placeholders are still empty (`src/page.html:113,130,246,269,284`).
 - `site/` is committed build output. A rebuild changes it in the same commit.
+
+## Addendum: ideas from farmafrica.org (2026-12-01)
+Ask: "build all five, placeholders for now".
+1. Hero zooms through the O of "companion" into a full-screen classroom video (`hero-1920/1080.mp4` from `PXL_20260522_084407468.mp4`, `make_media.py hero ~/Downloads`), then the [01] belief lands over it. Replaces the old hero frame and `.belief` section. Verified: video shows in the O at load, fills the screen at about 1.25 screens of scroll, belief visible after; menu [01] lands on it; works at 390px.
+2. "Did you know?" row after the scenes story, three numbers. Placeholder `00` plus `STAT` notes (visible with `?review=1`). The four hidden STAT notes in the story steps moved here.
+3. Evidence sentence in a dark panel over the full-bleed `h-classroom` photo in [04], key phrase in yellow, plus an `EVIDENCE` placeholder.
+4. A teacher's voice section before the closing quote: empty photo frame and placeholder quote, name and school. The old `QUOTE` note on the closing quote was removed.
+5. Section tones: sand for facts and voice, dark for [03] work and the evidence photo, on top of the existing dark chapters. `data-tone` now supports `dark` and `sand`.
+Page is now about 30,000px (hero pin is 340vh). Site 8.4 MB.
+Not verified: reduced motion and no-JS static hero in a real browser.

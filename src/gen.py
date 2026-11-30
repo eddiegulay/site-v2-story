@@ -38,24 +38,24 @@ def ann_box(): return '<svg class="ann" viewBox="0 0 400 400" aria-hidden="true"
 # ---------- sections ----------
 hero=f'''
 <section class="hero" id="top" data-ch="0">
-  <div class="hero__head">
-    <h1 class="hero__t" aria-label="Every teacher deserves a companion">
-      <span class="ln"><span><em>Every</em> teacher</span></span>
-      <span class="ln"><span>deserves a</span></span>
-      <span class="ln"><span>companion</span></span>
-    </h1>
-    <p class="hero__sub">Twiga is an open-source AI teaching companion for Tanzania&rsquo;s secondary school teachers, on WhatsApp.</p>
+  <div class="hero__stage">
+    <div class="hero__video"><video muted loop playsinline autoplay preload="auto" poster="assets/media/hero-poster.jpg" aria-label="A teacher typing a question to Twiga on WhatsApp in a classroom"><source media="(max-width:760px)" src="assets/media/hero-1080.mp4" type="video/mp4"><source src="assets/media/hero-1920.mp4" type="video/mp4"></video></div>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__head">
+      <h1 class="hero__t" aria-label="Every teacher deserves a companion">
+        <span class="ln"><span><em>Every</em> teacher</span></span>
+        <span class="ln"><span>deserves a</span></span>
+        <span class="ln"><span>c<span class="hero__o">o</span>mpanion</span></span>
+      </h1>
+      <p class="hero__sub">Twiga is an open-source AI teaching companion for Tanzania&rsquo;s secondary school teachers, on WhatsApp.</p>
+    </div>
+    <div class="hero__belief">
+      {label('01')}
+      <h2 class="hero__bt">Teachers shape everything that comes after them.</h2>
+      <p class="hero__bp">Twiga starts from a simple belief. A skilled teacher, given the right support at the right moment, can do extraordinary things for a classroom. So we built a companion that stays beside Tanzania&rsquo;s teachers before, during and after class.</p>
+    </div>
   </div>
-  <div class="hero__frame"><div class="hero__img">{hpic('h-classroom',(1600,2400),'','A teacher&rsquo;s phone on a classroom desk with a Twiga chat open about map reading','92vw',True)}</div></div>
-</section>'''
-
-belief=f'''
-<section class="belief" id="ch01" data-ch="1">
-  <div class="col">
-    {label('01')}
-    <h2 class="belief__t" data-reveal>Teachers shape everything that comes after them.</h2>
-    <p class="belief__p" data-reveal>Twiga starts from a simple belief. A skilled teacher, given the right support at the right moment, can do extraordinary things for a classroom. So we built a companion that stays beside Tanzania&rsquo;s teachers before, during and after class.</p>
-  </div>
+  <div class="hero__mark" id="ch01" data-ch="1" data-tone="dark"></div>
 </section>
 <section class="pair" data-ch="1">
   <figure class="pair__photo shot">{hpic('h-lab',(1000,1600),'','A teacher holding a phone with a Twiga chat open, at a computer desk','(max-width:760px) 90vw, 40vw')}{ann_ring()}{tag('On WhatsApp')}</figure>
@@ -116,15 +116,25 @@ def story(sid, ch, steps, dark=False, split=False, cap=''):
 
 def st_img(n, alt): return pic(n,'',alt)
 scene_steps=[
- dict(img=st_img('st-room','Adults seated at desks in a classroom, seen from behind'),ann=ring_net(),tag='1 teacher',txt=f'<p class="story__t">One teacher, <em>a full room.</em></p><p class="story__p">Many subjects, many students, one person at the front holding it all together.</p>{ph("STAT","average number of students per teacher")}'),
- dict(img=st_img('st-board','A chalkboard with a topic written on it'),ann=ring_arc(),tag='The board',txt=f'<p class="story__t">Often, the teacher <em>is the textbook.</em></p><p class="story__p">When there aren&rsquo;t enough books, every explanation starts at the board.</p>{ph("STAT","textbook-to-student ratio")}'),
- dict(img=st_img('st-books','Hands writing in an exercise book'),ann=ring_half(),tag='Marking',txt=f'<p class="story__t">Then come <em>the exercise books.</em></p><p class="story__p">Questions to write, work to check, feedback for every student who is trying to keep up.</p>{ph("STAT","exercise books marked per teacher each week")}'),
- dict(img=st_img('st-desk','A desk with a computer monitor and notebooks'),ann=ann_box(),tag='After hours',txt=f'<p class="story__t">And tomorrow&rsquo;s class <em>still needs preparing.</em></p><p class="story__p">The day doesn&rsquo;t end when the bell rings.</p>{ph("STAT","hours teachers spend preparing outside class each week")}'),
+ dict(img=st_img('st-room','Adults seated at desks in a classroom, seen from behind'),ann=ring_net(),tag='1 teacher',txt=f'<p class="story__t">One teacher, <em>a full room.</em></p><p class="story__p">Many subjects, many students, one person at the front holding it all together.</p>'),
+ dict(img=st_img('st-board','A chalkboard with a topic written on it'),ann=ring_arc(),tag='The board',txt=f'<p class="story__t">Often, the teacher <em>is the textbook.</em></p><p class="story__p">When there aren&rsquo;t enough books, every explanation starts at the board.</p>'),
+ dict(img=st_img('st-books','Hands writing in an exercise book'),ann=ring_half(),tag='Marking',txt=f'<p class="story__t">Then come <em>the exercise books.</em></p><p class="story__p">Questions to write, work to check, feedback for every student who is trying to keep up.</p>'),
+ dict(img=st_img('st-desk','A desk with a computer monitor and notebooks'),ann=ann_box(),tag='After hours',txt=f'<p class="story__t">And tomorrow&rsquo;s class <em>still needs preparing.</em></p><p class="story__p">The day doesn&rsquo;t end when the bell rings.</p>'),
 ]
 scenes=story('', 2, scene_steps)
 
+facts_items=[('students for every teacher in a secondary classroom','students per teacher in Tanzanian secondary schools, with source'),
+('students sharing one textbook in many classrooms','students per textbook, with source'),
+('hours a week spent preparing and marking outside class','teacher hours outside class per week, with source')]
+facts_li=''.join(f'<li data-reveal><p class="facts__n">00</p><p class="facts__p">{t}</p>{ph("STAT",src)}</li>' for t,src in facts_items)
+facts=f'''
+<section class="facts" data-ch="2" data-tone="sand">
+  <h3 class="facts__k" data-reveal>Did you know?</h3>
+  <ul class="facts__l">{facts_li}</ul>
+</section>'''
+
 work=f'''
-<section class="work" id="ch03" data-ch="3">
+<section class="work" id="ch03" data-ch="3" data-tone="dark">
   <div class="work__row">
     <div class="work__txt">
       {label('03')}
@@ -160,6 +170,13 @@ limits=f'''
     {label('04')}
     <h2 class="limits__t" data-reveal>What holds teachers <em>back?</em></h2>
     <ul class="limits__l">{''.join(f"""<li data-reveal><p class="limits__k">{k}</p><p class="limits__big">{b}</p><p class="limits__p">{p}</p>{st}</li>""" for k,b,p,st in limits_items)}</ul>
+  </div>
+</section>
+<section class="proof" data-ch="4" data-tone="dark">
+  <div class="proof__bg">{hpic('h-classroom',(1600,2400),'','A teacher&rsquo;s phone on a classroom desk with a Twiga chat open about map reading')}</div>
+  <div class="proof__card" data-reveal>
+    <p class="proof__t">Twiga answers from <span class="hl">Tanzania Institute of Education textbook content</span>, in English or Kiswahili.</p>
+    {ph('EVIDENCE','a measured result from teachers using Twiga, with its source')}
   </div>
 </section>
 <section class="pair pair--flip" data-ch="4">
@@ -217,10 +234,19 @@ meeting=f'''
   <figure class="meeting__team shot">{hpic('h-team',(1600,2400),'','Twiga team members and teachers standing together in a school computer lab','90vw')}{tag('Pamoja tunajenga')}</figure>
 </section>'''
 
+voice=f'''
+<section class="voice" data-ch="8" data-tone="sand">
+  <figure class="voice__photo shot"><span class="voice__ph">Teacher photo, with consent</span>{tag('Teacher')}</figure>
+  <blockquote class="voice__q">
+    <p class="voice__t" data-reveal>&ldquo;A teacher&rsquo;s own words about Twiga will go here.&rdquo;</p>
+    <p class="voice__who" data-reveal><b>Teacher&rsquo;s name</b>Subject, school, region</p>
+    {ph('QUOTE','a teacher&rsquo;s own words, with consent, plus their name, subject, school and photo')}
+  </blockquote>
+</section>'''
+
 quote=f'''
 <section class="quote" data-ch="8">
   <blockquote class="quote__c">
-    {ph('QUOTE','a teacher&rsquo;s own words, with consent, to replace the line below')}
     <p class="quote__t" aria-label="Support one teacher, and you reach every student they will ever teach.">
       <span class="ln"><span>Support one <em>teacher</em>,</span></span><span class="ln"><span>and you reach</span></span><span class="ln"><span>every <em>student</em></span></span><span class="ln"><span>they will ever teach.</span></span>
     </p>
@@ -290,7 +316,7 @@ page=f'''<!doctype html>
 <body>
 {chrome}
 <main>
-{hero}{belief}{question}{scenes}{work}{limits}{''.join(chapter(c) for c in chapters)}{meeting}{quote}
+{hero}{question}{scenes}{facts}{work}{limits}{''.join(chapter(c) for c in chapters)}{meeting}{voice}{quote}
 </main>
 {footer}
 {drawer}

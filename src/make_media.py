@@ -43,6 +43,14 @@ def export_hires(orig):
             o.save(O+f'{n}-{W}.webp',quality=74,method=6); o.save(O+f'{n}-{W}.jpg',quality=78,optimize=True,progressive=True)
             sz[f'{n}-{W}']=list(o.size); print(n,W,o.size)
     json.dump(sz,open('src/sizes.json','w'))
+def export_hero(orig):
+    src=os.path.join(orig,'PXL_20260522_084407468.mp4'); out=O
+    for W in (1920,1080):
+        subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-t','12','-an','-vf',f'{G},scale={W}:-2,fps=30,format=yuv420p','-c:v','libx264','-preset','slow','-crf','27','-movflags','+faststart',out+f'hero-{W}.mp4'],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-ss','1','-i',src,'-frames:v','1','-vf',f'{G},scale=1920:-2','-q:v','4',out+'hero-poster.jpg'],check=True)
+
+if len(sys.argv)>2 and sys.argv[1]=='hero':
+    export_hero(sys.argv[2]); sys.exit()
 if len(sys.argv)>2 and sys.argv[1]=='hires':
     export_hires(sys.argv[2]); sys.exit()
 for n,(src,(l,t,r,b),L,graded) in tiles.items():
