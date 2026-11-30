@@ -52,7 +52,7 @@ def export_hero(orig):
 def export_pitch(src):
     for W,crf in ((1280,'27'),(1920,'28')):
         subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-map','0:v:0','-map','0:a:0','-vf',f'scale={W}:-2,fps=30,format=yuv420p','-c:v','libx264','-preset','slow','-crf',crf,'-profile:v','high','-c:a','aac','-b:a','96k','-ac','2','-movflags','+faststart',O+f'pitch-{720 if W==1280 else 1080}.mp4'],check=True)
-    subprocess.run(['ffmpeg','-v','error','-y','-ss','5.7','-i',src,'-frames:v','1','-vf','crop=1408:792:512:0,scale=1600:-2','-q:v','3',O+'pitch-poster.jpg'],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-ss','14.6','-i',src,'-frames:v','1','-vf','crop=1408:792:512:0,scale=1600:-2','-q:v','3',O+'pitch-poster.jpg'],check=True)
 
 if len(sys.argv)>2 and sys.argv[1]=='pitch':
     export_pitch(sys.argv[2]); sys.exit()

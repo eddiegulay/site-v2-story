@@ -240,12 +240,12 @@ film=f'''
 <section class="film" data-ch="8" data-tone="dark">
   <div class="film__head">
     <p class="lbl"><span class="lbl__t">The film</span></p>
-    <h2 class="film__t" data-reveal>Twiga in under <em>three minutes.</em></h2>
+    <h2 class="film__t" data-reveal>Twiga in <em>three minutes.</em></h2>
     <p class="film__p" data-reveal>The story on this page, from the classroom to the code, in one short film.</p>
   </div>
   <figure class="film__frame">
-    <video class="film__v" controls playsinline preload="none" poster="assets/media/pitch-poster.jpg" aria-label="Twiga film, 2 minutes 48 seconds"><source media="(max-width:900px)" src="assets/media/pitch-720.mp4" type="video/mp4"><source src="assets/media/pitch-1080.mp4" type="video/mp4"></video>
-    <button class="film__play" aria-label="Play the film, 2 minutes 48 seconds"><span class="pill pill--red">Play the film&ensp;2:48</span></button>
+    <video class="film__v" controls playsinline preload="none" poster="assets/media/pitch-poster.jpg" aria-label="Twiga film, 3 minutes 4 seconds"><source media="(max-width:900px)" src="assets/media/pitch-720.mp4" type="video/mp4"><source src="assets/media/pitch-1080.mp4" type="video/mp4"></video>
+    <button class="film__play" aria-label="Play the film, 3 minutes 4 seconds"><span class="pill pill--red">Play the film&ensp;3:04</span></button>
   </figure>
 </section>'''
 
