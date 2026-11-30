@@ -147,11 +147,8 @@
       onRefresh:function(){measure();set(pr.p)}}});
   })();
 
-  /* ---------- film frame opens up as it arrives ---------- */
-  gsap.fromTo('.film__frame',{scale:.9},{scale:1,ease:'none',scrollTrigger:{trigger:'.film__frame',start:'top bottom',end:'top 30%',scrub:true}});
-
   /* ---------- evidence photo: slow push-in ---------- */
-  gsap.fromTo('.proof__bg img',{scale:1.18},{scale:1,ease:'none',scrollTrigger:{trigger:'.proof',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.fromTo('.proof__bg img',{scale:1.18},{scale:1,ease:'none',scrollTrigger:{trigger:'.proofwrap',start:'top bottom',end:'bottom top',scrub:true}});
 
   /* ---------- annotations: rings draw, dots and tag pop ---------- */
   $$('.viz__ring,.viz__ln').forEach(function(l){l.setAttribute('pathLength','1')});
@@ -191,12 +188,11 @@
     tl.to({},{duration:.3},n-.4);
   });
 
-  /* ---------- dark panels: arrive as a frame, open to full bleed, close to a frame ---------- */
+  /* ---------- dark panels: the whole block arrives as a smaller frame, scales up to full bleed as one, scales back down on the way out ---------- */
   $$('.panel').forEach(function(p){
-    var box=p.parentNode, sec=p.closest('section');
-    var F=mobile?'inset(8vh 5vw 8vh 5vw)':'inset(14vh 12vw 14vh 12vw)', O='inset(0vh 0vw 0vh 0vw)';
-    gsap.fromTo(box,{clipPath:F},{clipPath:O,ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:'top top',scrub:true}});
-    gsap.fromTo(box,{clipPath:O},{clipPath:F,ease:'none',immediateRender:false,scrollTrigger:{trigger:sec,start:'bottom bottom',end:'bottom top',scrub:true}});
+    var box=p.parentNode, sec=p.closest('section'), k=mobile?.9:.78;
+    gsap.fromTo(box,{scale:k,transformOrigin:'50% 0%'},{scale:1,ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:'top top',scrub:true}});
+    gsap.fromTo(box,{scale:1,transformOrigin:'50% 100%'},{scale:k,ease:'none',immediateRender:false,scrollTrigger:{trigger:sec,start:'bottom bottom',end:'bottom top',scrub:true}});
   });
 
   /* ---------- meeting ring ---------- */

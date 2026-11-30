@@ -138,13 +138,13 @@ facts=f'''
 </section>'''
 
 twiga=f'''
-<section class="proof" id="ch03" data-ch="3">
+<section class="proofwrap" id="ch03" data-ch="3"><div class="proof">
   <div class="proof__bg panel">{hpic('h-classroom',(1600,2400),'','A teacher&rsquo;s phone on a classroom desk with a Twiga chat open about map reading')}</div>
   <div class="proof__card" data-reveal>
     <p class="proof__t">Twiga answers from <span class="hl">Tanzania Institute of Education textbook content</span>, in English or Kiswahili.</p>
     {ph('EVIDENCE','a measured result from teachers using Twiga, with its source')}
   </div>
-</section>
+</div></section>
 <section class="pair pair--flip" data-ch="3">
   <figure class="pair__photo shot">{hpic('h-chat',(1000,1600),'','A Twiga WhatsApp chat on a teacher&rsquo;s phone with a classroom game for practising word stress','(max-width:760px) 90vw, 40vw')}{ann_box()}{tag('English or Kiswahili')}</figure>
   <div class="pair__txt">
@@ -200,7 +200,7 @@ meeting=f'''
 </section>'''
 
 film=f'''
-<section class="film" data-ch="5" data-tone="dark" data-ts="top 8%" data-te="bottom 92%">
+<section class="filmwrap" data-ch="5" data-tone="dark" data-ts="top 8%" data-te="bottom 92%"><div class="film">
   <div class="panel" aria-hidden="true"></div>
   <div class="film__head">
     <p class="lbl"><span class="lbl__t">The film</span></p>
@@ -212,7 +212,7 @@ film=f'''
     <button class="film__play" aria-label="Play the film, 3 minutes 4 seconds"><span class="film__cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg>Play the film&ensp;3:04</span></button>
     <div class="fc"><button class="fc__pp" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-pause" d="M8 5.5v13M16 5.5v13"/></svg></button><span class="fc__t">0:00</span><div class="fc__bar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="184" aria-valuenow="0"><i class="fc__buf"></i><i class="fc__fill"></i></div><span class="fc__d">3:04</span><button class="fc__sp" aria-label="Playback speed">1&times;</button><button class="fc__mute" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-snd" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="i-on" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/><path class="i-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="fc__fs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
   </figure>
-</section>'''
+</div></section>'''
 
 voice=f'''
 <section class="voice" data-ch="5" data-tone="sand">
