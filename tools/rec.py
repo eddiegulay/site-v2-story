@@ -1,6 +1,6 @@
 import asyncio, glob, os, shutil, sys, json
 from playwright.async_api import async_playwright
-P='/workspace/twiga/website-build/v3/presentation/'
+P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/presentation/'
 FPS_JS='''window.__ft=[];(function f(t){window.__ft.push(t);requestAnimationFrame(f)})(performance.now());'''
 async def main(which):
     async with async_playwright() as p:
@@ -10,7 +10,7 @@ async def main(which):
             ctx=await b.new_context(viewport={'width':1440,'height':900},record_video_dir=VD,record_video_size={'width':1440,'height':900})
         else:
             ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,is_mobile=True,has_touch=True,record_video_dir=VD,record_video_size={'width':780,'height':1688})
-        pg=await ctx.new_page(); await pg.goto('http://localhost:8771/site/'); await pg.wait_for_timeout(4200)
+        pg=await ctx.new_page(); await pg.goto(os.environ.get('TWIGA_URL','http://localhost:8771/')); await pg.wait_for_timeout(4200)
         H=await pg.evaluate('document.documentElement.scrollHeight-innerHeight')
         await pg.evaluate(FPS_JS)
         if which=='d':

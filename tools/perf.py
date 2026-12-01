@@ -1,3 +1,4 @@
+import os
 import asyncio, sys, json
 from playwright.async_api import async_playwright
 CSS=sys.argv[1] if len(sys.argv)>1 else ''
@@ -5,7 +6,7 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(channel='chrome')
         ctx=await b.new_context(viewport={'width':1440,'height':900}); pg=await ctx.new_page()
-        await pg.goto('http://localhost:8771/site/'); await pg.wait_for_timeout(3500)
+        await pg.goto(os.environ.get('TWIGA_URL','http://localhost:8771/')); await pg.wait_for_timeout(3500)
         if CSS: await pg.add_style_tag(content=CSS)
         H=await pg.evaluate('document.documentElement.scrollHeight-innerHeight')
         await pg.evaluate('window.__ft=[];(function f(t){window.__ft.push(t);requestAnimationFrame(f)})(performance.now());')

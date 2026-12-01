@@ -1,12 +1,18 @@
-import json, os
-H=os.path.dirname(__file__)
-S=json.load(open(H+'/sizes.json'))
+import json, math, os, re
+H=os.path.dirname(os.path.abspath(__file__))
+def read(path):
+    with open(path,encoding='utf-8') as f: return f.read()
+def write(path, text):
+    with open(path,'w',encoding='utf-8') as f: f.write(text)
+S=json.loads(read(H+'/sizes.json'))
 WA='https://wa.me/255743464912?text=Hi'
 GH='https://github.com/Tanzania-AI-Community/twiga'
 SITE='https://twiga.ai.or.tz'
-MARK=open(H+'/../shared/logos/mark-symbol.svgfrag').read()
+MARK=read(H+'/../shared/logos/mark-symbol.svgfrag')
+LASTMOD='2026-12-01'
+ON=' class="on"'
 
-def pic(n, cls='', alt='', eager=False, sizes=None):
+def pic(n, cls='', alt='', eager=False):
     w,h=S[n]; ld='eager' if eager else 'lazy'
     return (f'<picture class="{cls}"><source type="image/webp" srcset="assets/media/{n}.webp">'
             f'<img src="assets/media/{n}.jpg" width="{w}" height="{h}" alt="{alt}" loading="{ld}" decoding="async"></picture>')
@@ -39,7 +45,7 @@ hero=f'''
 <section class="hero" id="top" data-ch="0">
   <div class="hero__stage">
     <div class="hero__video"><video muted loop playsinline preload="none" poster="assets/media/hero-poster.jpg" aria-label="A teacher typing a question to Twiga on WhatsApp in a classroom"><source media="(max-width:760px)" data-src="assets/media/hero-1080.mp4" type="video/mp4"><source data-src="assets/media/hero-1920.mp4" type="video/mp4"></video></div>
-    <div class="hero__peep" aria-hidden="true">{"".join(f'<img src="assets/media/o-{n}.jpg" width="240" height="320" alt=""{" class=\"on\"" if i==0 else ""} decoding="async">' for i,n in enumerate([6,1,3,5,4,2]))}</div>
+    <div class="hero__peep" aria-hidden="true">{"".join(f'<img src="assets/media/o-{n}.jpg" width="240" height="320" alt=""{ON if i==0 else ""} decoding="async">' for i,n in enumerate([6,1,3,5,4,2]))}</div>
     <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__head">
       <h1 class="hero__t" aria-label="Every teacher deserves a companion">
@@ -79,22 +85,15 @@ drawer=f'''
 <div class="drawer__veil" aria-hidden="true"></div>'''
 
 def ring_net():
-    import math
     s='<svg class="ann ann--net" viewBox="0 0 400 400" aria-hidden="true">'
     pts=[(200+150*math.cos(a),200+150*math.sin(a)) for a in [i*2*math.pi/9-math.pi/2 for i in range(9)]]
     for x,y in pts: s+=f'<line class="viz__ln" pathLength="1" x1="200" y1="200" x2="{x:.1f}" y2="{y:.1f}"/>'
     for x,y in pts: s+=f'<circle class="viz__dot" cx="{x:.1f}" cy="{y:.1f}" r="6"/>'
     s+='<circle class="viz__hub" cx="200" cy="200" r="16"/></svg>'; return s
-def ring_arc():
-    return ('<svg class="ann" viewBox="0 0 400 400" aria-hidden="true"><circle class="viz__ring" cx="200" cy="200" r="150" pathLength="1"/>'
-            '<circle class="viz__dot viz__mv" cx="200" cy="50" r="8"/></svg>')
 def ring_half():
     return ('<svg class="ann" viewBox="0 0 400 400" aria-hidden="true"><path class="viz__ring" pathLength="1" d="M50 200 A150 150 0 0 1 350 200"/>'
             '<path class="viz__ring viz__ring--dim" pathLength="1" d="M350 200 A150 150 0 0 1 50 200"/>'
             '<circle class="viz__dot" cx="50" cy="200" r="8"/><circle class="viz__dot" cx="350" cy="200" r="8"/></svg>')
-
-def slide(img, ann, t, cls=''):
-    return f'<div class="slide {cls}">{img}{ann}{tag(t)}</div>'
 
 def story(sid, ch, steps, texts=None, dark=False, split=False, step=None):
     cls='story'+(' story--dark' if dark else '')+(' story--split' if split else ' story--center')
@@ -119,7 +118,7 @@ HB='<p class="lbl"><span class="lbl__t">What holds teachers back</span></p>'
 scene_steps=[
  dict(img=st_vid('c-board','A teacher writing on a chalkboard'),ann=ann_ring(),tag='Skilled work',txt=f'<p class="story__t">Teaching is <em>skilled</em> work.</p><p class="story__p">Explaining one idea three ways, reading a room, answering the question nobody planned for. All of it done while stretched thin.</p>{ph("STAT","a figure that shows the range of what teachers do in a day")}'),
  dict(img=st_img('st-room','Adults seated at desks in a classroom, seen from behind'),ann=ring_net(),tag='1 teacher',txt=f'{HB}<p class="story__t">One teacher, <em>a full room.</em></p><p class="story__p">Many subjects, many students, one person at the front holding it all together.</p>'),
- dict(img=st_img('st-board','A chalkboard with a topic written on it'),ann=ring_arc(),tag='Books',txt=f'{HB}<p class="story__t">Often, the teacher <em>is the textbook.</em></p><p class="story__p">When there aren&rsquo;t enough books to go round, every explanation starts at the board.</p>{ph("STAT","textbook-to-student ratio, with source")}'),
+ dict(img=st_img('st-board','A chalkboard with a topic written on it'),ann=ann_ring(),tag='Books',txt=f'{HB}<p class="story__t">Often, the teacher <em>is the textbook.</em></p><p class="story__p">When there aren&rsquo;t enough books to go round, every explanation starts at the board.</p>{ph("STAT","textbook-to-student ratio, with source")}'),
  dict(img=st_img('st-books','Hands writing in an exercise book'),ann=ring_half(),tag='Marking',txt=f'{HB}<p class="story__t">Then come <em>the exercise books.</em></p><p class="story__p">Exercise books, tests and revision papers, a stack for every class, every week.</p>{ph("STAT","marking load per teacher, with source")}'),
  dict(img=st_img('st-desk','A desk with a computer monitor and notebooks'),ann=ann_box(),tag='After hours',txt=f'{HB}<p class="story__t">And tomorrow&rsquo;s class <em>still needs preparing.</em></p><p class="story__p">The day doesn&rsquo;t end when the bell rings.</p>{ph("STAT","preparation hours per week, with source")}'),
  dict(img=st_img('t-handbag','A teacher holding a phone at a wooden desk'),ann=ann_ring(),tag='Support',txt=f'{HB}<p class="story__t">And few people <em>to ask.</em></p><p class="story__p">When a hard question comes up in the middle of a lesson, there is rarely anyone to turn to.</p>'),
@@ -168,7 +167,7 @@ day_items=[
 def day_story():
     steps, texts = [], []
     for i,c in enumerate(day_items):
-        nav=''.join(f'<span{" class=\"on\"" if j==i else ""}>{d["k"].split()[0]}</span>' for j,d in enumerate(day_items))
+        nav=''.join(f'<span{ON if j==i else ""}>{d["k"].split()[0]}</span>' for j,d in enumerate(day_items))
         items=''.join(f'<li><p class="dark__k">{a}</p><p class="dark__v">{b}</p></li>' for a,b in c['items'])
         texts.append(f'{label("04","A teacher&rsquo;s day with Twiga")}<p class="day__nav">{nav}</p>'
                      f'<h2 class="chap__t">{c["t"]}</h2><p class="chap__p">{c["p"]}</p><ul class="dark__l">{items}</ul>{wa_pill()}')
@@ -267,8 +266,10 @@ CREDITS=[('Twiga is built by',[('taic-ink.png',720,182,'Tanzania AI Community','
               ('tib-ink.png',580,189,'TIB, Leibniz Information Centre for Science and Technology','TIB, research partner, MOU signed','https://www.tib.eu/en/')]),
  ('Supported by',[('meta-ink.png',230,178,'Meta','Meta, Llama Impact Grant 2024','https://www.meta.com/'),
                   ('neon-ink.png',466,244,'Neon','Neon, database infrastructure','https://neon.com/')])]
-credits='<section class="credits" data-ch="5">'+''.join(f'''
-  <div class="credits__grp"><p class="credits__k">{k}</p><div class="credits__logos">{''.join(f'<a href="{u}" target="_blank" rel="noopener"><figure><img src="assets/logos/{f}" width="{w}" height="{h}" alt="{alt}" loading="lazy"><figcaption>{cap}</figcaption></figure></a>' for f,w,h,alt,cap,u in L)}</div></div>''' for k,L in CREDITS)
+def credits(labels=None, root=''):
+    labels=labels or [k for k,_ in CREDITS]
+    return '<section class="credits" data-ch="5">'+''.join(f'''
+  <div class="credits__grp"><p class="credits__k">{k}</p><div class="credits__logos">{''.join(f'<a href="{u}" target="_blank" rel="noopener"><figure><img src="{root}assets/logos/{f}" width="{w}" height="{h}" alt="{alt}" loading="lazy"><figcaption>{cap}</figcaption></figure></a>' for f,w,h,alt,cap,u in L)}</div></div>''' for k,(_,L) in zip(labels,CREDITS))+'</section>'
 footer=f'''
 <footer class="footwrap" data-tone="dark" data-ts="bottom 104%" data-te="bottom top" data-ch="5" id="join"><div class="foot">
   <div class="panel" aria-hidden="true"></div>
@@ -322,8 +323,7 @@ def jsonld(lang):
          'url':SITE+'/','description':DESC['en'],'isAccessibleForFree':True,'inLanguage':['en','sw'],
          'offers':{'@type':'Offer','price':'0','priceCurrency':'TZS'},'audience':{'@type':'EducationalAudience','educationalRole':'teacher'},
          'publisher':{'@id':SITE+'/#org'}}
-    import re as _re
-    strip=lambda h:_re.sub(r'<[^>]+>','',_re.sub(r'<span class="ph".*?</span>','',h)).replace('&ldquo;','\u201c').replace('&rdquo;','\u201d').replace('&rsquo;','\u2019').strip()
+    strip=lambda h:re.sub(r'<[^>]+>','',re.sub(r'<span class="ph".*?</span>','',h)).replace('&ldquo;','\u201c').replace('&rdquo;','\u201d').replace('&rsquo;','\u2019').strip()
     faqd={'@type':'FAQPage','@id':URL[lang]+'#faq','inLanguage':lang,'mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':strip(a)}} for q,a in (FAQ_EN if lang=='en' else FAQ_SW)[1]]}
     page={'@type':'WebPage','@id':URL[lang],'url':URL[lang],'name':TITLE[lang],'description':DESC[lang],'inLanguage':lang,'isPartOf':{'@id':SITE+'/#website'},'about':{'@id':SITE+'/#app'},'primaryImageOfPage':SITE+'/og.jpg'}
     g=[org,site,app,page,faqd] if lang=='en' else [page,faqd]
@@ -375,7 +375,7 @@ page=f'''<!doctype html>
 <body>
 {chrome}
 <main>
-{hero}{scenes}{facts}{twiga}{day_story()}{meeting}{film}{voice}{faq(FAQ_EN)}{quote}{credits}
+{hero}{scenes}{facts}{twiga}{day_story()}{meeting}{film}{voice}{faq(FAQ_EN)}{quote}{credits()}
 </main>
 {footer}
 {drawer}
@@ -386,23 +386,21 @@ page=f'''<!doctype html>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>'''
-open(H+'/page.html','w').write(page)
 
 sw_page=f'''<!doctype html>
 <html lang="sw">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="../">
 {head("sw")}
-<link rel="preload" href="assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" href="../assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body class="sw">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{MARK}</svg>
 <header class="sw__top">
-  <a class="sw__brand" href="sw/"><svg class="top__mark" aria-hidden="true"><use href="#twiga-mark"/></svg><span>Twiga</span></a>
-  <a class="pill pill--line" href="./" hreflang="en" lang="en">English</a>
+  <a class="sw__brand" href="./"><svg class="top__mark" aria-hidden="true"><use href="#twiga-mark"/></svg><span>Twiga</span></a>
+  <a class="pill pill--line" href="../" hreflang="en" lang="en">English</a>
 </header>
 <main>
 <section class="sw__hero">
@@ -411,19 +409,21 @@ sw_page=f'''<!doctype html>
   <p>{wa_pill('Tuma Hi kwenye WhatsApp')}</p>
 </section>
 {faq(FAQ_SW,'Maswali ya walimu')}
-{credits.replace('Twiga is built by','Twiga anajengwa na').replace('>Partners<','>Washirika<').replace('Supported by','Kwa msaada wa')}
+{credits(['Twiga anajengwa na','Washirika','Kwa msaada wa'],'../')}
 </main>
-<footer class="sw__foot"><p>&copy; 2026 Twiga. Programu huria chini ya leseni ya MIT.</p><p><a href="{GH}" target="_blank" rel="noopener">GitHub</a> <a href="./" hreflang="en" lang="en">English</a></p></footer>
+<footer class="sw__foot"><p>&copy; 2026 Twiga. Programu huria chini ya leseni ya MIT.</p><p><a href="{GH}" target="_blank" rel="noopener">GitHub</a> <a href="../" hreflang="en" lang="en">English</a></p></footer>
 </body>
 </html>'''
-open(H+'/sw.html','w').write(sw_page)
 
 root={'robots.txt':f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n',
  'sitemap.xml':'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+''.join(
-   f'  <url><loc>{URL[l]}</loc><lastmod>2026-12-01</lastmod>'+''.join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{URL[a]}"/>' for a in ('en','sw'))+f'<xhtml:link rel="alternate" hreflang="x-default" href="{URL["en"]}"/></url>\n' for l in ('en','sw'))+
+   f'  <url><loc>{URL[l]}</loc><lastmod>{LASTMOD}</lastmod>'+''.join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{URL[a]}"/>' for a in ('en','sw'))+f'<xhtml:link rel="alternate" hreflang="x-default" href="{URL["en"]}"/></url>\n' for l in ('en','sw'))+
    ''.join(f'  <url><loc>{SITE}{p}</loc></url>\n' for p in ('/guide/teachers','/guide/developers'))+'</urlset>\n',
  'site.webmanifest':json.dumps({'name':'Twiga','short_name':'Twiga','description':DESC['en'],'start_url':'/','display':'browser','background_color':'#F7F3EB','theme_color':'#F7F3EB',
    'icons':[{'src':'/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'/icon-512.png','sizes':'512x512','type':'image/png'}]},indent=1)+'\n'}
-os.makedirs(H+'/root',exist_ok=True)
-for k,v in root.items(): open(H+'/root/'+k,'w').write(v)
-print(len(page))
+
+if __name__=='__main__':
+    write(H+'/page.html',page)
+    write(H+'/sw.html',sw_page)
+    os.makedirs(H+'/root',exist_ok=True)
+    for k,v in root.items(): write(H+'/root/'+k,v)

@@ -1,3 +1,4 @@
+import os
 import asyncio, sys, io
 from playwright.async_api import async_playwright
 from PIL import Image
@@ -7,7 +8,7 @@ async def main():
         b=await p.chromium.launch(channel='chrome')
         if MODE=='d': ctx=await b.new_context(viewport={'width':1440,'height':900}); scale=1
         else: ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,is_mobile=True,has_touch=True); scale=2
-        pg=await ctx.new_page(); await pg.goto('http://localhost:8771/site/',wait_until='networkidle'); await pg.wait_for_timeout(3500)
+        pg=await ctx.new_page(); await pg.goto(os.environ.get('TWIGA_URL','http://localhost:8771/'),wait_until='networkidle'); await pg.wait_for_timeout(3500)
         go=lambda y: pg.evaluate(f'TW.lenis?TW.lenis.scrollTo({y},{{immediate:true}}):scrollTo(0,{y})')
         H=await pg.evaluate('document.documentElement.scrollHeight'); vh=await pg.evaluate('innerHeight')
         for y in range(0,H,350): await go(y); await pg.wait_for_timeout(50)

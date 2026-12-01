@@ -1,6 +1,6 @@
 import sys,os
 from PIL import Image,ImageDraw,ImageFont
-R=sys.argv[1]; W='/workspace/twiga/website-inspiration/walton/'; S=f'/workspace/twiga/website-build/v3/shots/{R}/'
+R=sys.argv[1]; W=os.environ['TWIGA_INSPIRATION']+'/'; S=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+f'/shots/{R}/'
 M=[('01-hero',[('02-hero-headline-where-opportunity-takes-root','d-01-hero')]),
 ('02-belief',[('03-intro-statement-01','d-02-belief')]),
 ('03-collage',[('04-collage-parallax','d-03-collage')]),
@@ -18,7 +18,7 @@ M=[('01-hero',[('02-hero-headline-where-opportunity-takes-root','d-01-hero')]),
 ('15-quote',[('38-quote-sticky-bw','d-15-quote')]),
 ('16-footer',[('37-footer-related-content','d-16-footer')]),
 ('00-nav-menu',[('39-menu-open','d-00-menu')])]
-f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',18)
+f=ImageFont.load_default(18)
 def load_w(n):
     im=Image.open(W+n+'.webp').convert('RGB'); w,h=im.size; return im.crop((0,int(h*.085),w,int(h*.935)))
 allrows=[]
@@ -35,7 +35,7 @@ for part,pairs in M:
     if not tiles: continue
     o=Image.new('RGB',(1480,sum(t.height for t in tiles)),(24,24,22)); y=0
     for t in tiles: o.paste(t,(0,y)); y+=t.height
-    d=f'/workspace/twiga/website-build/v3/parts/{part}/'; os.makedirs(d,exist_ok=True); o.save(d+f'{R}-compare.jpg',quality=82)
+    d=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+f'/parts/{part}/'; os.makedirs(d,exist_ok=True); o.save(d+f'{R}-compare.jpg',quality=82)
     allrows.append(o)
 print('parts',len(allrows))
 if len(sys.argv)>2:

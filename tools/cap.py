@@ -1,8 +1,8 @@
 import asyncio, sys, os
 from playwright.async_api import async_playwright
 R=sys.argv[1]; MODE=sys.argv[2] if len(sys.argv)>2 else 'd'; ONLY=sys.argv[3].split(',') if len(sys.argv)>3 else None
-URL='http://localhost:8771/site/'+('?review=1' if 'review' in R else '')
-O=f'/workspace/twiga/website-build/v3/shots/{R}/'; os.makedirs(O,exist_ok=True)
+URL=os.environ.get('TWIGA_URL','http://localhost:8771/')+('?review=1' if 'review' in R else '')
+O=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+f'/shots/{R}/'; os.makedirs(O,exist_ok=True)
 # (name, kind, selector, value)  kind: top=element top + v*vh ; pin = pin trigger containing selector at progress v
 D=[('01-hero','y',None,0),('02-belief','top','.belief',0),('03-collage','top','.collage',.55),
  ('04-question-a','pin','.question__stage',.02),('04-question-b','pin','.question__stage',.42),('04-question-c','pin','.question__stage',.8),

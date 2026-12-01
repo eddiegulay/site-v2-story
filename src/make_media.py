@@ -1,6 +1,7 @@
 import os, sys, json, subprocess
 from PIL import Image, ImageOps
-DM='/workspace/twiga/drive-media/'; V2='/workspace/twiga/website-build/v2/shared/media/'; SRC=V2+'src/'
+# source folders: TWIGA_DRIVE_MEDIA (original photos and videos), TWIGA_V2_MEDIA (graded stills from the v2 site)
+DM=os.environ['TWIGA_DRIVE_MEDIA']+'/'; V2=os.environ['TWIGA_V2_MEDIA']+'/'; SRC=V2+'src/'
 O='shared/media/'; T='/tmp/v3grade/'; os.makedirs(O,exist_ok=True); os.makedirs(T,exist_ok=True)
 G="eq=contrast=1.06:saturation=0.78:gamma=0.97,colorbalance=rs=0.035:gs=0.01:bs=-0.04:rm=0.03:bm=-0.03,curves=all='0/0.05 0.5/0.5 1/0.95'"
 # name: (source, frac box l,t,r,b, long side, graded?)

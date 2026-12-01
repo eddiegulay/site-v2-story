@@ -2,7 +2,7 @@ import sys,glob,os
 from PIL import Image,ImageDraw,ImageFont
 d=sys.argv[1]; pat=sys.argv[2]; out=sys.argv[3]; cols=int(sys.argv[4]) if len(sys.argv)>4 else 3; W=int(sys.argv[5]) if len(sys.argv)>5 else 600
 fs=sorted(glob.glob(os.path.join(d,pat)))
-f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',14)
+f=ImageFont.load_default(14)
 ims=[Image.open(x).convert('RGB') for x in fs]
 H=max(int(im.height*W/im.width) for im in ims)
 rows=(len(ims)+cols-1)//cols
