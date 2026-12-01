@@ -216,11 +216,10 @@ film=f'''
 
 voice=f'''
 <section class="voice" data-ch="5" data-tone="sand">
-  <figure class="voice__photo shot"><span class="voice__ph">Teacher photo, with consent</span>{tag('Teacher')}</figure>
+  <figure class="voice__photo shot">{hpic('v-panel',(1600,2400),alt="Panel at the Teaching Competence Competition for Tanzanian Teachers&rsquo; Digital Technology Application, University of Dar es Salaam, 28 August 2026.",sizes="(max-width:760px) 100vw, min(1200px, 88vw)")}</figure>
   <blockquote class="voice__q">
-    <p class="voice__t" data-reveal>&ldquo;A teacher&rsquo;s own words about Twiga will go here.&rdquo;</p>
-    <p class="voice__who" data-reveal><b>Teacher&rsquo;s name</b>Subject, school, region</p>
-    {ph('QUOTE','a teacher&rsquo;s own words, with consent, plus their name, subject, school and photo')}
+    <p class="voice__t" data-reveal>Where teaching skill meets the tools.</p>
+    <p class="voice__who" data-reveal><b>Award ceremony</b>University of Dar es Salaam, 28 August 2026</p>
   </blockquote>
 </section>'''
 

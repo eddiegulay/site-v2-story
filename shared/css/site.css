@@ -252,11 +252,11 @@ html:not(.js) .film__play{display:none}
 html.js.film-on .wapill{opacity:0;pointer-events:none}
 
 /* ---------- A TEACHER'S VOICE ---------- */
-.voice{display:grid;grid-template-columns:5fr 6fr;gap:7vw;align-items:center;padding:20vh var(--pad)}
-.voice__photo{aspect-ratio:4/5;width:min(100%,64vh);justify-self:end;background:#D3C3A6}
+.voice{display:grid;grid-template-columns:1fr;gap:4.5vh;align-items:start;padding:16vh var(--pad);max-width:1200px;margin-inline:auto;width:100%;box-sizing:border-box}
+.voice__photo{aspect-ratio:4032/2268;width:100%;justify-self:stretch;background:#D3C3A6}
 .voice__ph{position:absolute;inset:0;display:grid;place-items:center;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(20,20,18,.45)}
-.voice__photo .tag{left:6%;top:auto;bottom:6%;transform:none}
-.voice__q{max-width:560px}
+.voice__photo .tag{left:2.2%;top:3.2%;bottom:auto;transform:none}
+.voice__q{max-width:720px}
 .voice__t{font:400 clamp(30px,3vw,48px)/1.14 var(--serif);font-style:italic;letter-spacing:-.012em;margin-bottom:28px}
 .voice__who{font:400 14px/1.5 var(--sans);color:var(--fg-2)}
 .voice__who b{display:block;font-weight:600;color:var(--fg)}
@@ -380,8 +380,8 @@ html:not(.js) .film,html.rm .film{background:var(--ink);color:var(--cream);--fg:
   .film{padding:12vh 22px}
   .fc{gap:10px;padding:30px 12px 10px}
   .fc__d{display:none}
-  .voice{grid-template-columns:1fr;padding:14vh 22px;gap:6vh}
-  .voice__photo{justify-self:start;width:78vw}
+  .voice{padding:12vh 22px;gap:3.5vh}
+  .voice__photo{width:100%}
   .pair,.pair--flip{grid-template-columns:1fr;gap:5vh;padding:4vh 22px 12vh}
   .pair__photo,.pair--flip .pair__photo{width:100%;order:0;justify-self:stretch}
   .story__frame{top:14vh;width:calc(100vw - 44px);transform:translateX(-50%)}
