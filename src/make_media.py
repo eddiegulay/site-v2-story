@@ -25,7 +25,7 @@ tiles={
 # hi-res photos: python3 src/make_media.py hires <originals folder>
 # name: (file in ORIG, video time in s or None, frac box l,t,r,b, widths)
 hires={
- 'h-classroom':('PXL_20260522_084510216.jpg',None,(0,0,1,1),(1600,2400)),
+ 'h-classroom':('PXL_20260522_084517381.mp4',1.967,(0,0,1,1),(1600,2400)),
  'h-lab':('PXL_20260718_124053574.mp4',28,(.06,0,.62,1),(1000,1600)),
  'h-chat':('PXL_20260718_124053574.mp4',34,(.3,0,.86,1),(1000,1600)),
  'h-team':('PXL_20260522_090446639.jpg',None,(0,0,1,1),(1600,2400)),

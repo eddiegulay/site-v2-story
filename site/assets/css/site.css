@@ -318,6 +318,7 @@ html:not(.js) .foot,html.rm .foot{background:var(--ink)}
 .credits__logos{display:flex;gap:3.5vw;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
 .credits__logos img{height:44px;width:auto}
 .credits__logos img[src*="tib-"]{height:58px;margin-bottom:-7px}
+.credits__logos img[src*="tie."]{height:56px}
 .credits__logos figcaption{font:400 12px/1.4 var(--sans);color:var(--fg-2);margin-top:12px}
 .credits{display:flex;flex-wrap:wrap;justify-content:center;gap:6vh 6vw;padding:0 var(--pad) 18vh}
 .credits__k{font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-2);margin-bottom:10px}

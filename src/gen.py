@@ -263,7 +263,8 @@ joins=[('Teachers','Send Hi on WhatsApp',WA,'+255 743 464 912. No new app to ins
 CREDITS=[('Twiga is built by',[('taic-ink.png',720,182,'Tanzania AI Community','Tanzania AI Community, Dar es Salaam','https://ai.or.tz/'),
                                ('kthais-ink.png',720,143,'KTH AI Society','KTH AI Society, Stockholm','https://kthais.com/')]),
  ('Partners',[('aaltoai-ink.png',760,170,'Aalto AI Society','Aalto AI Society, development partner','https://www.aaltoai.com/'),
-              ('tib-ink.png',580,189,'TIB, Leibniz Information Centre for Science and Technology','TIB, research partner, MOU signed','https://www.tib.eu/en/')]),
+              ('tib-ink.png',580,189,'TIB, Leibniz Information Centre for Science and Technology','TIB, research partner, MOU signed','https://www.tib.eu/en/'),
+              ('tie.png',451,553,'Tanzania Institute of Education','TIE, curriculum partner, MOU signed','https://www.tie.go.tz/')]),
  ('Supported by',[('meta-ink.png',230,178,'Meta','Meta, Llama Impact Grant 2024','https://www.meta.com/'),
                   ('neon-ink.png',466,244,'Neon','Neon, database infrastructure','https://neon.com/')])]
 def credits(labels=None, root=''):
