@@ -98,7 +98,11 @@ html.js.at-foot .wapill{opacity:0;transform:translate(-50%,24px);pointer-events:
 .hero__video video{width:100%;height:100%;object-fit:cover}
 .hero__video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,18,.1) 30%,rgba(20,20,18,.78));opacity:var(--dim,0)}
 .hero__veil{position:absolute;inset:-1px;background:var(--cream);-webkit-mask-image:radial-gradient(ellipse var(--rx,0px) var(--ry,0px) at var(--x,50%) var(--y,50%),transparent 96%,#000 100%);mask-image:radial-gradient(ellipse var(--rx,0px) var(--ry,0px) at var(--x,50%) var(--y,50%),transparent 96%,#000 100%)}
-.hero__head{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:5vh}
+.hero__head{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-bottom:9vh}
+.hero__peep{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;border-radius:50%;background:#2A2925;pointer-events:none}
+.hero__peep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.hero__peep img.on{opacity:1}
+.hero__veil{--pl:max(var(--pad),calc(50% - 620px));clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--pl) calc(100% - var(--pk,0px)),calc(100% - var(--pl)) calc(100% - var(--pk,0px)),calc(100% - var(--pl)) 100%,var(--pl) 100%,var(--pl) calc(100% - var(--pk,0px)))}
 .hero__o{display:inline}
 .hero__mark{position:absolute;left:0;right:0;top:56%;bottom:0;pointer-events:none}
 html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
@@ -334,7 +338,7 @@ html:not(.js) .story--split .slide,html.rm .story--split .slide,.story.is-static
 /* static hero and tones: no JS or reduced motion */
 html:not(.js) .hero,html.rm .hero{height:auto}
 html:not(.js) .hero__stage,html.rm .hero__stage{position:relative;height:auto;display:flex;flex-direction:column;overflow:visible}
-html:not(.js) .hero__veil,html.rm .hero__veil{display:none}
+html:not(.js) .hero__veil,html.rm .hero__veil,html:not(.js) .hero__peep,html.rm .hero__peep{display:none}
 html:not(.js) .hero__head,html.rm .hero__head{order:0;height:auto;padding:18vh 0 10vh}
 html:not(.js) .hero__video,html.rm .hero__video{position:relative;order:1;width:calc(100% - 2*var(--pad));margin:0 auto;aspect-ratio:16/9}
 html:not(.js) .hero__belief,html.rm .hero__belief{position:relative;order:2;left:auto;bottom:auto;margin:16vh auto;padding:0 var(--pad);color:var(--ink)}

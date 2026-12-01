@@ -39,6 +39,7 @@ hero=f'''
 <section class="hero" id="top" data-ch="0">
   <div class="hero__stage">
     <div class="hero__video"><video muted loop playsinline autoplay preload="auto" poster="assets/media/hero-poster.jpg" aria-label="A teacher typing a question to Twiga on WhatsApp in a classroom"><source media="(max-width:760px)" src="assets/media/hero-1080.mp4" type="video/mp4"><source src="assets/media/hero-1920.mp4" type="video/mp4"></video></div>
+    <div class="hero__peep" aria-hidden="true">{"".join(f'<img src="assets/media/o-{n}.jpg" width="240" height="320" alt=""{" class=\"on\"" if i==0 else ""} decoding="async">' for i,n in enumerate([6,1,3,5,4,2]))}</div>
     <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__head">
       <h1 class="hero__t" aria-label="Every teacher deserves a companion">

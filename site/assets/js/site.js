@@ -102,12 +102,13 @@
   $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href'); if(h.length<2)return; var t=$(h); if(!t)return; e.preventDefault(); setMenu(false); go(t)})});
 
   /* ---------- loader + hero intro ---------- */
-  var heroLines=$$('.hero__t .ln>span');
+  var heroLines=$$('.hero__t .ln>span'), heroPeek={v:0,f:null};
   function intro(){
     html.classList.add('loaded');
     if(rm) return;
     gsap.to(heroLines,{yPercent:0,duration:1.5,ease:E,stagger:.09,delay:.35});
     gsap.to('.hero__sub',{opacity:1,duration:1,delay:1.1});
+    gsap.to(heroPeek,{v:1,duration:1.4,ease:E,delay:1.2,onUpdate:function(){if(heroPeek.f)heroPeek.f()}});
   }
   if(!rm){gsap.set(heroLines,{yPercent:105})}
   gsap.to('.loader__mark',{opacity:1,duration:.6,ease:'power1.out'});
@@ -120,7 +121,13 @@
   (function(){
     var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), o=$('.hero__o'), veil=$('.hero__veil'), vid=$('.hero__video'), bel=$('.hero__belief'), sub=$('.hero__sub');
     if(!o) return;
-    var GROW=1.12, M={}, pr={p:0};
+    var GROW=1.12, M={}, pr={p:0}, peep=$('.hero__peep'), pics=peep?$$('img',peep):[], cur=0;
+    function peek(){veil.style.setProperty('--pk',((mobile?10:13)*heroPeek.v*(1-smooth(seg(pr.p,.005,.12))))+'vh')}
+    heroPeek.f=peek;
+    if(pics.length>1) setInterval(function(){
+      if(pr.p>.005||document.hidden) return;
+      pics[cur].classList.remove('on'); cur=(cur+1)%pics.length; pics[cur].classList.add('on');
+    },1100);
     function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))}
     function smooth(t){return t*t*(3-2*t)}
     function counter(font,ch){
@@ -146,6 +153,7 @@
       var cx=rO.left+k.x, cy=base+k.y;
       M.ox=cx-rH.left; M.oy=cy-rH.top; M.cx=cx-rS.left; M.cy=cy-rS.top;
       M.rx=k.rx*GROW; M.ry=k.ry*GROW;
+      if(peep) gsap.set(peep,{left:M.cx-M.rx,top:M.cy-M.ry,width:2*M.rx,height:2*M.ry});
       var fx=Math.max(M.cx,rS.width-M.cx), fy=Math.max(M.cy,rS.height-M.cy);
       M.S=Math.sqrt(Math.pow(fx/k.rx,2)+Math.pow(fy/k.ry,2))*1.04;
     }
@@ -158,6 +166,8 @@
       veil.style.visibility=done?'hidden':'visible';
       gsap.set(vid,{scale:1.18-.18*z});
       if(p>0) gsap.set(sub,{opacity:1-seg(p,.02,.1)});
+      if(peep) peep.style.opacity=1-seg(p,.005,.03);
+      peek();
       vid.style.setProperty('--dim',seg(p,.56,.68));
       var b=seg(p,.62,.74); gsap.set(bel,{opacity:b,y:40*(1-b)});
     }
