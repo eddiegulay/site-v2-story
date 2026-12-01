@@ -1,13 +1,15 @@
 /* Twiga v3: one continuous story. Square edges everywhere; only pills are rounded. No shadows. */
-@font-face{font-family:"Fraunces";src:url(../fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Fraunces";src:url(../fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Caslon Cond";src:url(../fonts/libre-caslon-condensed.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Caslon Cond";src:url(../fonts/libre-caslon-condensed-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader.woff2) format("woff2");font-weight:300 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-italic.woff2) format("woff2");font-weight:300 600;font-style:italic;font-display:swap}
 @font-face{font-family:"Plus Jakarta Sans";src:url(../fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 
 :root{
   --cream:#F7F3EB; --cream-2:#EFE8DB; --ink:#141412; --ink-2:#1C1B18; --mute:#6F695F; --mute-d:#A39C8F;
   --red:#D6431E; --yellow:#E8E23A; --sand:#E6D8BF;
   --fg:var(--ink); --fg-2:var(--mute); --rule:rgba(20,20,18,.22);
-  --display:"Fraunces",Georgia,serif; --serif:"Fraunces",Georgia,serif; --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+  --display:"Caslon Cond","Times New Roman",serif; --serif:"Newsreader",Georgia,serif; --sans:"Plus Jakarta Sans",system-ui,sans-serif;
   --pad:clamp(20px,5.2vw,88px);
   --ease:cubic-bezier(.22,1,.36,1);
 }
@@ -160,7 +162,7 @@ html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
 .story--dark,.film{--fg:var(--cream);--fg-2:var(--mute-d);--rule:rgba(243,238,228,.24);color:var(--fg)}
 .story__stage>.panel~*{z-index:1}
 .film{position:relative}.film>:not(.panel){position:relative}
-.day__nav{display:flex;gap:18px;margin:-6px 0 26px;font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2)}
+.day__nav{display:flex;gap:22px;margin:4px 0 44px;font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2)}
 .day__nav span{padding-bottom:6px;border-bottom:1px solid transparent}
 .day__nav .on{color:var(--yellow);border-color:var(--yellow)}
 .story__txt .lbl+.story__t{margin-top:4px}
@@ -176,13 +178,14 @@ html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
 .slide--chat picture img{object-fit:contain}
 .slide--chat .tag{left:7%;top:4.5%;transform:none}
 .slide__cap{position:absolute;left:7%;right:7%;bottom:4.5%;font:400 12px/1.4 var(--sans);color:var(--mute)}
-.chap__t{font:400 clamp(36px,3.6vw,58px)/1.06 var(--serif);letter-spacing:-.015em;margin-bottom:18px}
-.chap__p{font-size:18px;line-height:1.5;margin-bottom:16px}
+.chap__t{font:400 clamp(36px,3.6vw,58px)/1.06 var(--serif);letter-spacing:-.015em;margin-bottom:24px}
+.chap__p{font-size:18px;line-height:1.55;margin-bottom:16px}
+.story--dark .chap__p{margin-bottom:38px;max-width:27em}
 .chap__body{font-size:16px;line-height:1.6;color:var(--fg-2)}
 .dark__intro{font:400 clamp(24px,2vw,30px)/1.3 var(--serif);margin-bottom:28px}
-.dark__l{margin-bottom:34px}
-.dark__l li{margin-bottom:18px;border-left:1px solid var(--rule);padding-left:18px}
-.dark__k{font:600 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.dark__l{margin-bottom:46px}
+.dark__l li{margin-bottom:24px;border-left:1px solid var(--rule);padding:2px 0 2px 20px}
+.dark__k{font:600 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
 .dark__v{font-size:15px;line-height:1.5;color:var(--fg-2)}
 html:not(.js) .story--dark,html.rm .story--dark{background:var(--ink);color:var(--cream);--fg:var(--cream);--fg-2:var(--mute-d);--rule:rgba(243,238,228,.24)}
 
@@ -198,15 +201,16 @@ html:not(.js) .story--dark,html.rm .story--dark{background:var(--ink);color:var(
 
 /* ---------- DID YOU KNOW ---------- */
 .facts{padding:18vh var(--pad) 20vh}
+.facts{text-align:center}
 .facts__k{max-width:1180px;margin:0 auto 9vh;font:400 clamp(32px,3.4vw,54px)/1.08 var(--serif);letter-spacing:-.015em}
 .facts__k em{display:block}
 .facts__l{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);max-width:1180px;margin:0 auto}
-.facts__l li{padding:0 3vw;border-left:1px solid var(--rule)}
-.facts__l li:first-child{border-left:0;padding-left:0}
+.facts__l li{padding:0 2vw;border-left:1px solid var(--rule)}
+.facts__l li:first-child{border-left:0}
 .facts__n{font:400 clamp(64px,7vw,124px)/.9 var(--display);letter-spacing:-.01em;margin-bottom:18px;white-space:nowrap}
 .facts__n small{font-size:.42em;margin-left:.12em;letter-spacing:.02em;text-transform:uppercase}
 .facts__src{max-width:1180px;margin:7vh auto 0;font:400 12px/1.5 var(--sans);color:var(--fg-2)}
-.facts__p{font-size:18px;line-height:1.45;color:var(--fg);max-width:16em}
+.facts__p{font-size:18px;line-height:1.45;color:var(--fg);max-width:16em;margin:0 auto}
 
 /* ---------- EVIDENCE over a full-bleed photo ---------- */
 .proof{position:relative;min-height:125vh;display:flex;align-items:center;padding:16vh var(--pad);overflow:hidden}
