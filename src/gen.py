@@ -46,7 +46,7 @@ hero=f'''
         <span class="ln"><span>deserves a</span></span>
         <span class="ln"><span>c<span class="hero__o">o</span>mpanion</span></span>
       </h1>
-      <p class="hero__sub">Twiga is an open-source AI teaching companion for Tanzania&rsquo;s secondary school teachers, on WhatsApp.</p>
+      <p class="hero__sub">Twiga is a teaching companion for Tanzania&rsquo;s secondary school teachers, on WhatsApp.</p>
     </div>
     <div class="hero__belief">
       {label('01')}
