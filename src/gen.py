@@ -289,8 +289,8 @@ page=f'''<!doctype html>
 <meta name="description" content="Twiga is an open-source AI teaching companion for Tanzania's secondary school teachers, on WhatsApp, before, during and after class.">
 <meta name="theme-color" content="#F3EEE4">
 <link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/libre-caslon-condensed-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.className+=' js';if(/[?&]review=1/.test(location.search))document.documentElement.className+=' review';</script>
 </head>

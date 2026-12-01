@@ -120,21 +120,34 @@
   (function(){
     var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), o=$('.hero__o'), veil=$('.hero__veil'), vid=$('.hero__video'), bel=$('.hero__belief'), sub=$('.hero__sub');
     if(!o) return;
-    var HOLE={x:.8,y:.88}, COUNTER={x:.56,y:.76}, M={}, pr={p:0};
+    var GROW=1.12, M={}, pr={p:0};
     function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))}
     function smooth(t){return t*t*(3-2*t)}
+    function counter(font,ch){
+      var c=document.createElement('canvas').getContext('2d',{willReadFrequently:true}); c.font=font;
+      var m=c.measureText(ch), pad=8, W=Math.ceil(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)+pad*2, H=Math.ceil(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)+pad*2;
+      c.canvas.width=W; c.canvas.height=H; c.font=font; c.fillStyle='#000';
+      var ox=pad+m.actualBoundingBoxLeft, oy=pad+m.actualBoundingBoxAscent; c.fillText(ch,ox,oy);
+      var d=c.getImageData(0,0,W,H).data, ink=function(x,y){return d[(y*W+x)*4+3]>110};
+      var cx=Math.round(W/2), cy=Math.round(H/2), l,r,t,bt,i;
+      for(i=0;i<2;i++){
+        for(l=cx;l>0&&!ink(l,cy);l--); for(r=cx;r<W-1&&!ink(r,cy);r++); cx=Math.round((l+r)/2);
+        for(t=cy;t>0&&!ink(cx,t);t--); for(bt=cy;bt<H-1&&!ink(cx,bt);bt++); cy=Math.round((t+bt)/2);
+      }
+      return {x:(l+r)/2-ox, y:(t+bt)/2-oy, rx:(r-l)/2, ry:(bt-t)/2};
+    }
     function measure(){
       gsap.set(head,{clearProps:'transform,opacity,visibility'});
       var inner=o.parentNode, ln=inner.parentNode;
       var rS=stage.getBoundingClientRect(), rO=o.getBoundingClientRect(), rI=inner.getBoundingClientRect(), rL=ln.getBoundingClientRect(), rH=head.getBoundingClientRect();
-      var cs=getComputedStyle(o), c=document.createElement('canvas').getContext('2d');
-      c.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
-      var m=c.measureText('O'), top=rO.top-rI.top+rL.top+parseFloat(getComputedStyle(ln).paddingTop);
-      var cy=top+m.fontBoundingBoxAscent-(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2, cx=rO.left+(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2, iw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight, ih=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+      var cs=getComputedStyle(o), font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily, ch=cs.textTransform==='uppercase'?o.textContent.toUpperCase():o.textContent;
+      var c=document.createElement('canvas').getContext('2d'); c.font=font; var fm=c.measureText(ch);
+      var base=rO.top-rI.top+rL.top+parseFloat(getComputedStyle(ln).paddingTop)+fm.fontBoundingBoxAscent, k=counter(font,ch);
+      var cx=rO.left+k.x, cy=base+k.y;
       M.ox=cx-rH.left; M.oy=cy-rH.top; M.cx=cx-rS.left; M.cy=cy-rS.top;
-      M.rx=iw*HOLE.x/2; M.ry=ih*HOLE.y/2;
+      M.rx=k.rx*GROW; M.ry=k.ry*GROW;
       var fx=Math.max(M.cx,rS.width-M.cx), fy=Math.max(M.cy,rS.height-M.cy);
-      M.S=Math.sqrt(Math.pow(fx/(iw*COUNTER.x/2),2)+Math.pow(fy/(ih*COUNTER.y/2),2))*1.04;
+      M.S=Math.sqrt(Math.pow(fx/k.rx,2)+Math.pow(fy/k.ry,2))*1.04;
     }
     function set(p){
       if(!M.S) return;

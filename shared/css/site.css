@@ -1,15 +1,13 @@
 /* Twiga v3: one continuous story. Square edges everywhere; only pills are rounded. No shadows. */
-@font-face{font-family:"Caslon Cond";src:url(../fonts/libre-caslon-condensed.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:"Caslon Cond";src:url(../fonts/libre-caslon-condensed-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(../fonts/newsreader.woff2) format("woff2");font-weight:300 600;font-style:normal;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-italic.woff2) format("woff2");font-weight:300 600;font-style:italic;font-display:swap}
-@font-face{font-family:"Hanken";src:url(../fonts/hanken-grotesk.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(../fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(../fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(../fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 
 :root{
   --cream:#F7F3EB; --cream-2:#EFE8DB; --ink:#141412; --ink-2:#1C1B18; --mute:#6F695F; --mute-d:#A39C8F;
   --red:#D6431E; --yellow:#E8E23A; --sand:#E6D8BF;
   --fg:var(--ink); --fg-2:var(--mute); --rule:rgba(20,20,18,.22);
-  --display:"Caslon Cond","Times New Roman",serif; --serif:"Newsreader",Georgia,serif; --sans:"Hanken",system-ui,sans-serif;
+  --display:"Fraunces",Georgia,serif; --serif:"Fraunces",Georgia,serif; --sans:"Plus Jakarta Sans",system-ui,sans-serif;
   --pad:clamp(20px,5.2vw,88px);
   --ease:cubic-bezier(.22,1,.36,1);
 }
