@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://twiga.ai.or.tz/sitemap.xml

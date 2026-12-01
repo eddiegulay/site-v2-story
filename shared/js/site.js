@@ -27,9 +27,14 @@
     vids.forEach(function(v){io.observe(v)});
   }
 
-  /* hero video: play only while on screen, never under reduced motion */
+  /* hero video: fetched only once the headline is up, plays only while on screen, never under reduced motion */
   var hv=$('.hero__video video');
-  if(hv){ if(rm){hv.removeAttribute('autoplay');hv.pause()} else if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()}).observe(hv)} }
+  function loadHero(){
+    if(!hv||hv.dataset.loaded) return; hv.dataset.loaded='1';
+    $$('source[data-src]',hv).forEach(function(s){s.src=s.dataset.src});
+    hv.load();
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()}).observe(hv);
+  }
 
   /* film: custom minimal controls (play, seek, time, speed, sound, full screen) */
   var film=$('.film'), fv=$('.film__v'), fb=$('.film__play');
@@ -106,14 +111,16 @@
   function intro(){
     html.classList.add('loaded');
     if(rm) return;
+    setTimeout(loadHero,900);
     gsap.to(heroLines,{yPercent:0,duration:1.5,ease:E,stagger:.09,delay:.35});
     gsap.to('.hero__sub',{opacity:1,duration:1,delay:1.1});
     gsap.to(heroPeek,{v:1,duration:1.4,ease:E,delay:1.2,onUpdate:function(){if(heroPeek.f)heroPeek.f()}});
   }
   if(!rm){gsap.set(heroLines,{yPercent:105})}
   gsap.to('.loader__mark',{opacity:1,duration:.6,ease:'power1.out'});
-  var started=false; function start(){if(started)return;started=true;setTimeout(intro,rm?0:650)}
-  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start); setTimeout(start,1800);
+  var started=false; function start(){if(started)return;started=true;setTimeout(intro,rm?0:250)}
+  var heroFonts=['400 1em "Caslon Cond"','italic 400 1em "Caslon Cond"','400 1em "Plus Jakarta Sans"'];
+  (document.fonts&&document.fonts.load?Promise.all(heroFonts.map(function(f){return document.fonts.load(f)})):Promise.resolve()).then(start,start); setTimeout(start,1400);
 
   if(rm){ reducedMotion(); return; }
 

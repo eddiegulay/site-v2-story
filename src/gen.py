@@ -38,7 +38,7 @@ def ann_box(): return '<svg class="ann" viewBox="0 0 400 400" aria-hidden="true"
 hero=f'''
 <section class="hero" id="top" data-ch="0">
   <div class="hero__stage">
-    <div class="hero__video"><video muted loop playsinline autoplay preload="auto" poster="assets/media/hero-poster.jpg" aria-label="A teacher typing a question to Twiga on WhatsApp in a classroom"><source media="(max-width:760px)" src="assets/media/hero-1080.mp4" type="video/mp4"><source src="assets/media/hero-1920.mp4" type="video/mp4"></video></div>
+    <div class="hero__video"><video muted loop playsinline preload="none" poster="assets/media/hero-poster.jpg" aria-label="A teacher typing a question to Twiga on WhatsApp in a classroom"><source media="(max-width:760px)" data-src="assets/media/hero-1080.mp4" type="video/mp4"><source data-src="assets/media/hero-1920.mp4" type="video/mp4"></video></div>
     <div class="hero__peep" aria-hidden="true">{"".join(f'<img src="assets/media/o-{n}.jpg" width="240" height="320" alt=""{" class=\"on\"" if i==0 else ""} decoding="async">' for i,n in enumerate([6,1,3,5,4,2]))}</div>
     <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__head">
@@ -225,6 +225,29 @@ voice=f'''
   </blockquote>
 </section>'''
 
+FAQ_EN=('Twiga, <em>in short.</em>',[
+ ('What is Twiga?','Twiga is a free AI teaching assistant that works inside WhatsApp. It helps secondary school teachers in Tanzania prepare lessons from the TIE syllabus, explain hard ideas in new ways, and make practice questions and marking schemes for revision.'),
+ ('Who is it for?',f'Teachers in Tanzanian secondary schools. Twiga is free for all Tanzanian teachers and is in beta. {ph("SCOPE","the forms and subjects Twiga covers today")}'),
+ ('How do I start?',f'Send Hi to <a href="{WA}" target="_blank" rel="noopener">+255 743 464 912</a> on WhatsApp and answer three questions: your name, your school and the subjects you teach. Then ask Twiga anything, the way you would text a colleague. There is no new app to install.'),
+ ('English or Kiswahili?','Both. Ask in the language your class needs.'),
+ ('Is it always right?','No AI is. Twiga draws on the TIE textbooks and shows the sources it used, so you can check an answer before you take it into class.'),
+ ('Who builds it?',f'Tanzania AI Community in Dar es Salaam, with KTH AI Society and open-source contributors. The code is open on <a href="{GH}" target="_blank" rel="noopener">GitHub</a>. Twiga won a Meta Llama Impact Grant in 2024.')])
+FAQ_SW=('Twiga, <em>kwa ufupi.</em>',[
+ ('Twiga ni nini?','Twiga ni msaidizi wa ufundishaji wa akili bandia (AI) anayepatikana bure kwenye WhatsApp. Anawasaidia walimu wa sekondari Tanzania kuandaa masomo kwa mtaala wa TET, kueleza mada ngumu kwa njia mpya, na kutunga maswali ya mazoezi na miongozo ya kusahihisha kwa ajili ya marudio.'),
+ ('Ni kwa ajili ya nani?',f'Walimu wa shule za sekondari Tanzania. Twiga ni bure kwa walimu wote wa Tanzania, na kwa sasa yuko katika hatua ya majaribio (beta). {ph("SCOPE","vidato na masomo ambayo Twiga anashughulikia sasa")}'),
+ ('Nianzeje?',f'Tuma ujumbe &ldquo;Hi&rdquo; kwenda <a href="{WA}" target="_blank" rel="noopener">+255 743 464 912</a> kwenye WhatsApp, kisha jibu maswali matatu: jina lako, shule yako na masomo unayofundisha. Baada ya hapo muulize Twiga chochote, kama unavyomtumia ujumbe mwalimu mwenzako. Hakuna programu mpya ya kusakinisha.'),
+ ('Kiingereza au Kiswahili?','Vyote viwili. Uliza kwa lugha ambayo darasa lako linahitaji.'),
+ ('Je, yuko sahihi kila wakati?','Hakuna AI iliyo sahihi kila wakati. Twiga anatumia vitabu vya kiada vya TET na anaonyesha vyanzo alivyotumia, ili uweze kuhakiki jibu kabla ya kulipeleka darasani.'),
+ ('Nani anamjenga Twiga?',f'Tanzania AI Community ya Dar es Salaam, pamoja na KTH AI Society na wachangiaji wa programu huria. Msimbo wake uko wazi kwenye <a href="{GH}" target="_blank" rel="noopener">GitHub</a>. Twiga alishinda ruzuku ya Meta Llama Impact Grant mwaka 2024.')])
+def faq(f, lbl='Questions teachers ask'):
+    t,items=f
+    li=''.join(f'<div class="faq__i"><h3 class="faq__q">{q}</h3><p class="faq__a">{a}</p></div>' for q,a in items)
+    return f'''
+<section class="faq" id="faq" data-ch="5">
+  <div><p class="lbl"><span class="lbl__t">{lbl}</span></p><h2 class="faq__t">{t}</h2></div>
+  <div class="faq__l">{li}</div>
+</section>'''
+
 quote=f'''
 <section class="quote" data-ch="5">
   <blockquote class="quote__c">
@@ -260,7 +283,7 @@ footer=f'''
   <div class="foot__bar">
     <svg class="foot__mark" aria-hidden="true"><use href="#twiga-mark"/></svg>
     <p>&copy; 2026 Twiga. Open source under the MIT licence.</p>
-    <p><a href="{GH}" target="_blank" rel="noopener">GitHub</a> <a href="{SITE}" target="_blank" rel="noopener">twiga.ai.or.tz</a> {ph('SW','Kiswahili version of this page')}</p>
+    <p><a href="{GH}" target="_blank" rel="noopener">GitHub</a> <a href="{SITE}" target="_blank" rel="noopener">twiga.ai.or.tz</a> <a href="sw/" hreflang="sw" lang="sw">Kiswahili</a></p>
     <a href="#top" class="foot__top-link">Back to top</a>
   </div>
 </div></footer>'''
@@ -275,21 +298,74 @@ chrome=f'''
   <button class="pill pill--line top__menu" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav class="menu" id="menu" aria-label="Chapters">
     <ol>{menu_items}</ol>
-    <p class="menu__foot"><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{GH}" target="_blank" rel="noopener">GitHub</a><a href="#join">Join</a></p>
+    <p class="menu__foot"><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{GH}" target="_blank" rel="noopener">GitHub</a><a href="#join">Join</a><a href="sw/" hreflang="sw" lang="sw">Kiswahili</a></p>
   </nav>
 </header>
 <nav class="rail" aria-label="Chapter progress">{''.join(f'<a href="#ch{n}" aria-label="Chapter {n}: {t}"><i></i></a>' for n,t in CH)}</nav>
 <a class="wapill" href="{WA}" target="_blank" rel="noopener" aria-label="Send Hi to Twiga on WhatsApp"><span class="wapill__n"><b>01</b>&thinsp;/&thinsp;{len(CH):02d}</span><span class="wapill__cta">Send Hi on WhatsApp</span></a>'''
+
+DESC={'en':'A free AI teaching assistant on WhatsApp for Tanzania\'s secondary school teachers. Plan lessons from the TIE syllabus, in English or Kiswahili.',
+      'sw':'Msaidizi wa ufundishaji wa AI, bure kwenye WhatsApp, kwa walimu wa sekondari Tanzania. Andaa masomo kwa mtaala wa TET, kwa Kiswahili au Kiingereza.'}
+TITLE={'en':'Twiga: AI teaching assistant for Tanzanian teachers, on WhatsApp',
+       'sw':'Twiga: msaidizi wa AI kwa walimu wa Tanzania, kwenye WhatsApp'}
+URL={'en':SITE+'/','sw':SITE+'/sw/'}
+OG_ALT='Every teacher deserves a companion. Twiga, a free AI teaching assistant for Tanzania\'s secondary school teachers, on WhatsApp.'
+def jsonld(lang):
+    org={'@type':'Organization','@id':SITE+'/#org','name':'Twiga','alternateName':['Twiga AI','Twiga Tanzania'],'url':SITE+'/',
+         'logo':{'@type':'ImageObject','url':SITE+'/logo.png','width':512,'height':512},'image':SITE+'/og.jpg',
+         'description':DESC['en'],'areaServed':{'@type':'Country','name':'Tanzania'},'knowsLanguage':['en','sw'],
+         'parentOrganization':{'@type':'Organization','name':'Tanzania AI Community','url':'https://ai.or.tz/'},
+         'funder':{'@type':'Organization','name':'Meta','url':'https://www.meta.com/'},'award':'Meta Llama Impact Grant 2024',
+         'sameAs':[GH,'https://solve.mit.edu/solutions/95463','https://discord.com/invite/bCe2HfZY2C']}
+    site={'@type':'WebSite','@id':SITE+'/#website','name':'Twiga','alternateName':'Twiga AI','url':SITE+'/','inLanguage':['en','sw'],'publisher':{'@id':SITE+'/#org'}}
+    app={'@type':'SoftwareApplication','@id':SITE+'/#app','name':'Twiga','applicationCategory':'EducationalApplication','operatingSystem':'WhatsApp',
+         'url':SITE+'/','description':DESC['en'],'isAccessibleForFree':True,'inLanguage':['en','sw'],
+         'offers':{'@type':'Offer','price':'0','priceCurrency':'TZS'},'audience':{'@type':'EducationalAudience','educationalRole':'teacher'},
+         'publisher':{'@id':SITE+'/#org'}}
+    import re as _re
+    strip=lambda h:_re.sub(r'<[^>]+>','',_re.sub(r'<span class="ph".*?</span>','',h)).replace('&ldquo;','\u201c').replace('&rdquo;','\u201d').replace('&rsquo;','\u2019').strip()
+    faqd={'@type':'FAQPage','@id':URL[lang]+'#faq','inLanguage':lang,'mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':strip(a)}} for q,a in (FAQ_EN if lang=='en' else FAQ_SW)[1]]}
+    page={'@type':'WebPage','@id':URL[lang],'url':URL[lang],'name':TITLE[lang],'description':DESC[lang],'inLanguage':lang,'isPartOf':{'@id':SITE+'/#website'},'about':{'@id':SITE+'/#app'},'primaryImageOfPage':SITE+'/og.jpg'}
+    g=[org,site,app,page,faqd] if lang=='en' else [page,faqd]
+    return json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False).replace('</','<\\/')
+def head(lang):
+    return f'''<title>{TITLE[lang]}</title>
+<meta name="description" content="{DESC[lang]}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="{URL[lang]}">
+<link rel="alternate" hreflang="en" href="{URL['en']}">
+<link rel="alternate" hreflang="sw" href="{URL['sw']}">
+<link rel="alternate" hreflang="x-default" href="{URL['en']}">
+<meta name="theme-color" content="#F7F3EB">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twiga">
+<meta property="og:title" content="{TITLE[lang]}">
+<meta property="og:description" content="{DESC[lang]}">
+<meta property="og:url" content="{URL[lang]}">
+<meta property="og:image" content="{SITE}/og.jpg">
+<meta property="og:image:secure_url" content="{SITE}/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{OG_ALT}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{TITLE[lang]}">
+<meta name="twitter:description" content="{DESC[lang]}">
+<meta name="twitter:image" content="{SITE}/og.jpg">
+<meta name="twitter:image:alt" content="{OG_ALT}">
+<script type="application/ld+json">{jsonld(lang)}</script>
+'''
 
 page=f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twiga: every teacher deserves a companion</title>
-<meta name="description" content="Twiga is an open-source AI teaching companion for Tanzania's secondary school teachers, on WhatsApp, before, during and after class.">
-<meta name="theme-color" content="#F3EEE4">
-<link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml">
+{head("en")}
 <link rel="preload" href="assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/libre-caslon-condensed-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -299,7 +375,7 @@ page=f'''<!doctype html>
 <body>
 {chrome}
 <main>
-{hero}{scenes}{facts}{twiga}{day_story()}{meeting}{film}{voice}{quote}{credits}
+{hero}{scenes}{facts}{twiga}{day_story()}{meeting}{film}{voice}{faq(FAQ_EN)}{quote}{credits}
 </main>
 {footer}
 {drawer}
@@ -311,4 +387,43 @@ page=f'''<!doctype html>
 </body>
 </html>'''
 open(H+'/page.html','w').write(page)
+
+sw_page=f'''<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+{head("sw")}
+<link rel="preload" href="assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="sw">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">{MARK}</svg>
+<header class="sw__top">
+  <a class="sw__brand" href="sw/"><svg class="top__mark" aria-hidden="true"><use href="#twiga-mark"/></svg><span>Twiga</span></a>
+  <a class="pill pill--line" href="./" hreflang="en" lang="en">English</a>
+</header>
+<main>
+<section class="sw__hero">
+  <h1 class="hero__t"><span class="ln"><span><em>Kila</em> mwalimu</span></span><span class="ln"><span>anastahili</span></span><span class="ln"><span>msaidizi</span></span></h1>
+  <p class="hero__sub">Twiga ni msaidizi wa ufundishaji kwa walimu wa shule za sekondari Tanzania, kwenye WhatsApp. Ni bure.</p>
+  <p>{wa_pill('Tuma Hi kwenye WhatsApp')}</p>
+</section>
+{faq(FAQ_SW,'Maswali ya walimu')}
+{credits.replace('Twiga is built by','Twiga anajengwa na').replace('>Partners<','>Washirika<').replace('Supported by','Kwa msaada wa')}
+</main>
+<footer class="sw__foot"><p>&copy; 2026 Twiga. Programu huria chini ya leseni ya MIT.</p><p><a href="{GH}" target="_blank" rel="noopener">GitHub</a> <a href="./" hreflang="en" lang="en">English</a></p></footer>
+</body>
+</html>'''
+open(H+'/sw.html','w').write(sw_page)
+
+root={'robots.txt':f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n',
+ 'sitemap.xml':'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+''.join(
+   f'  <url><loc>{URL[l]}</loc><lastmod>2026-12-01</lastmod>'+''.join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{URL[a]}"/>' for a in ('en','sw'))+f'<xhtml:link rel="alternate" hreflang="x-default" href="{URL["en"]}"/></url>\n' for l in ('en','sw'))+
+   ''.join(f'  <url><loc>{SITE}{p}</loc></url>\n' for p in ('/guide/teachers','/guide/developers'))+'</urlset>\n',
+ 'site.webmanifest':json.dumps({'name':'Twiga','short_name':'Twiga','description':DESC['en'],'start_url':'/','display':'browser','background_color':'#F7F3EB','theme_color':'#F7F3EB',
+   'icons':[{'src':'/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'/icon-512.png','sizes':'512x512','type':'image/png'}]},indent=1)+'\n'}
+os.makedirs(H+'/root',exist_ok=True)
+for k,v in root.items(): open(H+'/root/'+k,'w').write(v)
 print(len(page))
