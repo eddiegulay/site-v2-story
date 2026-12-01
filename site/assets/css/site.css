@@ -170,7 +170,7 @@ html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
 .day__nav span{padding-bottom:6px;border-bottom:1px solid transparent}
 .day__nav .on{color:var(--yellow);border-color:var(--yellow)}
 .story__txt .lbl+.story__t{margin-top:4px}
-.story__txt{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:calc((100vw - min(96vh,52vw))/2 - var(--pad) - 36px);max-width:340px}
+.story__txt{position:absolute;left:var(--pad);top:0;bottom:0;margin:auto 0;height:fit-content;width:calc((100vw - min(96vh,52vw))/2 - var(--pad) - 36px);max-width:340px}
 .story__txt--r{left:auto;right:var(--pad)}
 .story__t{font:400 clamp(24px,2.1vw,34px)/1.15 var(--serif);letter-spacing:-.01em;margin-bottom:14px}
 .story__p{font-size:16px;line-height:1.55;color:var(--fg-2)}
@@ -349,7 +349,7 @@ html.js:not(.rm) .story:not(.is-static) .story__txt:not(:first-child){opacity:0}
 /* static stories: no JS, reduced motion, or phone split chapters */
 html:not(.js) .story,html.rm .story,.story.is-static{height:auto}
 html:not(.js) .story__stage,html.rm .story__stage,.story.is-static .story__stage{position:relative;height:auto;overflow:visible;padding:14vh var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
-html:not(.js) .story__txt,html.rm .story__txt,.story.is-static .story__txt{position:relative;left:auto;right:auto;top:auto;transform:none;width:auto;max-width:520px;margin-bottom:8vh}
+html:not(.js) .story__txt,html.rm .story__txt,.story.is-static .story__txt{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:auto;margin:0;transform:none;width:auto;max-width:520px;margin-bottom:8vh}
 html:not(.js) .story__frame,html.rm .story__frame,.story.is-static .story__frame{position:relative;left:auto;right:auto;top:auto;transform:none;width:100%;height:auto;aspect-ratio:auto;display:flex;flex-direction:column;gap:14px}
 html:not(.js) .slide,html.rm .slide,.story.is-static .slide{position:relative;aspect-ratio:4/3}
 html:not(.js) .story--split .slide,html.rm .story--split .slide,.story.is-static.story--split .slide{aspect-ratio:4/5}
@@ -396,7 +396,7 @@ html:not(.js) .film,html.rm .film{background:var(--ink);color:var(--cream);--fg:
   .pair,.pair--flip{grid-template-columns:1fr;gap:5vh;padding:4vh 22px 12vh}
   .pair__photo,.pair--flip .pair__photo{width:100%;order:0;justify-self:stretch}
   .story__frame{top:14vh;width:calc(100vw - 44px);transform:translateX(-50%)}
-  .story__txt,.story__txt--r{left:22px;right:22px;top:auto;bottom:12vh;transform:none;width:auto;max-width:none}
+  .story__txt,.story__txt--r{left:22px;right:22px;top:auto;bottom:12vh;margin:0;transform:none;width:auto;max-width:none}
   .story__p{font-size:15px}
   html:not(.js) .story__stage,html.rm .story__stage,.story.is-static .story__stage{grid-template-columns:1fr;padding:12vh 22px}
   .meeting{padding:14vh 22px 8vh}
