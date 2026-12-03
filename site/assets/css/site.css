@@ -102,7 +102,7 @@ html.js.past-hero .rail{opacity:1}
 .wapill:hover .wapill__cta{background:#EDBE1F}
 html.tone-dark .wapill{background:#262D28}
 html.js .wapill{opacity:0;transform:translate(-50%,24px);pointer-events:none}
-html.js.past-hero .wapill{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+html.js.wa-on:not(.wa-hide) .wapill{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 html.js.at-foot .wapill{opacity:0;transform:translate(-50%,24px);pointer-events:none}
 
 /* ---------- HERO ---------- */

@@ -43,6 +43,24 @@
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()}).observe(hv);
   }
 
+  /* WhatsApp pill: appears once "What Twiga is" comes in, and steps aside wherever the page
+     already shows its own Send Hi button, the closing quote or the footer */
+  (function(){
+    var pill=$('.wapill'); if(!pill) return;
+    var start=$('.proofwrap');
+    function onScroll(){html.classList.toggle('wa-on',start?start.getBoundingClientRect().top<innerHeight*.6:scrollY>innerHeight)}
+    var tick=false; addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;onScroll()})}},{passive:true});
+    addEventListener('resize',onScroll); onScroll();
+    var blockers=$$('main .pill--red, .pair .pill--red, .quote, .footwrap').filter(function(el){return !pill.contains(el)});
+    if(!('IntersectionObserver' in window)||!blockers.length) return;
+    var seen=new Set();
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});
+      html.classList.toggle('wa-hide',seen.size>0);
+    },{rootMargin:'0px 0px -8% 0px'});
+    blockers.forEach(function(el){io.observe(el)});
+  })();
+
   /* source i: tap to open on touch screens, tap elsewhere to close */
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('.srci__b');
