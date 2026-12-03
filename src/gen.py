@@ -23,7 +23,7 @@ def ph(kind, text):
 def wa_pill(label='Send Hi on WhatsApp'):
     return f'<a class="pill pill--red" href="{WA}" target="_blank" rel="noopener">{label}</a>'
 
-CH=[('01','The belief'),('02','A teacher&rsquo;s day'),('03','What Twiga is'),('04','Before, during, after'),('05','Meeting the moment')]
+CH=[('01','The belief'),('02','The gaps'),('03','What Twiga is'),('04','The film'),('05','Join')]
 
 def label(n, text=''):
     t=f'<span class="lbl__t">{text}</span>' if text else ''
@@ -48,41 +48,23 @@ hero=f'''
     <div class="hero__peep" aria-hidden="true">{"".join(f'<img src="assets/media/o-{n}.jpg" width="240" height="320" alt=""{ON if i==0 else ""} decoding="async">' for i,n in enumerate([6,1,3,5,4,2]))}</div>
     <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__head">
+      <p class="hero__q">What does a teacher need beside them?</p>
       <h1 class="hero__t" aria-label="Every teacher deserves a companion">
-        <span class="ln"><span><em>Every</em> teacher</span></span>
+        <span class="ln"><span>Every <em>teacher</em></span></span>
         <span class="ln"><span>deserves a</span></span>
         <span class="ln"><span>c<span class="hero__o">o</span>mpanion</span></span>
       </h1>
       <p class="hero__sub">Twiga is a teaching companion for Tanzania&rsquo;s secondary school teachers, on WhatsApp.</p>
     </div>
     <div class="hero__belief">
-      {label('01')}
+      <p class="lbl"><span class="lbl__t">What we believe</span></p>
       <h2 class="hero__bt">Teachers shape everything that comes after them.</h2>
-      <p class="hero__bp">Twiga starts from a simple belief. A skilled teacher, given the right support at the right moment, can do extraordinary things for a classroom. So we built a companion that stays beside Tanzania&rsquo;s teachers before, during and after class.</p>
+      <p class="hero__bp">Twiga starts from a simple belief. A skilled teacher, given the right support at the right moment, can do extraordinary things for a classroom. So we built a companion that stays beside Tanzania&rsquo;s teachers.</p>
     </div>
   </div>
   <div class="hero__mark" id="ch01" data-ch="1" data-tone="dark"></div>
 </section>
-<section class="pair pair--q" id="ch02" data-ch="2">
-  <figure class="pair__photo shot">{hpic('h-lab',(1000,1600),'','A teacher holding a phone with a Twiga chat open, at a computer desk','(max-width:760px) 90vw, 40vw')}{ann_ring()}{tag('On WhatsApp')}</figure>
-  <div class="pair__txt"><p class="pair__t" data-reveal>Every classroom is different, and every teacher&rsquo;s day is full.</p><p class="pair__p" data-reveal>So we asked one question.</p>
-    <div class="pair__q">
-      {label('02')}
-      <h2 class="question__t" data-reveal>What does a teacher <em>need</em> today?</h2>
-      <p class="question__p" data-reveal>We visited classrooms in Dar es Salaam and listened to teachers talk about their day. <em>This is what they told us.</em></p>
-      <p data-reveal><button class="pill pill--ink source__btn" aria-expanded="false" aria-controls="drawer">How we listened</button></p>
-    </div></div>
-</section>'''
-
-drawer=f'''
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="How we listened">
-  <button class="pill pill--light drawer__x">Close</button>
-  <h3>How we listened</h3>
-  <p>The Twiga team visits schools, such as Kijitonyama Secondary in Dar es Salaam, and talks with teachers about what fills their day, what gets in the way, and what would help.</p>
-  <p>Teachers keep shaping Twiga after that. They test it in real lessons, tell us what works, and tell us what doesn&rsquo;t.</p>
-  <p>{ph('SOURCE','number of teachers and schools, dates and method of the listening sessions')}</p>
-</aside>
-<div class="drawer__veil" aria-hidden="true"></div>'''
+'''
 
 def ring_net():
     s='<svg class="ann ann--net" viewBox="0 0 400 400" aria-hidden="true">'
@@ -106,35 +88,28 @@ def rows(steps):
 def st_img(n, alt): return pic(n,'',alt)
 def st_vid(n, alt): return f'<video muted loop playsinline preload="none" poster="assets/media/{n}.jpg" data-src="assets/media/{n}.mp4" aria-label="{alt}"></video>'
 WB='https://documents1.worldbank.org/curated/en/099092523030514417/pdf/P1796070183df100c082d702966387de2ed.pdf'
-HB='<p class="lbl"><span class="lbl__t">What holds teachers back</span></p>'
+def prow(k,fact,help_,srcs,img,tagt,ann):
+    src=', '.join(f'<a class="ul" href="{u}" target="_blank" rel="noopener">{n}</a>' for n,u in srcs)
+    return dict(img=img,ann=ann,tag=tagt,txt=f'<p class="lbl"><span class="lbl__t">{k}</span></p><p class="row__t">{fact}</p><p class="row__p row__help"><b>Where Twiga helps</b>{help_}</p><p class="row__src">Source: {src}</p>')
 scene_steps=[
- dict(img=st_vid('c-board','A teacher writing on a chalkboard'),ann=ann_ring(),tag='Skilled work',txt=f'<p class="row__t">Teaching is <em>skilled</em> work.</p><p class="row__p">Explaining one idea three ways, reading a room, answering the question nobody planned for. All of it done while stretched thin.</p>{ph("STAT","a figure that shows the range of what teachers do in a day")}'),
- dict(img=st_img('st-room','Adults seated at desks in a classroom, seen from behind'),ann=ring_net(),tag='1 teacher',txt=f'{HB}<p class="row__t">One teacher, <em>a full room.</em></p><p class="row__p">Many subjects, many students, one person at the front holding it all together.</p>'),
- dict(img=st_img('st-board','A chalkboard with a topic written on it'),ann=ann_ring(),tag='Books',txt=f'{HB}<p class="row__t">Often, the teacher <em>is the textbook.</em></p><p class="row__p">When there aren&rsquo;t enough books to go round, every explanation starts at the board. In lower secondary, seven students share each civics textbook.</p><p class="row__src">World Bank, <a class="ul" href="{WB}" target="_blank" rel="noopener">Strengthening Basic Education in Tanzania</a>, 2023</p>'),
- dict(img=st_img('st-books','Hands writing in an exercise book'),ann=ring_half(),tag='Marking',txt=f'{HB}<p class="row__t">Then come <em>the exercise books.</em></p><p class="row__p">Exercise books, tests and revision papers, a stack for every class, every week.</p>{ph("STAT","marking load per teacher, with source")}'),
- dict(img=st_img('st-desk','A desk with a computer monitor and notebooks'),ann=ann_box(),tag='After hours',txt=f'{HB}<p class="row__t">And tomorrow&rsquo;s class <em>still needs preparing.</em></p><p class="row__p">The day doesn&rsquo;t end when the bell rings.</p>{ph("STAT","preparation hours per week, with source")}'),
- dict(img=st_img('t-handbag','A teacher holding a phone at a wooden desk'),ann=ann_ring(),tag='Support',txt=f'{HB}<p class="row__t">And few people <em>to ask.</em></p><p class="row__p">In a remote school there may be no other teacher of the subject, no teacher&rsquo;s guide on the shelf and no training for years. When a hard question comes up mid-lesson, there is rarely anyone to turn to.</p>'),
+ prow('Teachers','Maths and science teachers are <em>scarcest.</em>','A colleague in the pocket, for when there is no one else to ask.',[('World Bank, 2023',WB)],st_img('st-room','Adults seated at desks in a classroom, seen from behind'),'1 teacher',ring_net()),
+ prow('Books','Up to <em>7 students</em> per book.','Walk into every lesson ready, from TIE textbook content.',[('World Bank, 2023',WB)],st_img('st-board','A chalkboard with a topic written on it'),'Books',ann_ring()),
+ prow('Training','A new curriculum, <em>little time</em> to learn it.','It is not training. It helps a teacher prepare a topic.',[('World Bank, 2023',WB)],st_vid('c-board','A teacher writing on a chalkboard'),'Curriculum',ann_ring()),
+ prow('Language','Kiswahili until Form 1, <em>then English.</em>','Ask in English or Kiswahili; the answer comes back that way.',[('World Bank, 2023',WB)],st_img('t-handbag','A teacher holding a phone at a wooden desk'),'Both languages',ann_ring()),
+ prow('Exams','Only <em>37 percent</em> left Form 4 with a good pass.','Close the loop with NECTA-style practice and marking schemes.',[('World Bank, 2023',WB)],st_img('st-books','Hands writing in an exercise book'),'Exams',ring_half()),
 ]
-scenes=rows(scene_steps)
+HONEST='<p class="rows__end" data-reveal>Twiga cannot build a lab, pay a salary or build a house. <em>4 in 10</em> schools still lack a lab. <span class="rows__src">The Citizen, <a class="ul" href="https://www.thecitizen.co.tz/tanzania/news/national/lab-crisis-hits-40-percent-of-secondary-schools-threatening-science-drive-5368628" target="_blank" rel="noopener">23 February 2026</a></span></p>'
+scenes=rows(scene_steps)[:-len('</section>')]+HONEST+'</section>'
 
-GAPS=[
- ('Books','Up to <em>7 students</em> per book','In lower secondary, seven students share each civics textbook and four share each Kiswahili one. The national target is one each.',[('World Bank, 2023',WB)]),
- ('Labs','<em>4 in 10</em> schools lack a lab','Four in ten secondary schools lack the minimum laboratory space for practical science, so many practicals are described on the board instead of done.',[('The Citizen, 2026','https://www.thecitizen.co.tz/tanzania/news/national/lab-crisis-hits-40-percent-of-secondary-schools-threatening-science-drive-5368628')]),
- ('Subject teachers','Maths and science teachers are <em>scarcest</em>','The shortage of mathematics and science teachers is most acute, and many schools, especially in rural areas, rely on volunteer teachers.',[('World Bank, 2023',WB)]),
- ('Training','<em>8 in 10</em> teachers, no training in five years','The government&rsquo;s own finding before MEWAKA, the national in-service programme, began in 2021. By 2024 it reached more than half of Tanzania&rsquo;s 184 districts.',[('World Bank, 2023','https://www.worldbank.org/en/news/feature/2023/01/24/continuous-teacher-training-goes-nationwide-in-tanzania'),('2024','https://blogs.worldbank.org/en/education/standing-together-for-teachers')]),
- ('Language','Kiswahili until Form 1, <em>then English</em>','Secondary lessons switch to English, often before students are ready for it. Teachers bridge the gap by explaining in both languages.',[('Research summary','https://www.researchgate.net/publication/370161238')]),
- ('Curriculum','A new curriculum, <em>little time</em> to learn it','The competence-based curriculum asks for new ways to teach and assess, and teachers in several regions report little training for it.',[('Cogent Education, 2025','https://www.tandfonline.com/doi/full/10.1080/2331186X.2025.2563711')]),
-]
+
 def gaps():
-    li=''.join(f'<li data-reveal><p class="limits__k">{k}</p><p class="gaps__big">{b}</p><p class="limits__p">{t}</p><p class="gaps__src">Source: '+', '.join(f'<a class="ul" href="{u}" target="_blank" rel="noopener">{n}</a>' for n,u in src)+'</p></li>' for k,b,t,src in GAPS)
     return f'''
-<section class="gaps" data-ch="2">
+<section class="gaps gaps--door" id="ch02" data-ch="2">
   <div class="gaps__head"><h2 class="gaps__t" data-reveal>Further from town, <em>the gaps grow.</em></h2>
-  <p class="gaps__p" data-reveal>A teacher&rsquo;s day is full anywhere. In rural and remote schools, the support around it thins out too.</p></div>
-  <ul class="gaps__l">{li}</ul>
-  <p class="gaps__end" data-reveal>Twiga can&rsquo;t build a lab or print a book. It can put a knowledgeable colleague in every teacher&rsquo;s pocket, in English and Kiswahili.</p>
+  <p class="gaps__p" data-reveal>A teacher&rsquo;s day is full anywhere. In rural and public schools, the support around it thins out too.</p></div>
 </section>'''
 
+CIT_LAB='https://www.thecitizen.co.tz/tanzania/news/national/lab-crisis-hits-40-percent-of-secondary-schools-threatening-science-drive-5368628'
 TIF='https://www.nbs.go.tz/uploads/statistics/documents/en-1751295876-2024_Tanzania_in_Figure_Engl.pdf'
 facts_items=[('128,696','secondary school teachers live a day like this'),
 ('3.3<small>million</small>','students in Forms 1 to 6 learn from them'),
@@ -152,68 +127,19 @@ twiga=f'''
   <div class="proof__bg panel">{hpic('h-classroom',(1600,2400),'','A teacher&rsquo;s phone on a classroom desk with a Twiga chat open about map reading')}</div>
   <div class="proof__card" data-reveal>
     <p class="proof__t">Twiga answers from <span class="hl">Tanzania Institute of Education textbook content</span>, in English or Kiswahili.</p>
-    {ph('EVIDENCE','a measured result from teachers using Twiga, with its source')}
   </div>
 </div></section>
 <section class="pair pair--flip" data-ch="3">
   <figure class="pair__photo shot">{hpic('h-chat',(1000,1600),'','A Twiga WhatsApp chat on a teacher&rsquo;s phone with a classroom game for practising word stress','(max-width:760px) 90vw, 40vw')}{ann_box()}{tag('English or Kiswahili')}</figure>
   <div class="pair__txt">
     <p class="pair__p" data-reveal>Twiga is an AI teaching companion that lives inside WhatsApp, the app teachers already use, so there is nothing new to install. A teacher sends Hi and asks in English or Kiswahili. Answers come from Tanzania Institute of Education textbook content, across the full secondary curriculum, Forms 1 to 6.</p>
-    <p class="pair__p" data-reveal><em>Here&rsquo;s how Twiga puts that into practice, through a teacher&rsquo;s day.</em></p>
-  </div>
-</section>'''
-
-day_items=[
- dict(k='Before class',t='Walk into every lesson <em>ready.</em>',p='Ask about a topic, a difficult question or a new way to explain an idea, and get a clear answer grounded in the curriculum.',
-      photo='pn-before',chat='chat-difficult-questions-01',subj='Form 2 Civics',
-      items=[('Prepare a topic','see what the TIE syllabus covers and how it fits together.'),('Anticipate questions','think through the hard ones before a student asks.'),('Find another way in','for the idea that didn&rsquo;t land last time.')]),
- dict(k='During class',t='A second pair of <em>hands.</em>',p='When a student asks something unexpected, get a quick, real-life way to explain it, in English or Kiswahili.',
-      photo='pn-during',chat='chat-how-not-what-02',subj='Form 1 Mathematics',
-      items=[('Quick explanations','in plain words, while the class waits.'),('Real-life examples','that connect the topic to students&rsquo; lives.'),('Both languages','English or Kiswahili, whichever the class needs.')]),
- dict(k='After class',t='Close the <em>loop.</em>',p='Practice papers and marking schemes for revision, so the next class starts where this one ended.',
-      photo='pn-after',chat='chat-marking-schemes-02',subj='Form 4 Geography',
-      items=[('Make practice questions','in the NECTA style students will meet.'),('Draft marking schemes','clear answers to mark against.'),('Plan what to revisit','so the next lesson builds on this one.')]),
-]
-def day_story():
-    tabs=''.join(f'<button class="days__tab" role="tab" id="day-t{i}" aria-controls="day-p{i}" aria-selected="{"true" if i==0 else "false"}"{"" if i==0 else " tabindex=\"-1\""}>{c["k"]}</button>' for i,c in enumerate(day_items))
-    panels=''
-    for i,c in enumerate(day_items):
-        items=''.join(f'<li><p class="dark__k">{a}</p><p class="dark__v">{b}</p></li>' for a,b in c['items'])
-        cw,chh=S[c['chat']]
-        panels+=(f'<div class="days__panel{" on" if i==0 else ""}" role="tabpanel" id="day-p{i}" aria-labelledby="day-t{i}">'
-                 f'<div class="days__txt"><p class="days__k">{c["k"]}</p><h2 class="chap__t">{c["t"]}</h2><p class="chap__p">{c["p"]}</p><ul class="dark__l">{items}</ul>{wa_pill()}</div>'
-                 f'<div class="days__media"><figure class="days__photo shot">{pic(c["photo"],"","")}{tag(c["k"])}</figure>'
-                 f'<figure class="days__chat"><picture><source type="image/webp" srcset="assets/media/{c["chat"]}.webp"><img src="assets/media/{c["chat"]}.jpg" width="{cw}" height="{chh}" alt="A real Twiga WhatsApp chat about {c["subj"]}" loading="lazy" decoding="async"></picture>'
-                 f'<figcaption>Real Twiga chat, {c["subj"]}. From the Twiga teacher guide.</figcaption></figure></div></div>')
-    return f'''
-<section class="days" id="ch04" data-ch="4" data-tone="dark">
-  <div class="days__head">{label("04","A teacher&rsquo;s day with Twiga")}<div class="days__tabs" role="tablist" aria-label="Before, during and after class">{tabs}</div></div>
-  {panels}
-</section>'''
-
-meeting=f'''
-<section class="meeting" id="ch05" data-ch="5">
-  <div class="meeting__head">
-    {label('05','Meeting the moment')}
-    <h2 class="meeting__t" data-reveal>Teachers can&rsquo;t carry this alone. <em>They shouldn&rsquo;t have to.</em></h2>
-  </div>
-  <div class="meeting__grid">
-    <ul class="meeting__l">
-      <li data-reveal><p class="limits__k">Grounded</p><p class="limits__big">In what teachers <em>teach</em></p><p class="limits__p">Answers come from Tanzania Institute of Education textbook content, and Twiga names the books it draws on.</p>{ph('CONFIRM','exact wording for the TIE content claim')}</li>
-      <li data-reveal><p class="limits__k">Open source</p><p class="limits__big">Built <em>in the open</em></p><p class="limits__p">Tanzania-AI-Community/twiga on GitHub. Python, MIT licence, 26 contributors (GitHub, November 2026), developed since 2024. <a class="ul" href="{GH}" target="_blank" rel="noopener">Read the code</a></p></li>
-      <li data-reveal><p class="limits__k">Together</p><p class="limits__big">Pamoja <em>tunajenga</em></p><p class="limits__p">Together, we build. Volunteers from Tanzania AI Community in Dar es Salaam and KTH AI Society in Stockholm build Twiga, and Tanzanian teachers shape what it becomes.</p></li>
-    </ul>
-    <figure class="meeting__chat">
-      <div class="meeting__chatwrap">{pic('chat-what-to-teach-02','','A real Twiga chat listing Form One mathematics topics and the textbooks it used as sources')}
-      <svg class="meeting__ring" viewBox="0 0 760 807" aria-hidden="true"><ellipse class="viz__ring" pathLength="1" cx="88" cy="624" rx="74" ry="30"/></svg></div>
-      <figcaption>Real Twiga chat, Form 1 Mathematics. The sources are the textbooks it drew on.</figcaption>
-      <div class="meeting__team shot">{hpic('h-team',(1600,2400),'','Twiga team members and teachers standing together in a school computer lab','(max-width:760px) 90vw, 440px')}{tag('Pamoja tunajenga')}</div>
-    </figure>
+    <ul class="pair__l" data-reveal><li>Walk into every lesson <em>ready.</em></li><li>A second pair of <em>hands.</em></li><li>Close the <em>loop.</em></li></ul>
+    <p data-reveal>{wa_pill()}</p>
   </div>
 </section>'''
 
 film=f'''
-<section class="filmwrap" data-ch="5" data-tone="dark" data-ts="top 8%" data-te="bottom 92%"><div class="film">
+<section class="filmwrap" id="ch04" data-ch="4" data-tone="dark" data-ts="top 8%" data-te="bottom 92%"><div class="film">
   <div class="panel" aria-hidden="true"></div>
   <div class="film__head">
     <p class="lbl"><span class="lbl__t">The film</span></p>
@@ -228,7 +154,7 @@ film=f'''
 </div></section>'''
 
 voice=f'''
-<section class="voice" data-ch="5" data-tone="sand">
+<section class="voice" data-ch="4" data-tone="sand">
   <figure class="voice__photo shot">{hpic('v-panel',(1600,2400),alt="Panel at the Teaching Competence Competition for Tanzanian Teachers&rsquo; Digital Technology Application, University of Dar es Salaam, 28 August 2026.",sizes="(max-width:760px) 100vw, min(1200px, 88vw)")}</figure>
   <blockquote class="voice__q">
     <p class="voice__t" data-reveal>Where teaching skill meets the tools.</p>
@@ -236,16 +162,28 @@ voice=f'''
   </blockquote>
 </section>'''
 
+
+# Teacher voices: built but off. Fill both entries with real quotes, then set SHOW_TEACHER_VOICES=True.
+# Each entry: dict(quote=..., name=..., role=..., place=..., photo='assets/media/<file>.jpg' or None)
+SHOW_TEACHER_VOICES=False
+TEACHER_QUOTES=[None,None]
+def tvoices():
+    if not SHOW_TEACHER_VOICES: return ''
+    assert all(q and all(q.get(k) for k in ('quote','name','role','place')) for q in TEACHER_QUOTES), 'fill both teacher quotes first'
+    figs=''.join('<figure class="tv" data-reveal>'+(f'<div class="tv__ph"><img src="{q["photo"]}" alt="{q["name"]}, {q["role"]}" loading="lazy"></div>' if q.get('photo') else '')
+                 +f'<blockquote class="tv__q">&ldquo;{q["quote"]}&rdquo;</blockquote><figcaption class="tv__who"><b>{q["name"]}</b>{q["role"]}, {q["place"]}</figcaption></figure>' for q in TEACHER_QUOTES)
+    return f'<section class="tvoices" data-ch="3" data-tone="sand"><p class="lbl"><span class="lbl__t">Teachers, in their own words</span></p><h2 class="tvoices__t" data-reveal>From the people who use it.</h2><div class="tvoices__g">{figs}</div></section>'
+
 FAQ_EN=('Twiga, <em>in short.</em>',[
  ('What is Twiga?','Twiga is a free AI teaching assistant that works inside WhatsApp. It helps secondary school teachers in Tanzania prepare lessons from the TIE syllabus, explain hard ideas in new ways, and make practice questions and marking schemes for revision.'),
- ('Who is it for?',f'Teachers in Tanzanian secondary schools. Twiga is free for all Tanzanian teachers and is in beta. {ph("SCOPE","the forms and subjects Twiga covers today")}'),
+ ('Who is it for?',f'Teachers in Tanzanian secondary schools. Twiga is free for all Tanzanian teachers and is in beta.'),
  ('How do I start?',f'Send Hi to <a href="{WA}" target="_blank" rel="noopener">+255 743 464 912</a> on WhatsApp and answer three questions: your name, your school and the subjects you teach. Then ask Twiga anything, the way you would text a colleague. There is no new app to install.'),
  ('English or Kiswahili?','Both. Ask in the language your class needs.'),
  ('Is it always right?','No AI is. Twiga draws on the TIE textbooks and shows the sources it used, so you can check an answer before you take it into class.'),
  ('Who builds it?',f'Tanzania AI Community in Dar es Salaam, with KTH AI Society and open-source contributors. The code is open on <a href="{GH}" target="_blank" rel="noopener">GitHub</a>. Twiga won a Meta Llama Impact Grant in 2024.')])
 FAQ_SW=('Twiga, <em>kwa ufupi.</em>',[
  ('Twiga ni nini?','Twiga ni msaidizi wa ufundishaji wa akili bandia (AI) anayepatikana bure kwenye WhatsApp. Anawasaidia walimu wa sekondari Tanzania kuandaa masomo kwa mtaala wa TET, kueleza mada ngumu kwa njia mpya, na kutunga maswali ya mazoezi na miongozo ya kusahihisha kwa ajili ya marudio.'),
- ('Ni kwa ajili ya nani?',f'Walimu wa shule za sekondari Tanzania. Twiga ni bure kwa walimu wote wa Tanzania, na kwa sasa yuko katika hatua ya majaribio (beta). {ph("SCOPE","vidato na masomo ambayo Twiga anashughulikia sasa")}'),
+ ('Ni kwa ajili ya nani?',f'Walimu wa shule za sekondari Tanzania. Twiga ni bure kwa walimu wote wa Tanzania, na kwa sasa yuko katika hatua ya majaribio (beta).'),
  ('Nianzeje?',f'Tuma ujumbe &ldquo;Hi&rdquo; kwenda <a href="{WA}" target="_blank" rel="noopener">+255 743 464 912</a> kwenye WhatsApp, kisha jibu maswali matatu: jina lako, shule yako na masomo unayofundisha. Baada ya hapo muulize Twiga chochote, kama unavyomtumia ujumbe mwalimu mwenzako. Hakuna programu mpya ya kusakinisha.'),
  ('Kiingereza au Kiswahili?','Vyote viwili. Uliza kwa lugha ambayo darasa lako linahitaji.'),
  ('Je, yuko sahihi kila wakati?','Hakuna AI iliyo sahihi kila wakati. Twiga anatumia vitabu vya kiada vya TET na anaonyesha vyanzo alivyotumia, ili uweze kuhakiki jibu kabla ya kulipeleka darasani.'),
@@ -260,7 +198,7 @@ def faq(f, lbl='Questions teachers ask'):
 </section>'''
 
 quote=f'''
-<section class="quote" data-ch="5">
+<section class="quote" id="ch05" data-ch="5">
   <blockquote class="quote__c">
     <p class="quote__t" aria-label="Support one teacher, and you reach every student they will ever teach.">
       <span class="ln"><span>Support one <em>teacher</em>,</span></span><span class="ln"><span>and you reach</span></span><span class="ln"><span>every <em>student</em></span></span><span class="ln"><span>they will ever teach.</span></span>
@@ -317,7 +255,7 @@ chrome=f'''
   </nav>
 </header>
 <nav class="rail" aria-label="Chapter progress">{''.join(f'<a href="#ch{n}" aria-label="Chapter {n}: {t}"><i></i></a>' for n,t in CH)}</nav>
-<a class="wapill" href="{WA}" target="_blank" rel="noopener" aria-label="Send Hi to Twiga on WhatsApp"><span class="wapill__n"><b>01</b>&thinsp;/&thinsp;{len(CH):02d}</span><span class="wapill__cta">Send Hi on WhatsApp</span></a>'''
+<a class="wapill" href="{WA}" target="_blank" rel="noopener" aria-label="Send Hi to Twiga on WhatsApp"><span class="wapill__cta">Send Hi on WhatsApp</span></a>'''
 
 DESC={'en':'A free AI teaching assistant on WhatsApp for Tanzania\'s secondary school teachers. Plan lessons from the TIE syllabus, in English or Kiswahili.',
       'sw':'Msaidizi wa ufundishaji wa AI, bure kwenye WhatsApp, kwa walimu wa sekondari Tanzania. Andaa masomo kwa mtaala wa TET, kwa Kiswahili au Kiingereza.'}
@@ -388,16 +326,71 @@ page=f'''<!doctype html>
 <body>
 {chrome}
 <main>
-{hero}{scenes}{gaps()}{facts}{twiga}{credits(head='Working with Tanzania&rsquo;s curriculum institute, <em>backed by Meta.</em>',ch=3)}{day_story()}{meeting}{film}{voice}{faq(FAQ_EN)}{quote}
+{hero}{gaps()}{facts}{scenes}{twiga}{tvoices()}{film}{voice}{credits(head='Working with Tanzania&rsquo;s curriculum institute, <em>backed by Meta.</em>',ch=4)}{faq(FAQ_EN)}{quote}
 </main>
 {footer}
-{drawer}
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/CustomEase.min.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>'''
+
+
+# ---------- Swahili mirror of the same flow (static page: no scripts) ----------
+def sw_media(h): return h.replace('assets/media/','../assets/media/')
+def prow_sw(k,fact,help_,img,tagt,ann):
+    return dict(img=sw_media(img),ann=ann,tag=tagt,txt=f'<p class="lbl"><span class="lbl__t">{k}</span></p><p class="row__t">{fact}</p><p class="row__p row__help"><b>Twiga anavyosaidia</b>{help_}</p><p class="row__src">Chanzo: <a class="ul" href="{WB}" target="_blank" rel="noopener">World Bank, 2023</a></p>')
+sw_steps=[
+ prow_sw('Walimu','Walimu wa hisabati na sayansi ndio <em>wachache zaidi.</em>','Mwenzako mfukoni, wakati hakuna mwingine wa kumuuliza.',st_img('st-room','Watu wazima wameketi kwenye madawati darasani, wakionekana kwa nyuma'),'Mwalimu 1',ring_net()),
+ prow_sw('Vitabu','Hadi <em>wanafunzi 7</em> kwa kitabu kimoja.','Ingia kila kipindi ukiwa tayari, kwa maudhui ya vitabu vya TET.',st_img('st-board','Ubao wenye mada imeandikwa'),'Vitabu',ann_ring()),
+ prow_sw('Mafunzo','Mtaala mpya, <em>muda mchache</em> wa kuujifunza.','Si mafunzo. Anamsaidia mwalimu kuandaa mada.','<picture><img src="assets/media/c-board.jpg" width="480" height="720" alt="Mwalimu akiandika ubaoni" loading="lazy"></picture>','Mtaala',ann_ring()),
+ prow_sw('Lugha','Kiswahili hadi Kidato cha 1, <em>kisha Kiingereza.</em>','Uliza kwa Kiingereza au Kiswahili; jibu linarudi hivyo.',st_img('t-handbag','Mwalimu ameshika simu mezani'),'Lugha mbili',ann_ring()),
+ prow_sw('Mitihani','Asilimia <em>37 tu</em> walimaliza Kidato cha 4 kwa ufaulu mzuri.','Funga mzunguko kwa mazoezi ya mtindo wa NECTA na miongozo ya kusahihisha.',st_img('st-books','Mikono ikiandika kwenye daftari'),'Mitihani',ring_half()),
+]
+HONEST_SW='<p class="rows__end">Twiga hawezi kujenga maabara, kulipa mshahara wala kujenga nyumba. Shule <em>4 kati ya 10</em> bado hazina maabara. <span class="rows__src">The Citizen, <a class="ul" href="'+CIT_LAB+'" target="_blank" rel="noopener">23 Februari 2026</a></span></p>'
+sw_rows=rows(sw_steps)[:-len('</section>')]+HONEST_SW+'</section>'
+sw_gaps=f'''
+<section class="gaps gaps--door" id="ch02">
+  <div class="gaps__head"><h2 class="gaps__t">Mbali na mji, <em>mapengo yanakua.</em></h2>
+  <p class="gaps__p">Siku ya mwalimu imejaa popote. Katika shule za vijijini na za umma, msaada unaomzunguka unapungua pia.</p></div>
+</section>
+<section class="facts">
+  <h3 class="facts__k">Hiyo ni siku ya mwalimu mmoja. <em>Sasa izidishe.</em></h3>
+  <ul class="facts__l"><li><p class="facts__n">128,696</p><p class="facts__p">walimu wa shule za sekondari wanaishi siku kama hii</p></li><li><p class="facts__n">3.3<small>milioni</small></p><p class="facts__p">wanafunzi wa Kidato cha 1 hadi 6 wanajifunza kutoka kwao</p></li><li><p class="facts__n">6,269</p><p class="facts__p">shule za sekondari Tanzania Bara</p></li></ul>
+  <p class="facts__src">Tanzania Bara, 2024, takwimu za awali. Chanzo: Wizara ya Elimu, Sayansi na Teknolojia, katika NBS <a class="ul" href="{TIF}" target="_blank" rel="noopener">Tanzania in Figures 2024</a>.</p>
+</section>'''
+sw_twiga=f'''
+<section class="pair pair--flip" id="ch03">
+  <figure class="pair__photo shot">{sw_media(hpic('h-chat',(1000,1600),'','Mazungumzo ya Twiga kwenye WhatsApp, kwenye simu ya mwalimu','(max-width:760px) 90vw, 40vw'))}</figure>
+  <div class="pair__txt">
+    <p class="pair__t">Twiga anajibu kutoka kwenye maudhui ya vitabu vya <em>Taasisi ya Elimu Tanzania</em>, kwa Kiingereza au Kiswahili.</p>
+    <p class="pair__p">Twiga ni msaidizi wa ufundishaji wa AI anayeishi ndani ya WhatsApp, programu ambayo walimu tayari wanaitumia, kwa hiyo hakuna kitu kipya cha kusakinisha. Mwalimu anatuma Hi na kuuliza kwa Kiingereza au Kiswahili. Majibu yanatoka kwenye maudhui ya vitabu vya Taasisi ya Elimu Tanzania, katika mtaala mzima wa sekondari, Kidato cha 1 hadi 6.</p>
+    <ul class="pair__l"><li>Ingia kila kipindi ukiwa <em>tayari.</em></li><li>Jozi ya pili ya <em>mikono.</em></li><li>Funga <em>mzunguko.</em></li></ul>
+    <p>{wa_pill('Tuma Hi kwenye WhatsApp')}</p>
+  </div>
+</section>'''
+sw_film='''
+<section class="filmwrap" id="ch04"><div class="film">
+  <div class="panel" aria-hidden="true"></div>
+  <div class="film__head"><p class="lbl"><span class="lbl__t">Filamu</span></p><h2 class="film__t">Twiga kwa <em>dakika tatu.</em></h2>
+  <p class="film__p">Hadithi ya ukurasa huu, kutoka darasani hadi kwenye msimbo, kwenye filamu moja fupi.</p></div>
+  <figure class="film__frame"><video class="film__v" controls playsinline preload="none" poster="../assets/media/pitch-poster.jpg" aria-label="Filamu ya Twiga, dakika 3 na sekunde 4"><source media="(max-width:900px)" src="../assets/media/pitch-720.mp4" type="video/mp4"><source src="../assets/media/pitch-1080.mp4" type="video/mp4"></video></figure>
+</div></section>'''
+sw_voice=f'''
+<section class="voice"><figure class="voice__photo shot">{sw_media(hpic('v-panel',(1600,2400),alt="Jopo kwenye Mashindano ya Umahiri wa Ufundishaji kwa Walimu wa Tanzania, Chuo Kikuu cha Dar es Salaam, 28 Agosti 2026.",sizes="(max-width:760px) 100vw, min(1200px, 88vw)"))}</figure>
+  <blockquote class="voice__q"><p class="voice__t">Ambapo ujuzi wa kufundisha hukutana na zana.</p><p class="voice__who"><b>Hafla ya tuzo</b>Chuo Kikuu cha Dar es Salaam, 28 Agosti 2026</p></blockquote>
+</section>'''
+joins_sw=[('Walimu','Tuma Hi kwenye WhatsApp',WA,'+255 743 464 912. Hakuna programu mpya ya kusakinisha.'),
+('Washirika na kampuni','Saidia Twiga',SITE,'Saidia walimu zaidi wapate msaidizi.'),
+('Wasanidi programu','Changia kwenye GitHub',GH,'Python, leseni ya MIT. Maombi ya maboresho yanakaribishwa.'),
+('Shule na jamii','Leta Twiga shuleni kwako',SITE,'Waandae walimu wako pamoja.')]
+footer_sw=f'''
+<footer class="footwrap" id="join"><div class="foot"><div class="foot__top"><div class="foot__intro">
+  <h2 class="foot__t">Jiunge na <em>Twiga.</em></h2>
+  <p>Msaidie mwalimu mmoja, nawe unawafikia kila mwanafunzi atakayewafundisha. Yeyote uliye, kuna njia ya kusimama na walimu wa Tanzania.</p>
+  <div class="foot__qr"><img src="../assets/logos/qr-whatsapp.svg" width="96" height="96" alt="Msimbo wa QR unaofungua mazungumzo ya WhatsApp na Twiga"><span>Changanua kutuma Hi<br>kwenye WhatsApp</span></div></div>
+  <ul class="foot__l">{''.join(f"""<li><p class="foot__k">{k}</p><a href="{u}" target="_blank" rel="noopener">{a}</a><p class="foot__p">{p}</p></li>""" for k,a,u,p in joins_sw)}</ul></div></div></footer>'''
 
 sw_page=f'''<!doctype html>
 <html lang="sw">
@@ -416,12 +409,15 @@ sw_page=f'''<!doctype html>
 </header>
 <main>
 <section class="sw__hero">
-  <h1 class="hero__t"><span class="ln"><span><em>Kila</em> mwalimu</span></span><span class="ln"><span>anastahili</span></span><span class="ln"><span>msaidizi</span></span></h1>
+  <p class="hero__q">Mwalimu anahitaji nini kando yake?</p>
+  <h1 class="hero__t"><span class="ln"><span>Kila <em>mwalimu</em></span></span><span class="ln"><span>anastahili</span></span><span class="ln"><span>msaidizi</span></span></h1>
   <p class="hero__sub">Twiga ni msaidizi wa ufundishaji kwa walimu wa shule za sekondari Tanzania, kwenye WhatsApp. Ni bure.</p>
   <p>{wa_pill('Tuma Hi kwenye WhatsApp')}</p>
 </section>
+{sw_gaps}{sw_rows}{sw_twiga}{sw_film}{sw_voice}
+{credits(['Washirika','Kwa msaada wa','Twiga anajengwa na'],'../',head='Tunafanya kazi na taasisi ya mtaala ya Tanzania, <em>tukiungwa mkono na Meta.</em>',ch=4)}
 {faq(FAQ_SW,'Maswali ya walimu')}
-{credits(['Washirika','Kwa msaada wa','Twiga anajengwa na'],'../')}
+{footer_sw}
 </main>
 <footer class="sw__foot"><p>&copy; 2026 Twiga. Programu huria chini ya leseni ya MIT.</p><p><a href="{GH}" target="_blank" rel="noopener">GitHub</a> <a href="../" hreflang="en" lang="en">English</a></p></footer>
 </body>

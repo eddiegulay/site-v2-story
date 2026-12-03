@@ -11,22 +11,7 @@
   function setMenu(o){menu.classList.toggle('open',o);menuVeil.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'Close':'Menu'}
   menuBtn.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
   menuVeil.addEventListener('click',function(){setMenu(false)});
-  var drawer=$('#drawer'), dveil=$('.drawer__veil'), dbtn=$('.source__btn');
-  function setDrawer(o){drawer.classList.toggle('open',o);dveil.classList.toggle('open',o);drawer.setAttribute('aria-hidden',!o);dbtn.setAttribute('aria-expanded',o);if(o) $('.drawer__x').focus(); else dbtn.focus()}
-  dbtn.addEventListener('click',function(){setDrawer(true)});
-  $('.drawer__x').addEventListener('click',function(){setDrawer(false)});
-  dveil.addEventListener('click',function(){setDrawer(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setMenu(false);if(drawer.classList.contains('open'))setDrawer(false)}});
-
-  /* before / during / after: tabs */
-  var tabs=$$('.days__tab');
-  function pickDay(i,focus){tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).classList.toggle('on',on)});if(focus)tabs[i].focus()}
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){pickDay(i)});
-    t.addEventListener('keydown',function(e){var k=e.key,n=tabs.length;
-      if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();pickDay((i+(k==='ArrowRight'?1:n-1))%n,true)}
-      else if(k==='Home'||k==='End'){e.preventDefault();pickDay(k==='Home'?0:n-1,true)}});
-  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setMenu(false)}});
 
   /* videos: load and play only when visible */
   var vids=$$('video[data-src]');
@@ -108,8 +93,8 @@
 
   /* chapter counter, rail and menu highlight */
   function chapters(){
-    var num=$('.wapill__n b'), rail=$$('.rail a'), mlinks=$$('.menu a');
-    function setCh(n){n=Math.max(1,n); num.textContent=(n<10?'0':'')+n;
+    var rail=$$('.rail a'), mlinks=$$('.menu a');
+    function setCh(n){n=Math.max(1,n);
       rail.forEach(function(a,i){a.classList.toggle('on',i===n-1)}); mlinks.forEach(function(a,i){a.classList.toggle('on',i===n-1)})}
     $$('[data-ch]').forEach(function(s){ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:function(st){if(st.isActive)setCh(+s.dataset.ch)}})});
     setCh(1);
@@ -122,7 +107,7 @@
     if(rm) return;
     setTimeout(loadHero,900);
     gsap.to(heroLines,{yPercent:0,duration:1.5,ease:E,stagger:.09,delay:.35});
-    gsap.to('.hero__sub',{opacity:1,duration:1,delay:1.1});
+    gsap.to('.hero__q,.hero__sub',{opacity:1,duration:1,delay:1.1});
     gsap.to(heroPeek,{v:1,duration:1.4,ease:E,delay:1.2,onUpdate:function(){if(heroPeek.f)heroPeek.f()}});
   }
   if(!rm){gsap.set(heroLines,{yPercent:105})}
@@ -135,7 +120,7 @@
 
   /* ---------- hero: zoom through the O of "companion" into the video ---------- */
   (function(){
-    var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), o=$('.hero__o'), veil=$('.hero__veil'), vid=$('.hero__video'), bel=$('.hero__belief'), sub=$('.hero__sub');
+    var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), o=$('.hero__o'), veil=$('.hero__veil'), vid=$('.hero__video'), bel=$('.hero__belief'), sub='.hero__q,.hero__sub';
     if(!o) return;
     var GROW=1.12, M={}, pr={p:0}, peep=$('.hero__peep'), pics=peep?$$('img',peep):[], cur=0;
     function peek(){veil.style.setProperty('--pk',((mobile?10:13)*heroPeek.v*(1-smooth(seg(pr.p,.005,.12))))+'vh')}
@@ -207,9 +192,6 @@
     drawAnn(sh,tl,0); tl.timeScale(.6);
     ScrollTrigger.create({trigger:sh,start:'top 65%',once:true,onEnter:function(){tl.play()}});
   });
-
-  /* ---------- meeting ring ---------- */
-  gsap.fromTo('.meeting__ring .viz__ring',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,ease:'power2.out',duration:1.4,scrollTrigger:{trigger:'.meeting__chat',start:'top 60%',once:true}});
 
   /* ---------- quote ---------- */
   var qLines=$$('.quote__t .ln>span');
