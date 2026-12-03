@@ -98,7 +98,7 @@ scene_steps=[
  prow('Teachers','Maths and science teachers are <em>scarcest.</em>','A colleague in the pocket, for when there is no one else to ask.',[('World Bank, 2023',WB)],st_img('st-room','Adults seated at desks in a classroom, seen from behind'),'1 teacher',ring_net()),
  prow('Books','Up to <em>7 students</em> per book.','Walk into every lesson ready, from TIE textbook content.',[('World Bank, 2023',WB)],st_img('st-board','A chalkboard with a topic written on it'),'Books',ann_ring()),
  prow('Training','A new curriculum, <em>little time</em> to learn it.','It is not training. It helps a teacher prepare a topic.',[('World Bank, 2023',WB)],st_vid('c-board','A teacher writing on a chalkboard'),'Curriculum',ann_ring()),
- prow('Language','Kiswahili until Form 1, <em>then English.</em>','Ask in English or Kiswahili; the answer comes back that way.',[('World Bank, 2023',WB)],st_img('t-handbag','A teacher holding a phone at a wooden desk'),'Both languages',ann_ring()),
+ prow('Language','Kiswahili until Form 1, <em>then English.</em>','Twiga adapts to how each teacher talks, in their style and their language.',[('World Bank, 2023',WB)],st_img('t-handbag','A teacher holding a phone at a wooden desk'),'Your style, your language',ann_ring()),
  prow('Exams','Only <em>37 percent</em> left Form 4 with a good pass.','Close the loop with NECTA-style practice and marking schemes.',[('World Bank, 2023',WB)],st_img('st-books','Hands writing in an exercise book'),'Exams',ring_half()),
 ]
 scenes=rows(scene_steps)
@@ -128,13 +128,13 @@ twiga=f'''
 <section class="proofwrap" id="ch03" data-ch="3"><div class="proof">
   <div class="proof__bg panel"><video class="js-bgvid" muted loop playsinline preload="none" poster="assets/media/hero-poster.jpg" aria-label="A teacher typing a question to Twiga on WhatsApp in a classroom"><source media="(max-width:760px)" data-src="assets/media/hero-1080.mp4" type="video/mp4"><source data-src="assets/media/hero-1920.mp4" type="video/mp4"></video></div>
   <div class="proof__card" data-reveal>
-    <p class="proof__t">Twiga answers from <span class="hl">Tanzania Institute of Education textbook content</span>, in English or Kiswahili.</p>
+    <p class="proof__t">Twiga answers from <span class="hl">Tanzania Institute of Education textbook content</span>.</p>
   </div>
 </div></section>
 <section class="pair pair--flip" data-ch="3">
-  <figure class="pair__photo shot">{hpic('h-chat',(1000,1600),'','A Twiga WhatsApp chat on a teacher&rsquo;s phone with a classroom game for practising word stress','(max-width:760px) 90vw, 40vw')}{ann_box()}{tag('English or Kiswahili')}</figure>
+  <figure class="pair__photo shot">{hpic('h-chat',(1000,1600),'','A Twiga WhatsApp chat on a teacher&rsquo;s phone with a classroom game for practising word stress','(max-width:760px) 90vw, 40vw')}{ann_box()}{tag('A class game, ready in seconds')}</figure>
   <div class="pair__txt">
-    <p class="pair__p" data-reveal>Twiga is an AI teaching companion that lives inside WhatsApp, the app teachers already use, so there is nothing new to install. A teacher sends Hi and asks in English or Kiswahili. Answers come from Tanzania Institute of Education textbook content, across the full secondary curriculum, Forms 1 to 6.</p>
+    <p class="pair__p" data-reveal>Twiga is an AI teaching companion that lives inside WhatsApp, the app teachers already use, so there is nothing new to install. A teacher sends Hi and asks. Answers come from Tanzania Institute of Education textbook content, across the full secondary curriculum, Forms 1 to 6.</p>
     <ul class="pair__l" data-reveal><li>Walk into every lesson <em>ready.</em></li><li>A second pair of <em>hands.</em></li><li>Close the <em>loop.</em></li></ul>
     <p data-reveal>{wa_pill()}</p>
   </div>
@@ -180,14 +180,12 @@ FAQ_EN=('Twiga, <em>in short.</em>',[
  ('What is Twiga?','Twiga is a free AI teaching assistant that works inside WhatsApp. It helps secondary school teachers in Tanzania prepare lessons from the TIE syllabus, explain hard ideas in new ways, and make practice questions and marking schemes for revision.'),
  ('Who is it for?',f'Teachers in Tanzanian secondary schools. Twiga is free for all Tanzanian teachers and is in beta.'),
  ('How do I start?',f'Send Hi to <a href="{WA}" target="_blank" rel="noopener">+255 743 464 912</a> on WhatsApp and answer three questions: your name, your school and the subjects you teach. Then ask Twiga anything, the way you would text a colleague. There is no new app to install.'),
- ('English or Kiswahili?','Both. Ask in the language your class needs.'),
  ('Is it always right?','No AI is. Twiga draws on the TIE textbooks and shows the sources it used, so you can check an answer before you take it into class.'),
  ('Who builds it?',f'Tanzania AI Community in Dar es Salaam, with KTH AI Society and open-source contributors. The code is open on <a href="{GH}" target="_blank" rel="noopener">GitHub</a>. Twiga won a Meta Llama Impact Grant in 2024.')])
 FAQ_SW=('Twiga, <em>kwa ufupi.</em>',[
  ('Twiga ni nini?','Twiga ni msaidizi wa ufundishaji wa akili bandia (AI) anayepatikana bure kwenye WhatsApp. Anawasaidia walimu wa sekondari Tanzania kuandaa masomo kwa mtaala wa TET, kueleza mada ngumu kwa njia mpya, na kutunga maswali ya mazoezi na miongozo ya kusahihisha kwa ajili ya marudio.'),
  ('Ni kwa ajili ya nani?',f'Walimu wa shule za sekondari Tanzania. Twiga ni bure kwa walimu wote wa Tanzania, na kwa sasa yuko katika hatua ya majaribio (beta).'),
  ('Nianzeje?',f'Tuma ujumbe &ldquo;Hi&rdquo; kwenda <a href="{WA}" target="_blank" rel="noopener">+255 743 464 912</a> kwenye WhatsApp, kisha jibu maswali matatu: jina lako, shule yako na masomo unayofundisha. Baada ya hapo muulize Twiga chochote, kama unavyomtumia ujumbe mwalimu mwenzako. Hakuna programu mpya ya kusakinisha.'),
- ('Kiingereza au Kiswahili?','Vyote viwili. Uliza kwa lugha ambayo darasa lako linahitaji.'),
  ('Je, yuko sahihi kila wakati?','Hakuna AI iliyo sahihi kila wakati. Twiga anatumia vitabu vya kiada vya TET na anaonyesha vyanzo alivyotumia, ili uweze kuhakiki jibu kabla ya kulipeleka darasani.'),
  ('Nani anamjenga Twiga?',f'Tanzania AI Community ya Dar es Salaam, pamoja na KTH AI Society na wachangiaji wa programu huria. Msimbo wake uko wazi kwenye <a href="{GH}" target="_blank" rel="noopener">GitHub</a>. Twiga alishinda ruzuku ya Meta Llama Impact Grant mwaka 2024.')])
 def faq(f, lbl='Questions teachers ask'):
@@ -347,7 +345,7 @@ sw_steps=[
  prow_sw('Walimu','Walimu wa hisabati na sayansi ndio <em>wachache zaidi.</em>','Mwenzako mfukoni, wakati hakuna mwingine wa kumuuliza.',st_img('st-room','Watu wazima wameketi kwenye madawati darasani, wakionekana kwa nyuma'),'Mwalimu 1',ring_net()),
  prow_sw('Vitabu','Hadi <em>wanafunzi 7</em> kwa kitabu kimoja.','Ingia kila kipindi ukiwa tayari, kwa maudhui ya vitabu vya TET.',st_img('st-board','Ubao wenye mada imeandikwa'),'Vitabu',ann_ring()),
  prow_sw('Mafunzo','Mtaala mpya, <em>muda mchache</em> wa kuujifunza.','Si mafunzo. Anamsaidia mwalimu kuandaa mada.','<picture><img src="assets/media/c-board.jpg" width="480" height="720" alt="Mwalimu akiandika ubaoni" loading="lazy"></picture>','Mtaala',ann_ring()),
- prow_sw('Lugha','Kiswahili hadi Kidato cha 1, <em>kisha Kiingereza.</em>','Uliza kwa Kiingereza au Kiswahili; jibu linarudi hivyo.',st_img('t-handbag','Mwalimu ameshika simu mezani'),'Lugha mbili',ann_ring()),
+ prow_sw('Lugha','Kiswahili hadi Kidato cha 1, <em>kisha Kiingereza.</em>','Twiga anaendana na jinsi kila mwalimu anavyozungumza, kwa mtindo na lugha yake.',st_img('t-handbag','Mwalimu ameshika simu mezani'),'Mtindo wako, lugha yako',ann_ring()),
  prow_sw('Mitihani','Asilimia <em>37 tu</em> walimaliza Kidato cha 4 kwa ufaulu mzuri.','Funga mzunguko kwa mazoezi ya mtindo wa NECTA na miongozo ya kusahihisha.',st_img('st-books','Mikono ikiandika kwenye daftari'),'Mitihani',ring_half()),
 ]
 sw_rows=rows(sw_steps)
@@ -366,15 +364,15 @@ sw_proof='''
 <section class="proofwrap"><div class="proof">
   <div class="proof__bg panel"><video muted loop playsinline autoplay preload="metadata" poster="../assets/media/hero-poster.jpg" aria-label="Mwalimu akiandika swali kwa Twiga kwenye WhatsApp darasani"><source media="(max-width:760px)" src="../assets/media/hero-1080.mp4" type="video/mp4"><source src="../assets/media/hero-1920.mp4" type="video/mp4"></video></div>
   <div class="proof__card">
-    <p class="proof__t">Twiga anajibu kutoka kwenye maudhui ya vitabu vya <span class="hl">Taasisi ya Elimu Tanzania</span>, kwa Kiingereza au Kiswahili.</p>
+    <p class="proof__t">Twiga anajibu kutoka kwenye maudhui ya vitabu vya <span class="hl">Taasisi ya Elimu Tanzania</span>.</p>
   </div>
 </div></section>'''
 sw_twiga=f'''
 <section class="pair pair--flip" id="ch03">
-  <figure class="pair__photo shot">{sw_media(hpic('h-chat',(1000,1600),'','Mazungumzo ya Twiga kwenye WhatsApp, kwenye simu ya mwalimu','(max-width:760px) 90vw, 40vw'))}</figure>
+  <figure class="pair__photo shot">{sw_media(hpic('h-chat',(1000,1600),'','Mazungumzo ya Twiga kwenye WhatsApp, kwenye simu ya mwalimu','(max-width:760px) 90vw, 40vw'))}{ann_box()}{tag('Mchezo wa darasani, kwa sekunde')}</figure>
   <div class="pair__txt">
-    <p class="pair__t">Twiga anajibu kutoka kwenye maudhui ya vitabu vya <em>Taasisi ya Elimu Tanzania</em>, kwa Kiingereza au Kiswahili.</p>
-    <p class="pair__p">Twiga ni msaidizi wa ufundishaji wa AI anayeishi ndani ya WhatsApp, programu ambayo walimu tayari wanaitumia, kwa hiyo hakuna kitu kipya cha kusakinisha. Mwalimu anatuma Hi na kuuliza kwa Kiingereza au Kiswahili. Majibu yanatoka kwenye maudhui ya vitabu vya Taasisi ya Elimu Tanzania, katika mtaala mzima wa sekondari, Kidato cha 1 hadi 6.</p>
+    <p class="pair__t">Twiga anajibu kutoka kwenye maudhui ya vitabu vya <em>Taasisi ya Elimu Tanzania</em>.</p>
+    <p class="pair__p">Twiga ni msaidizi wa ufundishaji wa AI anayeishi ndani ya WhatsApp, programu ambayo walimu tayari wanaitumia, kwa hiyo hakuna kitu kipya cha kusakinisha. Mwalimu anatuma Hi na kuuliza. Majibu yanatoka kwenye maudhui ya vitabu vya Taasisi ya Elimu Tanzania, katika mtaala mzima wa sekondari, Kidato cha 1 hadi 6.</p>
     <ul class="pair__l"><li>Ingia kila kipindi ukiwa <em>tayari.</em></li><li>Jozi ya pili ya <em>mikono.</em></li><li>Funga <em>mzunguko.</em></li></ul>
     <p>{wa_pill('Tuma Hi kwenye WhatsApp')}</p>
   </div>
