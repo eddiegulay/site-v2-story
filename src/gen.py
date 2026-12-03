@@ -88,9 +88,12 @@ def rows(steps):
 def st_img(n, alt): return pic(n,'',alt)
 def st_vid(n, alt): return f'<video muted loop playsinline preload="none" poster="assets/media/{n}.jpg" data-src="assets/media/{n}.mp4" aria-label="{alt}"></video>'
 WB='https://documents1.worldbank.org/curated/en/099092523030514417/pdf/P1796070183df100c082d702966387de2ed.pdf'
+def src_i(links,word):
+    """the source sits behind a small i: shown on hover or focus, so the fact reads clean"""
+    return f'<span class="srci"><button class="srci__b" type="button" aria-label="{word}">i</button><span class="srci__tip" role="tooltip">{word}: {links}</span></span>'
 def prow(k,fact,help_,srcs,img,tagt,ann):
     src=', '.join(f'<a class="ul" href="{u}" target="_blank" rel="noopener">{n}</a>' for n,u in srcs)
-    return dict(img=img,ann=ann,tag=tagt,txt=f'<p class="lbl"><span class="lbl__t">{k}</span></p><p class="row__t">{fact}</p><p class="row__p row__help"><b>Where Twiga helps</b>{help_}</p><p class="row__src">Source: {src}</p>')
+    return dict(img=img,ann=ann,tag=tagt,txt=f'<p class="lbl"><span class="lbl__t">{k}</span></p><p class="row__t">{fact}{src_i(src,"Source")}</p><p class="row__p row__help">{help_}</p>')
 scene_steps=[
  prow('Teachers','Maths and science teachers are <em>scarcest.</em>','A colleague in the pocket, for when there is no one else to ask.',[('World Bank, 2023',WB)],st_img('st-room','Adults seated at desks in a classroom, seen from behind'),'1 teacher',ring_net()),
  prow('Books','Up to <em>7 students</em> per book.','Walk into every lesson ready, from TIE textbook content.',[('World Bank, 2023',WB)],st_img('st-board','A chalkboard with a topic written on it'),'Books',ann_ring()),
@@ -98,8 +101,7 @@ scene_steps=[
  prow('Language','Kiswahili until Form 1, <em>then English.</em>','Ask in English or Kiswahili; the answer comes back that way.',[('World Bank, 2023',WB)],st_img('t-handbag','A teacher holding a phone at a wooden desk'),'Both languages',ann_ring()),
  prow('Exams','Only <em>37 percent</em> left Form 4 with a good pass.','Close the loop with NECTA-style practice and marking schemes.',[('World Bank, 2023',WB)],st_img('st-books','Hands writing in an exercise book'),'Exams',ring_half()),
 ]
-HONEST='<p class="rows__end" data-reveal>Twiga cannot build a lab, pay a salary or build a house. <em>4 in 10</em> schools still lack a lab. <span class="rows__src">The Citizen, <a class="ul" href="https://www.thecitizen.co.tz/tanzania/news/national/lab-crisis-hits-40-percent-of-secondary-schools-threatening-science-drive-5368628" target="_blank" rel="noopener">23 February 2026</a></span></p>'
-scenes=rows(scene_steps)[:-len('</section>')]+HONEST+'</section>'
+scenes=rows(scene_steps)
 
 
 def gaps():
@@ -254,7 +256,7 @@ chrome=f'''
     <p class="menu__foot"><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{GH}" target="_blank" rel="noopener">GitHub</a><a href="#join">Join</a><a href="sw/" hreflang="sw" lang="sw">Kiswahili</a></p>
   </nav>
 </header>
-<nav class="rail" aria-label="Chapter progress">{''.join(f'<a href="#ch{n}" aria-label="Chapter {n}: {t}"><i></i></a>' for n,t in CH)}</nav>
+<nav class="rail" aria-label="Chapter progress">{''.join(f'<a href="#ch{n}" aria-label="Chapter {n}: {t}"><i></i></a>' for n,t in CH)}<ol class="rail__pop" aria-hidden="true">{''.join(f'<li><a href="#ch{n}" tabindex="-1"><span>[{n}]</span>{t}</a></li>' for n,t in CH)}</ol></nav>
 <a class="wapill" href="{WA}" target="_blank" rel="noopener" aria-label="Send Hi to Twiga on WhatsApp"><span class="wapill__cta">Send Hi on WhatsApp</span></a>'''
 
 DESC={'en':'A free AI teaching assistant on WhatsApp for Tanzania\'s secondary school teachers. Plan lessons from the TIE syllabus, in English or Kiswahili.',
@@ -340,7 +342,7 @@ page=f'''<!doctype html>
 # ---------- Swahili mirror of the same flow (static page: no scripts) ----------
 def sw_media(h): return h.replace('assets/media/','../assets/media/')
 def prow_sw(k,fact,help_,img,tagt,ann):
-    return dict(img=sw_media(img),ann=ann,tag=tagt,txt=f'<p class="lbl"><span class="lbl__t">{k}</span></p><p class="row__t">{fact}</p><p class="row__p row__help"><b>Twiga anavyosaidia</b>{help_}</p><p class="row__src">Chanzo: <a class="ul" href="{WB}" target="_blank" rel="noopener">World Bank, 2023</a></p>')
+    return dict(img=sw_media(img),ann=ann,tag=tagt,txt=f'<p class="lbl"><span class="lbl__t">{k}</span></p><p class="row__t">{fact}{src_i(f'<a class="ul" href="{WB}" target="_blank" rel="noopener">World Bank, 2023</a>',"Chanzo")}</p><p class="row__p row__help">{help_}</p>')
 sw_steps=[
  prow_sw('Walimu','Walimu wa hisabati na sayansi ndio <em>wachache zaidi.</em>','Mwenzako mfukoni, wakati hakuna mwingine wa kumuuliza.',st_img('st-room','Watu wazima wameketi kwenye madawati darasani, wakionekana kwa nyuma'),'Mwalimu 1',ring_net()),
  prow_sw('Vitabu','Hadi <em>wanafunzi 7</em> kwa kitabu kimoja.','Ingia kila kipindi ukiwa tayari, kwa maudhui ya vitabu vya TET.',st_img('st-board','Ubao wenye mada imeandikwa'),'Vitabu',ann_ring()),
@@ -348,8 +350,7 @@ sw_steps=[
  prow_sw('Lugha','Kiswahili hadi Kidato cha 1, <em>kisha Kiingereza.</em>','Uliza kwa Kiingereza au Kiswahili; jibu linarudi hivyo.',st_img('t-handbag','Mwalimu ameshika simu mezani'),'Lugha mbili',ann_ring()),
  prow_sw('Mitihani','Asilimia <em>37 tu</em> walimaliza Kidato cha 4 kwa ufaulu mzuri.','Funga mzunguko kwa mazoezi ya mtindo wa NECTA na miongozo ya kusahihisha.',st_img('st-books','Mikono ikiandika kwenye daftari'),'Mitihani',ring_half()),
 ]
-HONEST_SW='<p class="rows__end">Twiga hawezi kujenga maabara, kulipa mshahara wala kujenga nyumba. Shule <em>4 kati ya 10</em> bado hazina maabara. <span class="rows__src">The Citizen, <a class="ul" href="'+CIT_LAB+'" target="_blank" rel="noopener">23 Februari 2026</a></span></p>'
-sw_rows=rows(sw_steps)[:-len('</section>')]+HONEST_SW+'</section>'
+sw_rows=rows(sw_steps)
 sw_gaps=f'''
 <section class="gaps gaps--door" id="ch02">
   <div class="gaps__head"><h2 class="gaps__t">Mbali na mji, <em>mapengo yanakua.</em></h2>

@@ -43,6 +43,13 @@
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()}).observe(hv);
   }
 
+  /* source i: tap to open on touch screens, tap elsewhere to close */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.srci__b');
+    $$('.srci.open').forEach(function(x){if(!b||x!==b.parentNode)x.classList.remove('open')});
+    if(b) b.parentNode.classList.toggle('open');
+  });
+
   /* film: custom minimal controls (play, seek, time, speed, sound, full screen) */
   var film=$('.film'), fv=$('.film__v'), fb=$('.film__play');
   if(fv&&fb){
@@ -94,6 +101,15 @@
     html.style.setProperty('--grain-d',tile(251,248,242,255));
   })();
 
+  /* film grain over the videos: grey noise blended on top, so footage reads as film like the rest of the page */
+  (function(){
+    var hosts=$$('.hero__video,.proof__bg'); if(!hosts.length) return;
+    var T=200,c=document.createElement('canvas');c.width=c.height=T;var x=c.getContext('2d');if(!x) return;var d=x.createImageData(T,T);
+    for(var i=0;i<d.data.length;i+=4){var v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+    x.putImageData(d,0,0); html.style.setProperty('--grain-v','url('+c.toDataURL()+')');
+    hosts.forEach(function(h){var g=document.createElement('i');g.className='vgrain';g.setAttribute('aria-hidden','true');h.appendChild(g)});
+  })();
+
   if(!window.gsap||!window.ScrollTrigger){html.classList.add('rm','loaded','past-hero');return}
   gsap.registerPlugin(ScrollTrigger);
   if(window.CustomEase){CustomEase.create('tw','0.22,1,0.36,1')}
@@ -105,24 +121,28 @@
 
   /* chapter counter, rail and menu highlight */
   function chapters(){
-    var rail=$$('.rail a'), mlinks=$$('.menu a');
+    var rail=$$('.rail>a'), mlinks=$$('.menu a'), plinks=$$('.rail__pop a');
     function setCh(n){n=Math.max(1,n);
-      rail.forEach(function(a,i){a.classList.toggle('on',i===n-1)}); mlinks.forEach(function(a,i){a.classList.toggle('on',i===n-1)})}
+      [rail,mlinks,plinks].forEach(function(l){l.forEach(function(a,i){a.classList.toggle('on',i===n-1)})})}
     $$('[data-ch]').forEach(function(s){ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:function(st){if(st.isActive)setCh(+s.dataset.ch)}})});
     setCh(1);
   }
 
   /* ---------- loader + hero intro ---------- */
-  var heroLines=$$('.hero__t .ln>span'), heroPeek={v:0,f:null};
+  var heroLines=$$('.hero__t .ln>span'), heroPeek={v:0,f:null}, heroPeep={v:0,f:null};
   function intro(){
     html.classList.add('loaded');
     if(rm) return;
     setTimeout(loadHero,900);
-    gsap.to(heroLines,{yPercent:0,duration:1.5,ease:E,stagger:.09,delay:.35});
+    /* the headline fades in where it stands (no slide); the clip inside the O appears only once it has settled */
+    gsap.to(heroLines,{opacity:1,duration:.9,ease:'power1.out',stagger:.08,delay:.35,onComplete:function(){
+      ScrollTrigger.refresh();
+      gsap.to(heroPeep,{v:1,duration:.7,ease:'power1.out',onUpdate:function(){if(heroPeep.f)heroPeep.f()}});
+    }});
     gsap.to('.hero__q,.hero__sub',{opacity:1,duration:1,delay:1.1});
     gsap.to(heroPeek,{v:1,duration:1.4,ease:E,delay:1.2,onUpdate:function(){if(heroPeek.f)heroPeek.f()}});
   }
-  if(!rm){gsap.set(heroLines,{yPercent:105})}
+  if(!rm){gsap.set(heroLines,{opacity:0})}
   gsap.to('.loader__mark',{opacity:1,duration:.6,ease:'power1.out'});
   var started=false; function start(){if(started)return;started=true;setTimeout(intro,rm?0:250)}
   var heroFonts=['500 1em "Figtree"','400 1em "Fraunces"'];
@@ -136,7 +156,9 @@
     if(!o) return;
     var GROW=1.12, M={}, pr={p:0}, peep=$('.hero__peep'), pics=peep?$$('img',peep):[], cur=0;
     function peek(){veil.style.setProperty('--pk',((mobile?10:13)*heroPeek.v*(1-smooth(seg(pr.p,.005,.12))))+'vh')}
-    heroPeek.f=peek;
+    heroPeek.f=peek; heroPeep.f=function(){set(pr.p)};
+    /* the clip lives inside the letter, so it moves and scales with the O and can never drift out of it */
+    if(peep) o.appendChild(peep);
     if(pics.length>1) setInterval(function(){
       if(pr.p>.005||document.hidden) return;
       pics[cur].classList.remove('on'); cur=(cur+1)%pics.length; pics[cur].classList.add('on');
@@ -166,7 +188,7 @@
       var cx=rO.left+k.x, cy=base+k.y;
       M.ox=cx-rH.left; M.oy=cy-rH.top; M.cx=cx-rS.left; M.cy=cy-rS.top;
       M.rx=k.rx*GROW; M.ry=k.ry*GROW;
-      if(peep) gsap.set(peep,{left:M.cx-M.rx,top:M.cy-M.ry,width:2*M.rx,height:2*M.ry});
+      if(peep){var fs=parseFloat(cs.fontSize); peep.style.left=(cx-rO.left-M.rx)/fs+'em'; peep.style.top=(cy-rO.top-M.ry)/fs+'em'; peep.style.width=2*M.rx/fs+'em'; peep.style.height=2*M.ry/fs+'em';}
       var fx=Math.max(M.cx,rS.width-M.cx), fy=Math.max(M.cy,rS.height-M.cy);
       M.S=Math.sqrt(Math.pow(fx/k.rx,2)+Math.pow(fy/k.ry,2))*1.04;
     }
@@ -179,7 +201,7 @@
       veil.style.visibility=done?'hidden':'visible';
       gsap.set(vid,{scale:1.18-.18*z});
       if(p>0) gsap.set(sub,{opacity:1-seg(p,.02,.1)});
-      if(peep) peep.style.opacity=1-seg(p,.005,.03);
+      if(peep){ peep.style.opacity=1-seg(p,.005,.03); peep.style.setProperty('--in',p>.005?1:heroPeep.v); }
       peek();
       vid.style.setProperty('--dim',seg(p,.56,.68));
       var b=seg(p,.62,.74); gsap.set(bel,{opacity:b,y:40*(1-b)});

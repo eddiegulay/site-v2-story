@@ -34,6 +34,9 @@ html.review .ph{display:inline-block;font:500 11px/1.4 var(--sans);letter-spacin
 /* grain */
 .grain{position:fixed;inset:0;pointer-events:none;z-index:90;background:var(--grain-l) 0 0/128px 128px;opacity:.06;transition:opacity .7s var(--ease)}
 html.tone-dark .grain{background-image:var(--grain-d);opacity:.045}
+.vgrain{position:absolute;inset:-100px;z-index:1;pointer-events:none;background:var(--grain-v) 0 0/200px 200px;mix-blend-mode:overlay;opacity:.22;animation:vgrain .5s steps(4) infinite}
+@keyframes vgrain{0%{transform:translate(0,0)}25%{transform:translate(-37px,61px)}50%{transform:translate(53px,-29px)}75%{transform:translate(-71px,-47px)}100%{transform:translate(0,0)}}
+html.rm .vgrain{animation:none}
 
 /* pills (the only rounded things) */
 .pill{display:inline-flex;align-items:center;gap:.6em;height:40px;padding:0 20px;border-radius:999px;font:600 12px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background-color .35s var(--ease),color .35s var(--ease)}
@@ -74,10 +77,20 @@ html.js.loaded .loader{opacity:0;visibility:hidden;transition:opacity .8s var(--
 
 /* rail */
 .rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:2px}
-.rail a{display:grid;place-items:center;width:20px;height:18px}
+.rail>a{display:grid;place-items:center;width:20px;height:18px}
 .rail i{display:block;width:4px;height:4px;background:var(--fg);opacity:.35;transition:height .5s var(--ease),opacity .4s,background-color .7s}
-.rail a.on i{height:22px;width:2px;opacity:1}
-.rail a:hover i{opacity:.9}
+.rail>a.on i{height:22px;width:2px;opacity:1}
+.rail>a:hover i{opacity:.9}
+/* hover the rail: the chapter list opens beside it, styled like the menu */
+.rail::before{content:"";position:absolute;top:-24px;bottom:-24px;right:-22px;width:64px}
+.rail__pop{position:absolute;right:calc(100% + 14px);top:50%;width:300px;padding:6px 0;background:var(--cream);color:var(--ink);border:1px solid var(--ink);visibility:hidden;opacity:0;transform:translate(8px,-50%);transition:opacity .3s var(--ease),transform .4s var(--ease),visibility 0s .4s}
+.rail__pop::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:16px}
+.rail:hover .rail__pop{visibility:visible;opacity:1;transform:translate(0,-50%);transition:opacity .3s var(--ease),transform .4s var(--ease)}
+.rail__pop a{display:flex;gap:14px;padding:12px 20px;font:400 17px/1.15 var(--serif);text-decoration:none;border-bottom:1px solid rgba(19,25,21,.14)}
+.rail__pop li:last-child a{border-bottom:0}
+.rail__pop a span{font:500 11px/1.9 var(--sans);letter-spacing:.06em;color:var(--mute)}
+.rail__pop a:hover,.rail__pop a.on{background:var(--cream-2)}
+.rail__pop a.on span{color:var(--red)}
 html.js .rail{opacity:0;transition:opacity .6s}
 html.js.past-hero .rail{opacity:1}
 
@@ -95,15 +108,15 @@ html.js.at-foot .wapill{opacity:0;transform:translate(-50%,24px);pointer-events:
 /* ---------- HERO ---------- */
 .hero{position:relative;height:220vh}
 .hero__stage{position:sticky;top:0;height:100vh;overflow:hidden}
-.hero__video{position:absolute;inset:0;background:#262D28}
+.hero__video{position:absolute;inset:0;overflow:hidden;background:#262D28}
 .hero__video video{width:100%;height:100%;object-fit:cover}
 .hero__video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,25,21,.1) 30%,rgba(19,25,21,.78));opacity:var(--dim,0)}
 .hero__veil{position:absolute;inset:-1px;background:var(--cream);-webkit-mask-image:radial-gradient(ellipse var(--rx,0px) var(--ry,0px) at var(--x,50%) var(--y,50%),transparent 96%,#000 100%);mask-image:radial-gradient(ellipse var(--rx,0px) var(--ry,0px) at var(--x,50%) var(--y,50%),transparent 96%,#000 100%);--pl:max(var(--pad),calc(50% - 620px));clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--pl) calc(100% - var(--pk,0px)),calc(100% - var(--pl)) calc(100% - var(--pk,0px)),calc(100% - var(--pl)) 100%,var(--pl) 100%,var(--pl) calc(100% - var(--pk,0px)))}
-.hero__head{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-bottom:9vh}
-.hero__peep{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;border-radius:50%;background:#262D28;pointer-events:none}
+.hero__head{position:relative;isolation:isolate;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-bottom:9vh}
+.hero__peep{position:absolute;left:0;top:0;width:0;height:0;z-index:-1;overflow:hidden;border-radius:50%;background:var(--cream);pointer-events:none}
 .hero__peep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
-.hero__peep img.on{opacity:1}
-.hero__o{display:inline}
+.hero__peep img.on{opacity:var(--in,0)}
+.hero__o{display:inline;position:relative}
 .hero__mark{position:absolute;left:0;right:0;top:56%;bottom:0;pointer-events:none}
 html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
 .hero__belief{position:absolute;left:var(--pad);bottom:13vh;max-width:640px;color:var(--cream)}
@@ -231,7 +244,7 @@ html:not(.js) .days__panel+.days__panel{margin-top:16vh}
 
 /* ---------- EVIDENCE over a full-bleed photo ---------- */
 .proof{position:relative;min-height:125vh;display:flex;align-items:center;padding:16vh var(--pad);overflow:hidden}
-.proof__bg{position:absolute;inset:0}
+.proof__bg{position:absolute;inset:0;overflow:hidden}
 .proof__bg picture{width:100%;height:100%}
 .proof__bg img,.proof__bg video{width:100%;height:100%;object-fit:cover;display:block}
 .proof__bg video{will-change:auto}
@@ -426,14 +439,23 @@ html:not(.js) .film,html.rm .film{background:var(--ink);color:var(--cream);--fg:
 html.brand-off .top__brand{opacity:0;pointer-events:none}
 
 /* ---------- v5: photo-led problems, doorway, small additions ---------- */
-.row__help b{display:block;font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--pop);margin-bottom:7px}
-.row__help{margin-top:4px;padding-left:14px;border-left:4px solid var(--yellow)}
+/* the answer: plain text led by a quiet arrow, no label, no bar */
+.row__help{position:relative;margin-top:6px;padding-left:1.6em;color:var(--fg)}
+.row__help::before{content:"\2192";position:absolute;left:0;top:0;color:var(--pop);font-family:var(--accent)}
+/* source behind a small i, shown on hover or keyboard focus */
+.srci{position:relative;display:inline-block;vertical-align:.55em;margin-left:.3em;line-height:0}
+.srci__b{width:17px;height:17px;border-radius:50%;border:1px solid currentColor;background:none;color:var(--mute);font:600 10.5px/15px var(--accent);font-style:italic;text-align:center;cursor:help;padding:0;transition:color .2s,background-color .2s}
+.srci:hover .srci__b,.srci.open .srci__b,.srci__b:focus-visible{color:var(--cream);background:var(--ink);border-color:var(--ink);outline:none}
+.srci__tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);white-space:nowrap;padding:8px 12px;background:var(--ink);color:var(--cream);font:400 13px/1.3 var(--sans);letter-spacing:0;visibility:hidden;opacity:0;transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s;z-index:5}
+.srci__tip::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}
+.srci__tip a{color:inherit}
+.srci:hover .srci__tip,.srci:focus-within .srci__tip,.srci.open .srci__tip{visibility:visible;opacity:1;transform:translate(-50%,0);transition:opacity .2s,transform .25s var(--ease)}
 .rows__end{max-width:34em;margin:4vh auto 10vh;text-align:center;font:500 clamp(20px,1.8vw,26px)/1.3 var(--serif);letter-spacing:-.02em}
 .rows__src{display:block;margin-top:8px;font:400 14px/1.5 var(--sans);color:var(--fg-2);letter-spacing:0}
 .gaps--door{padding-bottom:4vh}
 .gaps--door .gaps__head{margin-bottom:0}
-.pair__l{margin:0 0 28px}
-.pair__l li{font:500 clamp(22px,2vw,30px)/1.2 var(--serif);letter-spacing:-.03em;padding:6px 0;border-top:1px solid var(--rule)}
+.pair__l{margin:44px 0 36px}
+.pair__l li{font:500 clamp(22px,2vw,30px)/1.2 var(--serif);letter-spacing:-.03em;padding:10px 0;border-top:1px solid var(--rule)}
 .pair__l li:last-child{border-bottom:1px solid var(--rule)}
 .tvoices{max-width:1320px;margin:0 auto;padding:12vh var(--pad)}
 .tvoices__t{font:500 clamp(34px,3.4vw,54px)/1.06 var(--serif);letter-spacing:-.03em;margin-bottom:6vh}
