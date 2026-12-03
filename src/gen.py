@@ -9,7 +9,7 @@ WA='https://wa.me/255743464912?text=Hi'
 GH='https://github.com/Tanzania-AI-Community/twiga'
 SITE='https://twiga.ai.or.tz'
 MARK=read(H+'/../shared/logos/mark-symbol.svgfrag')
-LASTMOD='2026-12-01'
+LASTMOD='2026-12-03'
 ON=' class="on"'
 
 def pic(n, cls='', alt='', eager=False):
@@ -44,7 +44,7 @@ def ann_box(): return '<svg class="ann" viewBox="0 0 400 400" aria-hidden="true"
 hero=f'''
 <section class="hero" id="top" data-ch="0">
   <div class="hero__stage">
-    <div class="hero__video"><video muted loop playsinline preload="none" poster="assets/media/hero-poster.jpg" aria-label="A teacher typing a question to Twiga on WhatsApp in a classroom"><source media="(max-width:760px)" data-src="assets/media/hero-1080.mp4" type="video/mp4"><source data-src="assets/media/hero-1920.mp4" type="video/mp4"></video></div>
+    <div class="hero__video"><video muted loop playsinline preload="none" poster="assets/media/hero-teach-poster.jpg" aria-label="A teacher teaching and talking with students in a Tanzanian secondary classroom"><source media="(max-width:760px)" data-src="assets/media/hero-teach-720.mp4" type="video/mp4"><source data-src="assets/media/hero-teach-1280.mp4" type="video/mp4"></video></div>
     <div class="hero__peep" aria-hidden="true">{"".join(f'<img src="assets/media/o-{n}.jpg" width="240" height="320" alt=""{ON if i==0 else ""} decoding="async">' for i,n in enumerate([6,1,3,5,4,2]))}</div>
     <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__head">
@@ -124,7 +124,7 @@ facts=f'''
 
 twiga=f'''
 <section class="proofwrap" id="ch03" data-ch="3"><div class="proof">
-  <div class="proof__bg panel">{hpic('h-classroom',(1600,2400),'','A teacher&rsquo;s phone on a classroom desk with a Twiga chat open about map reading')}</div>
+  <div class="proof__bg panel"><video class="js-bgvid" muted loop playsinline preload="none" poster="assets/media/hero-poster.jpg" aria-label="A teacher typing a question to Twiga on WhatsApp in a classroom"><source media="(max-width:760px)" data-src="assets/media/hero-1080.mp4" type="video/mp4"><source data-src="assets/media/hero-1920.mp4" type="video/mp4"></video></div>
   <div class="proof__card" data-reveal>
     <p class="proof__t">Twiga answers from <span class="hl">Tanzania Institute of Education textbook content</span>, in English or Kiswahili.</p>
   </div>
@@ -360,6 +360,14 @@ sw_gaps=f'''
   <ul class="facts__l"><li><p class="facts__n">128,696</p><p class="facts__p">walimu wa shule za sekondari wanaishi siku kama hii</p></li><li><p class="facts__n">3.3<small>milioni</small></p><p class="facts__p">wanafunzi wa Kidato cha 1 hadi 6 wanajifunza kutoka kwao</p></li><li><p class="facts__n">6,269</p><p class="facts__p">shule za sekondari Tanzania Bara</p></li></ul>
   <p class="facts__src">Tanzania Bara, 2024, takwimu za awali. Chanzo: Wizara ya Elimu, Sayansi na Teknolojia, katika NBS <a class="ul" href="{TIF}" target="_blank" rel="noopener">Tanzania in Figures 2024</a>.</p>
 </section>'''
+
+sw_proof='''
+<section class="proofwrap"><div class="proof">
+  <div class="proof__bg panel"><video muted loop playsinline autoplay preload="metadata" poster="../assets/media/hero-poster.jpg" aria-label="Mwalimu akiandika swali kwa Twiga kwenye WhatsApp darasani"><source media="(max-width:760px)" src="../assets/media/hero-1080.mp4" type="video/mp4"><source src="../assets/media/hero-1920.mp4" type="video/mp4"></video></div>
+  <div class="proof__card">
+    <p class="proof__t">Twiga anajibu kutoka kwenye maudhui ya vitabu vya <span class="hl">Taasisi ya Elimu Tanzania</span>, kwa Kiingereza au Kiswahili.</p>
+  </div>
+</div></section>'''
 sw_twiga=f'''
 <section class="pair pair--flip" id="ch03">
   <figure class="pair__photo shot">{sw_media(hpic('h-chat',(1000,1600),'','Mazungumzo ya Twiga kwenye WhatsApp, kwenye simu ya mwalimu','(max-width:760px) 90vw, 40vw'))}</figure>
@@ -413,8 +421,9 @@ sw_page=f'''<!doctype html>
   <h1 class="hero__t"><span class="ln"><span>Kila <em>mwalimu</em></span></span><span class="ln"><span>anastahili</span></span><span class="ln"><span>msaidizi</span></span></h1>
   <p class="hero__sub">Twiga ni msaidizi wa ufundishaji kwa walimu wa shule za sekondari Tanzania, kwenye WhatsApp. Ni bure.</p>
   <p>{wa_pill('Tuma Hi kwenye WhatsApp')}</p>
+  <div class="sw__hero-vid"><video muted loop playsinline autoplay preload="metadata" poster="../assets/media/hero-teach-poster.jpg" aria-label="Mwalimu akifundisha na kuzungumza na wanafunzi darasani"><source media="(max-width:760px)" src="../assets/media/hero-teach-720.mp4" type="video/mp4"><source src="../assets/media/hero-teach-1280.mp4" type="video/mp4"></video></div>
 </section>
-{sw_gaps}{sw_rows}{sw_twiga}{sw_film}{sw_voice}
+{sw_gaps}{sw_rows}{sw_proof}{sw_twiga}{sw_film}{sw_voice}
 {credits(['Washirika','Kwa msaada wa','Twiga anajengwa na'],'../',head='Tunafanya kazi na taasisi ya mtaala ya Tanzania, <em>tukiungwa mkono na Meta.</em>',ch=4)}
 {faq(FAQ_SW,'Maswali ya walimu')}
 {footer_sw}

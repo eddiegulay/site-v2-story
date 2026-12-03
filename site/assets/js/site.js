@@ -22,6 +22,18 @@
     vids.forEach(function(v){io.observe(v)});
   } else vids.forEach(function(v){v.src=v.dataset.src});
 
+
+  /* full-bleed background videos (proof band): same lazy source load as the hero, play while on screen */
+  $$('video.js-bgvid').forEach(function(v){
+    function load(){ if(v.dataset.loaded) return; v.dataset.loaded='1'; $$('source[data-src]',v).forEach(function(s){s.src=s.dataset.src}); v.load(); }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        if(es[0].isIntersecting){ load(); if(!rm){var p=v.play(); if(p&&p.catch)p.catch(function(){})} }
+        else if(!v.paused) v.pause();
+      },{rootMargin:'200px 0px'}).observe(v);
+    } else load();
+  });
+
   /* hero video: fetched only once the headline is up, plays only while on screen, never under reduced motion */
   var hv=$('.hero__video video');
   function loadHero(){

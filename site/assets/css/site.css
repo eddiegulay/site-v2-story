@@ -233,7 +233,8 @@ html:not(.js) .days__panel+.days__panel{margin-top:16vh}
 .proof{position:relative;min-height:125vh;display:flex;align-items:center;padding:16vh var(--pad);overflow:hidden}
 .proof__bg{position:absolute;inset:0}
 .proof__bg picture{width:100%;height:100%}
-.proof__bg img{will-change:transform}
+.proof__bg img,.proof__bg video{width:100%;height:100%;object-fit:cover;display:block}
+.proof__bg video{will-change:auto}
 .proof__card{position:relative;max-width:620px;background:var(--ink);color:var(--cream);padding:clamp(28px,3.6vw,56px)}
 .proof__t{font:500 clamp(28px,2.7vw,42px)/1.18 var(--serif);letter-spacing:-.03em}
 .hl{color:var(--yellow)}
@@ -442,3 +443,6 @@ html.brand-off .top__brand{opacity:0;pointer-events:none}
 .tv__who{font-size:18px}.tv__who b{display:block;font-weight:600}
 html:not(.js) .gaps--door,html:not(.js) .tvoices{background:transparent}
 @media (max-width:760px){.tvoices__g{grid-template-columns:1fr}.tvoices{padding:10vh 22px}.hero__q{padding:0 22px}}
+
+.sw__hero-vid{width:100%;max-width:1100px;margin:6vh auto 0;aspect-ratio:16/9;overflow:hidden;background:#262D28}
+.sw__hero-vid video{width:100%;height:100%;object-fit:cover}
