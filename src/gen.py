@@ -165,33 +165,38 @@ voice=f'''
 </section>'''
 
 
+# Card photos (3 different teachers, cropped from school-visit / teaching footage):
+#   tv-lab    — Rukia Butenge at a lab desk with Twiga on her phone (4K frame at 12.5s of twiga-shot-1.mp4, 18 Jul 2026, Kijitonyama).
+#   tv-civics — teacher in a green circle-print dress using a phone beside a Civics Form One book (frame from SV-004 / PXL_20260522_083331204, 22 May 2026 workshop).
+#   tv-board  — teacher in a brown print dress with a phone, chalkboard behind (crop from SV-002 / PXL_20260522_082501597-frame-0033, 22 May 2026 workshop).
+# Quotes remain invented placeholders. Photo alts describe the shot, not the placeholder name.
 # PLACEHOLDER teacher testimonials for layout review only.
 # Invented names and quotes. When the real quotes arrive, replace this list
 # (2 or 3 entries) and set PLACEHOLDER_TEACHER_QUOTES=False.
 # Do not merge to main until approved.
 PLACEHOLDER_TEACHER_QUOTES=True
 TEACHER_QUOTES=[
-    dict(photo='t-phonehands', pos='32% 16%',
+    dict(photo='tv-lab', pos='55% 80%',
          en=dict(quote='The night before a lesson, I ask Twiga to help me plan from the TIE syllabus. I walk in knowing where the topic starts.',
                  name='Mwalimu Amina', role='Biology, Form 2, Dodoma',
-                 alt='Hands holding a phone beside a teacher&rsquo;s book on a desk'),
+                 alt='A teacher using Twiga on a phone at a computer desk, with a textbook beside her'),
          sw=dict(quote='Usiku kabla ya kipindi, ninamwomba Twiga anisaidie kuandaa somo kutoka kwenye mtaala wa TET. Ninaingia darasani nikiwa najua somo linaanzia wapi.',
                  name='Mwalimu Amina', role='Biolojia, Kidato cha 2, Dodoma',
-                 alt='Mikono inayoshika simu kando ya kitabu cha mwalimu mezani')),
-    dict(photo='c-hands', pos='50% 28%',
+                 alt='Mwalimu akitumia Twiga kwenye simu, kwenye meza ya kompyuta, kando ya kitabu')),
+    dict(photo='tv-civics', pos='55% 35%',
          en=dict(quote='I asked for another way to explain a topic my class was stuck on. Twiga gave me a second approach I could take into the room.',
                  name='Mwalimu Joseph', role='Mathematics, Form 4, Mwanza',
-                 alt='A hand pointing to a page in an exercise book on a wooden desk'),
+                 alt='A teacher using a phone at a classroom desk, with a Civics Form One textbook on the chair'),
          sw=dict(quote='Niliomba njia nyingine ya kueleza mada ambayo darasa lilikuwa limekwama. Twiga alinipa njia ya pili nilioweza kuipeleka darasani.',
                  name='Mwalimu Joseph', role='Hisabati, Kidato cha 4, Mwanza',
-                 alt='Mkono unaoonyesha ukurasa kwenye daftari, juu ya meza ya mbao')),
-    dict(photo='t-desk', pos='86% 100%',
+                 alt='Mwalimu akitumia simu mezani darasani, kando ya kitabu cha Civics cha Kidato cha 1')),
+    dict(photo='tv-board', pos='28% 48%',
          en=dict(quote='I asked for a short class activity for the period. It was ready on WhatsApp before I left my desk.',
                  name='Mwalimu Neema', role='English, Form 1, Mbeya',
-                 alt='A hand on a keyboard at a teacher&rsquo;s desk, beside stacked notebooks'),
+                 alt='A teacher sitting at a classroom desk with a phone, a chalkboard behind her'),
          sw=dict(quote='Niliomba zoezi fupi la darasani kwa kipindi hicho. Lilikuwa tayari kwenye WhatsApp kabla sijaondoka mezani.',
                  name='Mwalimu Neema', role='Kiingereza, Kidato cha 1, Mbeya',
-                 alt='Mkono kwenye kibodi mezani pa mwalimu, kando ya daftari zilizorundikwa')),
+                 alt='Mwalimu ameketi mezani darasani na simu, ubaoni nyuma yake')),
 ]
 TV_HEAD={'en':('Teachers, in their own words','From the people who <em>use&nbsp;it.</em>'),
          'sw':('Walimu, kwa maneno yao','Kutoka kwa walimu <em>wenyewe.</em>')}
