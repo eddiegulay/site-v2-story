@@ -4,8 +4,8 @@
  "description": "A free AI teaching assistant on WhatsApp for Tanzania's secondary school teachers. Plan lessons from the TIE syllabus, in English or Kiswahili.",
  "start_url": "/",
  "display": "browser",
- "background_color": "#F7F3EB",
- "theme_color": "#F7F3EB",
+ "background_color": "#FBF8F2",
+ "theme_color": "#FBF8F2",
  "icons": [
   {
    "src": "/icon-192.png",

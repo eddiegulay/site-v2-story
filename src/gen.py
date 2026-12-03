@@ -95,35 +95,45 @@ def ring_half():
             '<path class="viz__ring viz__ring--dim" pathLength="1" d="M350 200 A150 150 0 0 1 50 200"/>'
             '<circle class="viz__dot" cx="50" cy="200" r="8"/><circle class="viz__dot" cx="350" cy="200" r="8"/></svg>')
 
-def story(sid, ch, steps, texts=None, dark=False, split=False, step=None):
-    cls='story'+(' story--dark' if dark else '')+(' story--split' if split else ' story--center')
-    texts=texts or [st['txt'] for st in steps]
-    slides=''.join(f'<div class="slide {st.get("cls","")}" data-t="{st.get("t",i)}">{st["img"]}{st["ann"]}{tag(st["tag"])}</div>' for i,st in enumerate(steps))
-    txts=''.join(f'<div class="story__txt{" story__txt--r" if (not split and i%2) else ""}">{t}</div>' for i,t in enumerate(texts))
-    idattr=f' id="{sid}"' if sid else ''
-    panel='<div class="panel" aria-hidden="true"></div>' if dark else ''
-    tone=' data-tone="dark" data-ts="top top" data-te="bottom bottom"' if dark else ''
-    sv=f';--step:{step}' if step else ''
-    return f'''
-<section class="{cls}"{idattr} data-ch="{ch}"{tone} style="--n:{len(steps)}{sv}">
-  <div class="story__stage">{panel}
-    <div class="story__txts">{txts}</div>
-    <figure class="story__frame shot">{slides}</figure>
-  </div>
-</section>'''
+def rows(steps):
+    out=''
+    for i,st in enumerate(steps):
+        out+=(f'<div class="row{" row--flip" if i%2 else ""}">'
+              f'<figure class="row__photo shot" data-reveal>{st["img"]}{st["ann"]}{tag(st["tag"])}</figure>'
+              f'<div class="row__txt" data-reveal>{st["txt"]}</div></div>')
+    return f'<section class="rows" data-ch="2">{out}</section>'
 
 def st_img(n, alt): return pic(n,'',alt)
 def st_vid(n, alt): return f'<video muted loop playsinline preload="none" poster="assets/media/{n}.jpg" data-src="assets/media/{n}.mp4" aria-label="{alt}"></video>'
+WB='https://documents1.worldbank.org/curated/en/099092523030514417/pdf/P1796070183df100c082d702966387de2ed.pdf'
 HB='<p class="lbl"><span class="lbl__t">What holds teachers back</span></p>'
 scene_steps=[
- dict(img=st_vid('c-board','A teacher writing on a chalkboard'),ann=ann_ring(),tag='Skilled work',txt=f'<p class="story__t">Teaching is <em>skilled</em> work.</p><p class="story__p">Explaining one idea three ways, reading a room, answering the question nobody planned for. All of it done while stretched thin.</p>{ph("STAT","a figure that shows the range of what teachers do in a day")}'),
- dict(img=st_img('st-room','Adults seated at desks in a classroom, seen from behind'),ann=ring_net(),tag='1 teacher',txt=f'{HB}<p class="story__t">One teacher, <em>a full room.</em></p><p class="story__p">Many subjects, many students, one person at the front holding it all together.</p>'),
- dict(img=st_img('st-board','A chalkboard with a topic written on it'),ann=ann_ring(),tag='Books',txt=f'{HB}<p class="story__t">Often, the teacher <em>is the textbook.</em></p><p class="story__p">When there aren&rsquo;t enough books to go round, every explanation starts at the board.</p>{ph("STAT","textbook-to-student ratio, with source")}'),
- dict(img=st_img('st-books','Hands writing in an exercise book'),ann=ring_half(),tag='Marking',txt=f'{HB}<p class="story__t">Then come <em>the exercise books.</em></p><p class="story__p">Exercise books, tests and revision papers, a stack for every class, every week.</p>{ph("STAT","marking load per teacher, with source")}'),
- dict(img=st_img('st-desk','A desk with a computer monitor and notebooks'),ann=ann_box(),tag='After hours',txt=f'{HB}<p class="story__t">And tomorrow&rsquo;s class <em>still needs preparing.</em></p><p class="story__p">The day doesn&rsquo;t end when the bell rings.</p>{ph("STAT","preparation hours per week, with source")}'),
- dict(img=st_img('t-handbag','A teacher holding a phone at a wooden desk'),ann=ann_ring(),tag='Support',txt=f'{HB}<p class="story__t">And few people <em>to ask.</em></p><p class="story__p">When a hard question comes up in the middle of a lesson, there is rarely anyone to turn to.</p>'),
+ dict(img=st_vid('c-board','A teacher writing on a chalkboard'),ann=ann_ring(),tag='Skilled work',txt=f'<p class="row__t">Teaching is <em>skilled</em> work.</p><p class="row__p">Explaining one idea three ways, reading a room, answering the question nobody planned for. All of it done while stretched thin.</p>{ph("STAT","a figure that shows the range of what teachers do in a day")}'),
+ dict(img=st_img('st-room','Adults seated at desks in a classroom, seen from behind'),ann=ring_net(),tag='1 teacher',txt=f'{HB}<p class="row__t">One teacher, <em>a full room.</em></p><p class="row__p">Many subjects, many students, one person at the front holding it all together.</p>'),
+ dict(img=st_img('st-board','A chalkboard with a topic written on it'),ann=ann_ring(),tag='Books',txt=f'{HB}<p class="row__t">Often, the teacher <em>is the textbook.</em></p><p class="row__p">When there aren&rsquo;t enough books to go round, every explanation starts at the board. In lower secondary, seven students share each civics textbook.</p><p class="row__src">World Bank, <a class="ul" href="{WB}" target="_blank" rel="noopener">Strengthening Basic Education in Tanzania</a>, 2023</p>'),
+ dict(img=st_img('st-books','Hands writing in an exercise book'),ann=ring_half(),tag='Marking',txt=f'{HB}<p class="row__t">Then come <em>the exercise books.</em></p><p class="row__p">Exercise books, tests and revision papers, a stack for every class, every week.</p>{ph("STAT","marking load per teacher, with source")}'),
+ dict(img=st_img('st-desk','A desk with a computer monitor and notebooks'),ann=ann_box(),tag='After hours',txt=f'{HB}<p class="row__t">And tomorrow&rsquo;s class <em>still needs preparing.</em></p><p class="row__p">The day doesn&rsquo;t end when the bell rings.</p>{ph("STAT","preparation hours per week, with source")}'),
+ dict(img=st_img('t-handbag','A teacher holding a phone at a wooden desk'),ann=ann_ring(),tag='Support',txt=f'{HB}<p class="row__t">And few people <em>to ask.</em></p><p class="row__p">In a remote school there may be no other teacher of the subject, no teacher&rsquo;s guide on the shelf and no training for years. When a hard question comes up mid-lesson, there is rarely anyone to turn to.</p>'),
 ]
-scenes=story('', 2, scene_steps, step='100vh')
+scenes=rows(scene_steps)
+
+GAPS=[
+ ('Books','Up to <em>7 students</em> per book','In lower secondary, seven students share each civics textbook and four share each Kiswahili one. The national target is one each.',[('World Bank, 2023',WB)]),
+ ('Labs','<em>4 in 10</em> schools lack a lab','Four in ten secondary schools lack the minimum laboratory space for practical science, so many practicals are described on the board instead of done.',[('The Citizen, 2026','https://www.thecitizen.co.tz/tanzania/news/national/lab-crisis-hits-40-percent-of-secondary-schools-threatening-science-drive-5368628')]),
+ ('Subject teachers','Maths and science teachers are <em>scarcest</em>','The shortage of mathematics and science teachers is most acute, and many schools, especially in rural areas, rely on volunteer teachers.',[('World Bank, 2023',WB)]),
+ ('Training','<em>8 in 10</em> teachers, no training in five years','The government&rsquo;s own finding before MEWAKA, the national in-service programme, began in 2021. By 2024 it reached more than half of Tanzania&rsquo;s 184 districts.',[('World Bank, 2023','https://www.worldbank.org/en/news/feature/2023/01/24/continuous-teacher-training-goes-nationwide-in-tanzania'),('2024','https://blogs.worldbank.org/en/education/standing-together-for-teachers')]),
+ ('Language','Kiswahili until Form 1, <em>then English</em>','Secondary lessons switch to English, often before students are ready for it. Teachers bridge the gap by explaining in both languages.',[('Research summary','https://www.researchgate.net/publication/370161238')]),
+ ('Curriculum','A new curriculum, <em>little time</em> to learn it','The competence-based curriculum asks for new ways to teach and assess, and teachers in several regions report little training for it.',[('Cogent Education, 2025','https://www.tandfonline.com/doi/full/10.1080/2331186X.2025.2563711')]),
+]
+def gaps():
+    li=''.join(f'<li data-reveal><p class="limits__k">{k}</p><p class="gaps__big">{b}</p><p class="limits__p">{t}</p><p class="gaps__src">Source: '+', '.join(f'<a class="ul" href="{u}" target="_blank" rel="noopener">{n}</a>' for n,u in src)+'</p></li>' for k,b,t,src in GAPS)
+    return f'''
+<section class="gaps" data-ch="2">
+  <div class="gaps__head"><h2 class="gaps__t" data-reveal>Further from town, <em>the gaps grow.</em></h2>
+  <p class="gaps__p" data-reveal>A teacher&rsquo;s day is full anywhere. In rural and remote schools, the support around it thins out too.</p></div>
+  <ul class="gaps__l">{li}</ul>
+  <p class="gaps__end" data-reveal>Twiga can&rsquo;t build a lab or print a book. It can put a knowledgeable colleague in every teacher&rsquo;s pocket, in English and Kiswahili.</p>
+</section>'''
 
 TIF='https://www.nbs.go.tz/uploads/statistics/documents/en-1751295876-2024_Tanzania_in_Figure_Engl.pdf'
 facts_items=[('128,696','secondary school teachers live a day like this'),
@@ -165,18 +175,21 @@ day_items=[
       items=[('Make practice questions','in the NECTA style students will meet.'),('Draft marking schemes','clear answers to mark against.'),('Plan what to revisit','so the next lesson builds on this one.')]),
 ]
 def day_story():
-    steps, texts = [], []
+    tabs=''.join(f'<button class="days__tab" role="tab" id="day-t{i}" aria-controls="day-p{i}" aria-selected="{"true" if i==0 else "false"}"{"" if i==0 else " tabindex=\"-1\""}>{c["k"]}</button>' for i,c in enumerate(day_items))
+    panels=''
     for i,c in enumerate(day_items):
-        nav=''.join(f'<span{ON if j==i else ""}>{d["k"].split()[0]}</span>' for j,d in enumerate(day_items))
         items=''.join(f'<li><p class="dark__k">{a}</p><p class="dark__v">{b}</p></li>' for a,b in c['items'])
-        texts.append(f'{label("04","A teacher&rsquo;s day with Twiga")}<p class="day__nav">{nav}</p>'
-                     f'<h2 class="chap__t">{c["t"]}</h2><p class="chap__p">{c["p"]}</p><ul class="dark__l">{items}</ul>{wa_pill()}')
         cw,chh=S[c['chat']]
-        chat=(f'<picture><source type="image/webp" srcset="assets/media/{c["chat"]}.webp"><img src="assets/media/{c["chat"]}.jpg" width="{cw}" height="{chh}" alt="A real Twiga WhatsApp chat about {c["subj"]}" loading="lazy" decoding="async"></picture>'
-              f'<span class="slide__cap">Real Twiga chat, {c["subj"]}. From the Twiga teacher guide.</span>')
-        steps.append(dict(img=pic(c['photo'],'',''),ann=ann_ring(),tag=c['k'],t=i))
-        steps.append(dict(img=chat,ann='',tag=c['subj'],cls='slide--chat',t=i))
-    return story('ch04', 4, steps, texts, dark=True, split=True, step='80vh')
+        panels+=(f'<div class="days__panel{" on" if i==0 else ""}" role="tabpanel" id="day-p{i}" aria-labelledby="day-t{i}">'
+                 f'<div class="days__txt"><p class="days__k">{c["k"]}</p><h2 class="chap__t">{c["t"]}</h2><p class="chap__p">{c["p"]}</p><ul class="dark__l">{items}</ul>{wa_pill()}</div>'
+                 f'<div class="days__media"><figure class="days__photo shot">{pic(c["photo"],"","")}{tag(c["k"])}</figure>'
+                 f'<figure class="days__chat"><picture><source type="image/webp" srcset="assets/media/{c["chat"]}.webp"><img src="assets/media/{c["chat"]}.jpg" width="{cw}" height="{chh}" alt="A real Twiga WhatsApp chat about {c["subj"]}" loading="lazy" decoding="async"></picture>'
+                 f'<figcaption>Real Twiga chat, {c["subj"]}. From the Twiga teacher guide.</figcaption></figure></div></div>')
+    return f'''
+<section class="days" id="ch04" data-ch="4" data-tone="dark">
+  <div class="days__head">{label("04","A teacher&rsquo;s day with Twiga")}<div class="days__tabs" role="tablist" aria-label="Before, during and after class">{tabs}</div></div>
+  {panels}
+</section>'''
 
 meeting=f'''
 <section class="meeting" id="ch05" data-ch="5">
@@ -259,16 +272,17 @@ joins=[('Teachers','Send Hi on WhatsApp',WA,'+255 743 464 912. No new app to ins
 ('Partners and companies','Support Twiga',SITE,'Help more teachers get a companion.',ph('CONTACT','partnerships email or form')),
 ('Developers','Contribute on GitHub',GH,'Python, MIT licence. Issues welcome.',''),
 ('Schools and communities','Bring Twiga to your school',SITE,'Set your teachers up together.',ph('LINK','school sign-up page'))]
-CREDITS=[('Twiga is built by',[('taic-ink.png',720,182,'Tanzania AI Community','Tanzania AI Community, Dar es Salaam','https://ai.or.tz/'),
-                               ('kthais-ink.png',720,143,'KTH AI Society','KTH AI Society, Stockholm','https://kthais.com/')]),
- ('Partners',[('aaltoai-ink.png',760,170,'Aalto AI Society','Aalto AI Society, development partner','https://www.aaltoai.com/'),
+CREDITS=[('Partners',[('tie.png',451,553,'Tanzania Institute of Education','TIE, curriculum partner, MOU signed','https://www.tie.go.tz/'),
               ('tib-ink.png',580,189,'TIB, Leibniz Information Centre for Science and Technology','TIB, research partner, MOU signed','https://www.tib.eu/en/'),
-              ('tie.png',451,553,'Tanzania Institute of Education','TIE, curriculum partner, MOU signed','https://www.tie.go.tz/')]),
+              ('aaltoai-ink.png',760,170,'Aalto AI Society','Aalto AI Society, development partner','https://www.aaltoai.com/')]),
  ('Supported by',[('meta-ink.png',230,178,'Meta','Meta, Llama Impact Grant 2024','https://www.meta.com/'),
-                  ('neon-ink.png',466,244,'Neon','Neon, database infrastructure','https://neon.com/')])]
-def credits(labels=None, root=''):
+                  ('neon-ink.png',466,244,'Neon','Neon, database infrastructure','https://neon.com/')]),
+ ('Twiga is built by',[('taic-ink.png',720,182,'Tanzania AI Community','Tanzania AI Community, Dar es Salaam','https://ai.or.tz/'),
+                               ('kthais-ink.png',720,143,'KTH AI Society','KTH AI Society, Stockholm','https://kthais.com/')])]
+def credits(labels=None, root='', head='', ch=5):
     labels=labels or [k for k,_ in CREDITS]
-    return '<section class="credits" data-ch="5">'+''.join(f'''
+    h=f'<h2 class="credits__h" data-reveal>{head}</h2>' if head else ''
+    return f'<section class="credits{" credits--band" if head else ""}" data-ch="{ch}">{h}'+''.join(f'''
   <div class="credits__grp"><p class="credits__k">{k}</p><div class="credits__logos">{''.join(f'<a href="{u}" target="_blank" rel="noopener"><figure><img src="{root}assets/logos/{f}" width="{w}" height="{h}" alt="{alt}" loading="lazy"><figcaption>{cap}</figcaption></figure></a>' for f,w,h,alt,cap,u in L)}</div></div>''' for k,(_,L) in zip(labels,CREDITS))+'</section>'
 footer=f'''
 <footer class="footwrap" data-tone="dark" data-ts="bottom 104%" data-te="bottom top" data-ch="5" id="join"><div class="foot">
@@ -292,7 +306,7 @@ footer=f'''
 menu_items=''.join(f'<li><a href="#ch{n}"><span>[{n}]</span>{t}</a></li>' for n,t in CH)
 chrome=f'''
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{MARK}</svg>
-<canvas class="grain" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 <div class="loader" aria-hidden="true"><svg class="loader__mark"><use href="#twiga-mark"/></svg></div>
 <header class="top">
   <a class="top__brand" href="#top" aria-label="Twiga, back to top"><svg class="top__mark" aria-hidden="true"><use href="#twiga-mark"/></svg><span>Twiga</span></a>
@@ -336,7 +350,7 @@ def head(lang):
 <link rel="alternate" hreflang="en" href="{URL['en']}">
 <link rel="alternate" hreflang="sw" href="{URL['sw']}">
 <link rel="alternate" hreflang="x-default" href="{URL['en']}">
-<meta name="theme-color" content="#F7F3EB">
+<meta name="theme-color" content="#FBF8F2">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -366,20 +380,18 @@ page=f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {head("en")}
-<link rel="preload" href="assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/libre-caslon-condensed-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.className+=' js';if(/[?&]review=1/.test(location.search))document.documentElement.className+=' review';</script>
 </head>
 <body>
 {chrome}
 <main>
-{hero}{scenes}{facts}{twiga}{day_story()}{meeting}{film}{voice}{faq(FAQ_EN)}{quote}{credits()}
+{hero}{scenes}{gaps()}{facts}{twiga}{credits(head='Working with Tanzania&rsquo;s curriculum institute, <em>backed by Meta.</em>',ch=3)}{day_story()}{meeting}{film}{voice}{faq(FAQ_EN)}{quote}
 </main>
 {footer}
 {drawer}
-<script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/CustomEase.min.js" defer></script>
@@ -393,7 +405,7 @@ sw_page=f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {head("sw")}
-<link rel="preload" href="../assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body class="sw">
@@ -409,7 +421,7 @@ sw_page=f'''<!doctype html>
   <p>{wa_pill('Tuma Hi kwenye WhatsApp')}</p>
 </section>
 {faq(FAQ_SW,'Maswali ya walimu')}
-{credits(['Twiga anajengwa na','Washirika','Kwa msaada wa'],'../')}
+{credits(['Washirika','Kwa msaada wa','Twiga anajengwa na'],'../')}
 </main>
 <footer class="sw__foot"><p>&copy; 2026 Twiga. Programu huria chini ya leseni ya MIT.</p><p><a href="{GH}" target="_blank" rel="noopener">GitHub</a> <a href="../" hreflang="en" lang="en">English</a></p></footer>
 </body>
@@ -419,7 +431,7 @@ root={'robots.txt':f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n',
  'sitemap.xml':'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+''.join(
    f'  <url><loc>{URL[l]}</loc><lastmod>{LASTMOD}</lastmod>'+''.join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{URL[a]}"/>' for a in ('en','sw'))+f'<xhtml:link rel="alternate" hreflang="x-default" href="{URL["en"]}"/></url>\n' for l in ('en','sw'))+
    ''.join(f'  <url><loc>{SITE}{p}</loc></url>\n' for p in ('/guide/teachers','/guide/developers'))+'</urlset>\n',
- 'site.webmanifest':json.dumps({'name':'Twiga','short_name':'Twiga','description':DESC['en'],'start_url':'/','display':'browser','background_color':'#F7F3EB','theme_color':'#F7F3EB',
+ 'site.webmanifest':json.dumps({'name':'Twiga','short_name':'Twiga','description':DESC['en'],'start_url':'/','display':'browser','background_color':'#FBF8F2','theme_color':'#FBF8F2',
    'icons':[{'src':'/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'/icon-512.png','sizes':'512x512','type':'image/png'}]},indent=1)+'\n'}
 
 if __name__=='__main__':
