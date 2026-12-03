@@ -165,16 +165,59 @@ voice=f'''
 </section>'''
 
 
-# Teacher voices: built but off. Fill both entries with real quotes, then set SHOW_TEACHER_VOICES=True.
-# Each entry: dict(quote=..., name=..., role=..., place=..., photo='assets/media/<file>.jpg' or None)
-SHOW_TEACHER_VOICES=False
-TEACHER_QUOTES=[None,None]
-def tvoices():
-    if not SHOW_TEACHER_VOICES: return ''
-    assert all(q and all(q.get(k) for k in ('quote','name','role','place')) for q in TEACHER_QUOTES), 'fill both teacher quotes first'
-    figs=''.join('<figure class="tv" data-reveal>'+(f'<div class="tv__ph"><img src="{q["photo"]}" alt="{q["name"]}, {q["role"]}" loading="lazy"></div>' if q.get('photo') else '')
-                 +f'<blockquote class="tv__q">&ldquo;{q["quote"]}&rdquo;</blockquote><figcaption class="tv__who"><b>{q["name"]}</b>{q["role"]}, {q["place"]}</figcaption></figure>' for q in TEACHER_QUOTES)
-    return f'<section class="tvoices" data-ch="3" data-tone="sand"><p class="lbl"><span class="lbl__t">Teachers, in their own words</span></p><h2 class="tvoices__t" data-reveal>From the people who use it.</h2><div class="tvoices__g">{figs}</div></section>'
+# PLACEHOLDER teacher testimonials for layout review only.
+# Invented names and quotes. When the real quotes arrive, replace this list
+# (2 or 3 entries) and set PLACEHOLDER_TEACHER_QUOTES=False.
+# Do not merge to main until approved.
+PLACEHOLDER_TEACHER_QUOTES=True
+TEACHER_QUOTES=[
+    dict(photo='t-phonehands', pos='32% 16%',
+         en=dict(quote='The night before a lesson, I ask Twiga to help me plan from the TIE syllabus. I walk in knowing where the topic starts.',
+                 name='Mwalimu Amina', role='Biology, Form 2, Dodoma',
+                 alt='Hands holding a phone beside a teacher&rsquo;s book on a desk'),
+         sw=dict(quote='Usiku kabla ya kipindi, ninamwomba Twiga anisaidie kuandaa somo kutoka kwenye mtaala wa TET. Ninaingia darasani nikiwa najua somo linaanzia wapi.',
+                 name='Mwalimu Amina', role='Biolojia, Kidato cha 2, Dodoma',
+                 alt='Mikono inayoshika simu kando ya kitabu cha mwalimu mezani')),
+    dict(photo='c-hands', pos='50% 28%',
+         en=dict(quote='I asked for another way to explain a topic my class was stuck on. Twiga gave me a second approach I could take into the room.',
+                 name='Mwalimu Joseph', role='Mathematics, Form 4, Mwanza',
+                 alt='A hand pointing to a page in an exercise book on a wooden desk'),
+         sw=dict(quote='Niliomba njia nyingine ya kueleza mada ambayo darasa lilikuwa limekwama. Twiga alinipa njia ya pili nilioweza kuipeleka darasani.',
+                 name='Mwalimu Joseph', role='Hisabati, Kidato cha 4, Mwanza',
+                 alt='Mkono unaoonyesha ukurasa kwenye daftari, juu ya meza ya mbao')),
+    dict(photo='t-desk', pos='86% 100%',
+         en=dict(quote='I asked for a short class activity for the period. It was ready on WhatsApp before I left my desk.',
+                 name='Mwalimu Neema', role='English, Form 1, Mbeya',
+                 alt='A hand on a keyboard at a teacher&rsquo;s desk, beside stacked notebooks'),
+         sw=dict(quote='Niliomba zoezi fupi la darasani kwa kipindi hicho. Lilikuwa tayari kwenye WhatsApp kabla sijaondoka mezani.',
+                 name='Mwalimu Neema', role='Kiingereza, Kidato cha 1, Mbeya',
+                 alt='Mkono kwenye kibodi mezani pa mwalimu, kando ya daftari zilizorundikwa')),
+]
+TV_HEAD={'en':('Teachers, in their own words','From the people who <em>use&nbsp;it.</em>'),
+         'sw':('Walimu, kwa maneno yao','Kutoka kwa walimu <em>wenyewe.</em>')}
+TV_UND='<svg class="tv__und" viewBox="0 0 80 8" aria-hidden="true"><path d="M1.2 5.4c11.8-3.6 22.4 2.1 34.2.1 11.6-2 23.8 1.8 43.4-2.6"/></svg>'
+def tvoices(lang='en'):
+    if not TEACHER_QUOTES: return ''
+    cards=[]
+    for i,q in enumerate(TEACHER_QUOTES,1):
+        t=q[lang]
+        cards.append(
+            f'<figure class="tv" data-reveal>'
+            f'<div class="tv__card tv--{i}">'
+            f'<span class="tv__tape" aria-hidden="true"></span>'
+            f'<div class="tv__ph" style="--pos:{q["pos"]}">{pic(q["photo"],"",t["alt"])}</div>'
+            f'<blockquote class="tv__b"><span class="tv__mark" aria-hidden="true">&ldquo;</span>'
+            f'<p class="tv__q">{t["quote"]}</p></blockquote>'
+            f'<figcaption class="tv__who"><b>{t["name"]}</b>'
+            f'<span class="tv__role">{t["role"]}</span>{TV_UND}</figcaption>'
+            f'</div></figure>')
+    note='\n<!-- PLACEHOLDER teacher testimonials: invented for layout review. Replace with real quotes. Do not ship to main until approved. -->\n' if PLACEHOLDER_TEACHER_QUOTES else ''
+    lbl,title=TV_HEAD[lang]
+    html=(f'{note}<section class="tvoices" data-ch="3" data-tone="sand">'
+          f'<div class="tvoices__head"><p class="lbl"><span class="lbl__t">{lbl}</span></p>'
+          f'<h2 class="tvoices__t" data-reveal>{title}</h2></div>'
+          f'<div class="tvoices__row">{"".join(cards)}</div></section>')
+    return sw_media(html) if lang=='sw' else html
 
 FAQ_EN=('Twiga, <em>in short.</em>',[
  ('What is Twiga?','Twiga is a free AI teaching assistant that works inside WhatsApp. It helps secondary school teachers in Tanzania prepare lessons from the TIE syllabus, explain hard ideas in new ways, and make practice questions and marking schemes for revision.'),
@@ -422,7 +465,7 @@ sw_page=f'''<!doctype html>
   <p>{wa_pill('Tuma Hi kwenye WhatsApp')}</p>
   <div class="sw__hero-vid"><video muted loop playsinline autoplay preload="metadata" poster="../assets/media/hero-teach-poster.jpg" aria-label="Mwalimu akifundisha na kuzungumza na wanafunzi darasani"><source media="(max-width:760px)" src="../assets/media/hero-teach-720.mp4" type="video/mp4"><source src="../assets/media/hero-teach-1280.mp4" type="video/mp4"></video></div>
 </section>
-{sw_gaps}{sw_rows}{sw_proof}{sw_twiga}{sw_film}{sw_voice}
+{sw_gaps}{sw_rows}{sw_proof}{sw_twiga}{tvoices("sw")}{sw_film}{sw_voice}
 {credits(['Washirika','Kwa msaada wa','Twiga anajengwa na'],'../',head='Tunafanya kazi na taasisi ya mtaala ya Tanzania, <em>tukiungwa mkono na Meta.</em>',ch=4)}
 {faq(FAQ_SW,'Maswali ya walimu')}
 {footer_sw}
