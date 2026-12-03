@@ -11,22 +11,7 @@
   function setMenu(o){menu.classList.toggle('open',o);menuVeil.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'Close':'Menu'}
   menuBtn.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
   menuVeil.addEventListener('click',function(){setMenu(false)});
-  var drawer=$('#drawer'), dveil=$('.drawer__veil'), dbtn=$('.source__btn');
-  function setDrawer(o){drawer.classList.toggle('open',o);dveil.classList.toggle('open',o);drawer.setAttribute('aria-hidden',!o);dbtn.setAttribute('aria-expanded',o);if(o) $('.drawer__x').focus(); else dbtn.focus()}
-  dbtn.addEventListener('click',function(){setDrawer(true)});
-  $('.drawer__x').addEventListener('click',function(){setDrawer(false)});
-  dveil.addEventListener('click',function(){setDrawer(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setMenu(false);if(drawer.classList.contains('open'))setDrawer(false)}});
-
-  /* before / during / after: tabs */
-  var tabs=$$('.days__tab');
-  function pickDay(i,focus){tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).classList.toggle('on',on)});if(focus)tabs[i].focus()}
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){pickDay(i)});
-    t.addEventListener('keydown',function(e){var k=e.key,n=tabs.length;
-      if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();pickDay((i+(k==='ArrowRight'?1:n-1))%n,true)}
-      else if(k==='Home'||k==='End'){e.preventDefault();pickDay(k==='Home'?0:n-1,true)}});
-  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setMenu(false)}});
 
   /* videos: load and play only when visible */
   var vids=$$('video[data-src]');
@@ -106,10 +91,10 @@
   function go(t){var el=typeof t==='string'?$(t):t; if(!el)return; el.scrollIntoView({behavior:rm?'auto':'smooth'})}
   $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href'); if(h.length<2)return; var t=$(h); if(!t)return; e.preventDefault(); setMenu(false); go(t)})});
 
-  /* chapter counter, rail and menu highlight */
+  /* chapter rail and menu highlight */
   function chapters(){
-    var num=$('.wapill__n b'), rail=$$('.rail a'), mlinks=$$('.menu a');
-    function setCh(n){n=Math.max(1,n); num.textContent=(n<10?'0':'')+n;
+    var rail=$$('.rail a'), mlinks=$$('.menu a');
+    function setCh(n){n=Math.max(1,n);
       rail.forEach(function(a,i){a.classList.toggle('on',i===n-1)}); mlinks.forEach(function(a,i){a.classList.toggle('on',i===n-1)})}
     $$('[data-ch]').forEach(function(s){ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:function(st){if(st.isActive)setCh(+s.dataset.ch)}})});
     setCh(1);
@@ -122,7 +107,7 @@
     if(rm) return;
     setTimeout(loadHero,900);
     gsap.to(heroLines,{yPercent:0,duration:1.5,ease:E,stagger:.09,delay:.35});
-    gsap.to('.hero__sub',{opacity:1,duration:1,delay:1.1});
+    gsap.to('.hero__q,.hero__sub,.hero__cta',{opacity:1,duration:1,delay:1.1});
     gsap.to(heroPeek,{v:1,duration:1.4,ease:E,delay:1.2,onUpdate:function(){if(heroPeek.f)heroPeek.f()}});
   }
   if(!rm){gsap.set(heroLines,{yPercent:105})}
@@ -135,7 +120,7 @@
 
   /* ---------- hero: zoom through the O of "companion" into the video ---------- */
   (function(){
-    var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), o=$('.hero__o'), veil=$('.hero__veil'), vid=$('.hero__video'), bel=$('.hero__belief'), sub=$('.hero__sub');
+    var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), o=$('.hero__o'), veil=$('.hero__veil'), vid=$('.hero__video'), bel=$('.hero__belief'), sub='.hero__q,.hero__sub,.hero__cta';
     if(!o) return;
     var GROW=1.12, M={}, pr={p:0}, peep=$('.hero__peep'), pics=peep?$$('img',peep):[], cur=0;
     function peek(){veil.style.setProperty('--pk',((mobile?10:13)*heroPeek.v*(1-smooth(seg(pr.p,.005,.12))))+'vh')}
@@ -190,26 +175,6 @@
     gsap.to(pr,{p:1,ease:'none',onUpdate:function(){set(pr.p)},scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.8,
       onRefresh:function(){measure();set(pr.p)}}});
   })();
-
-  /* ---------- annotations: rings draw, dots and tag pop ---------- */
-  $$('.viz__ring,.viz__ln').forEach(function(l){l.setAttribute('pathLength','1')});
-  function drawAnn(root,tl,at){
-    var rings=$$('.viz__ring:not(.viz__ring--dim),.viz__ln',root), dim=$$('.viz__ring--dim',root), dots=$$('.viz__dot:not(.viz__mv),.viz__hub',root), mv=$('.viz__mv',root), tg=$('.tag',root);
-    if(rings.length) tl.fromTo(rings,{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:.5,stagger:.03,ease:'none'},at);
-    if(dim.length) tl.fromTo(dim,{opacity:0},{opacity:.5,duration:.3},at+.2);
-    if(mv) tl.fromTo(mv,{rotation:0,svgOrigin:'200 200'},{rotation:300,svgOrigin:'200 200',duration:.5,ease:'none'},at);
-    if(dots.length) tl.fromTo(dots,{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.15,stagger:.03},at+.25);
-    if(tg) tl.fromTo(tg,{opacity:0,scale:.6},{opacity:1,scale:1,duration:.15,ease:'back.out(2)'},at+.35);
-  }
-  $$('.shot').forEach(function(sh){
-    if(!$('.ann',sh)) return;
-    var tl=gsap.timeline({paused:true,defaults:{ease:'power2.out'}});
-    drawAnn(sh,tl,0); tl.timeScale(.6);
-    ScrollTrigger.create({trigger:sh,start:'top 65%',once:true,onEnter:function(){tl.play()}});
-  });
-
-  /* ---------- meeting ring ---------- */
-  gsap.fromTo('.meeting__ring .viz__ring',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,ease:'power2.out',duration:1.4,scrollTrigger:{trigger:'.meeting__chat',start:'top 60%',once:true}});
 
   /* ---------- quote ---------- */
   var qLines=$$('.quote__t .ln>span');

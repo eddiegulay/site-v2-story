@@ -19,7 +19,7 @@ def copy_used(kind, pages):
             shutil.copy(H + '/shared/' + kind + '/' + f, A + '/' + kind + '/')
 
 subprocess.run([sys.executable, H + '/src/gen.py'], check=True)
-PAGES = {'index.html': 'page.html', 'sw/index.html': 'sw.html'}
+PAGES = {'index.html': 'page.html', 'sw/index.html': 'sw.html', 'facts/index.html': 'facts.html'}
 pages = [read(H + '/src/' + src) for src in PAGES.values()]
 
 if os.path.exists(A): shutil.rmtree(A)
