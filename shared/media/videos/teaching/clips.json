@@ -1,0 +1,487 @@
+{
+  "folder": "shared/media/videos/teaching",
+  "encoding": {
+    "video": "H.264, 720p max, CRF 26, yuv420p, +faststart",
+    "audio": "AAC 96 kbps stereo"
+  },
+  "source_drive_folder": {
+    "id": "1v9WcVjH37bhorzuKcHNqOV-LKLLN2rFm",
+    "url": "https://drive.google.com/drive/folders/1v9WcVjH37bhorzuKcHNqOV-LKLLN2rFm",
+    "path": "Twiga Tanzania / UDSM-Teachers-competition / Videos / 2026-07"
+  },
+  "notes": [
+    "Students' faces are visible in almost all of these clips, because this is raw lesson footage.",
+    "1080p originals and the uncut source videos remain in the Google Drive folder above.",
+    "These files are not wired into any page; they are teaching video assets for later use."
+  ],
+  "clips": [
+    {
+      "file": "ending_PXL_20260718_093719807_00-00_00-08.mp4",
+      "source": "PXL_20260718_093719807.mp4",
+      "start": "00:00.00",
+      "end": "00:08.00",
+      "duration_seconds": 8.0,
+      "description": "Source of the MIT Solve film ending (SH20, 99.5–107.5s in mitsolve-final-v4): teacher stands among seated students and talks with them.",
+      "bytes": 2129318
+    },
+    {
+      "file": "teach_PXL_20260718_093719807_00-00_00-10.mp4",
+      "source": "PXL_20260718_093719807.mp4",
+      "start": "00:00.00",
+      "end": "00:10.00",
+      "duration_seconds": 10.0,
+      "description": "Teacher talks with students at their desks, then steps to the front by the projector.",
+      "bytes": 2789433
+    },
+    {
+      "file": "teach_PXL_20260718_093719807_00-13_00-16.mp4",
+      "source": "PXL_20260718_093719807.mp4",
+      "start": "00:13.00",
+      "end": "00:16.00",
+      "duration_seconds": 3.0,
+      "description": "Teacher stands among the rows while students work.",
+      "bytes": 1124751
+    },
+    {
+      "file": "teach_PXL_20260718_093719807_00-27_00-30.mp4",
+      "source": "PXL_20260718_093719807.mp4",
+      "start": "00:27.00",
+      "end": "00:30.39",
+      "duration_seconds": 3.4,
+      "description": "Teacher writes the English-lesson heading on the chalkboard, students in the foreground.",
+      "bytes": 810888
+    },
+    {
+      "file": "teach_PXL_20260718_093318648_00-00_00-11.mp4",
+      "source": "PXL_20260718_093318648.mp4",
+      "start": "00:00.00",
+      "end": "00:11.00",
+      "duration_seconds": 11.0,
+      "description": "Teacher at the front of a packed class, teaching with the projector behind her.",
+      "bytes": 3537060
+    },
+    {
+      "file": "teach_PXL_20260718_093318648_00-16_00-19.mp4",
+      "source": "PXL_20260718_093318648.mp4",
+      "start": "00:16.00",
+      "end": "00:19.00",
+      "duration_seconds": 3.0,
+      "description": "Teacher at the front addressing the class.",
+      "bytes": 1039090
+    },
+    {
+      "file": "teach_PXL_20260718_094610813_00-00_00-10.mp4",
+      "source": "PXL_20260718_094610813.mp4",
+      "start": "00:00.00",
+      "end": "00:10.00",
+      "duration_seconds": 10.0,
+      "description": "Wide classroom: teacher at the front teaching, packed rows of students.",
+      "bytes": 2902264
+    },
+    {
+      "file": "teach_PXL_20260718_094610813_00-15_00-20.mp4",
+      "source": "PXL_20260718_094610813.mp4",
+      "start": "00:15.00",
+      "end": "00:20.00",
+      "duration_seconds": 5.0,
+      "description": "Teacher at the front with the projector as students look on.",
+      "bytes": 839684
+    },
+    {
+      "file": "teach_PXL_20260718_094610813_00-31_00-50.mp4",
+      "source": "PXL_20260718_094610813.mp4",
+      "start": "00:31.00",
+      "end": "00:50.00",
+      "duration_seconds": 19.0,
+      "description": "Teacher seen from behind at the front, presenting to the class.",
+      "bytes": 3552224
+    },
+    {
+      "file": "teach_PXL_20260718_094728674_00-00_00-12.mp4",
+      "source": "PXL_20260718_094728674.mp4",
+      "start": "00:00.00",
+      "end": "00:12.54",
+      "duration_seconds": 12.5,
+      "description": "Shot from the back of the class: teacher at the front with a “How to do it” slide.",
+      "bytes": 3011942
+    },
+    {
+      "file": "teach_PXL_20260718_095539110_00-00_00-03.mp4",
+      "source": "PXL_20260718_095539110.mp4",
+      "start": "00:00.00",
+      "end": "00:03.00",
+      "duration_seconds": 3.0,
+      "description": "Teacher standing with students at the desks, start of the take.",
+      "bytes": 896252
+    },
+    {
+      "file": "teach_PXL_20260718_095539110_00-50_00-56.mp4",
+      "source": "PXL_20260718_095539110.mp4",
+      "start": "00:50.00",
+      "end": "00:56.02",
+      "duration_seconds": 6.0,
+      "description": "Teacher walking the aisle at the front of a full classroom.",
+      "bytes": 1449233
+    },
+    {
+      "file": "teach_PXL_20260718_100024911_00-00_00-32.mp4",
+      "source": "PXL_20260718_100024911.mp4",
+      "start": "00:00.00",
+      "end": "00:32.06",
+      "duration_seconds": 32.1,
+      "description": "Teacher stands at the front with papers and addresses the full class throughout.",
+      "bytes": 7217421
+    },
+    {
+      "file": "teach_PXL_20260718_100157256_00-05_00-29.mp4",
+      "source": "PXL_20260718_100157256.mp4",
+      "start": "00:05.00",
+      "end": "00:29.00",
+      "duration_seconds": 24.0,
+      "description": "Teacher at the front teaching, using a laptop and the projector.",
+      "bytes": 6447326
+    },
+    {
+      "file": "teach_PXL_20260718_100157256_00-52_00-59.mp4",
+      "source": "PXL_20260718_100157256.mp4",
+      "start": "00:52.00",
+      "end": "00:59.00",
+      "duration_seconds": 7.0,
+      "description": "Teacher stands at the front, gesturing and talking with seated students.",
+      "bytes": 1948977
+    },
+    {
+      "file": "teach_PXL_20260718_100451543_00-12_00-22.mp4",
+      "source": "PXL_20260718_100451543.mp4",
+      "start": "00:12.00",
+      "end": "00:22.00",
+      "duration_seconds": 10.0,
+      "description": "Teacher writes the lesson heading on the chalkboard, then turns to the class.",
+      "bytes": 2813632
+    },
+    {
+      "file": "teach_PXL_20260718_100451543_01-00_01-24.mp4",
+      "source": "PXL_20260718_100451543.mp4",
+      "start": "01:00.00",
+      "end": "01:24.00",
+      "duration_seconds": 24.0,
+      "description": "Teacher addresses the class with papers in hand, then returns to the board.",
+      "bytes": 7705735
+    },
+    {
+      "file": "teach_PXL_20260718_100451543_02-00_02-18.mp4",
+      "source": "PXL_20260718_100451543.mp4",
+      "start": "02:00.00",
+      "end": "02:18.00",
+      "duration_seconds": 18.0,
+      "description": "Teacher at the board, then circulates with papers.",
+      "bytes": 4230727
+    },
+    {
+      "file": "teach_PXL_20260718_100451543_04-10_04-24.mp4",
+      "source": "PXL_20260718_100451543.mp4",
+      "start": "04:10.00",
+      "end": "04:24.00",
+      "duration_seconds": 14.0,
+      "description": "Teacher at the front as students respond, then helps a student at a desk.",
+      "bytes": 4815379
+    },
+    {
+      "file": "teach_PXL_20260718_100451543_04-58_05-16.mp4",
+      "source": "PXL_20260718_100451543.mp4",
+      "start": "04:58.00",
+      "end": "05:16.00",
+      "duration_seconds": 18.0,
+      "description": "Teacher at the chalkboard and then among the students.",
+      "bytes": 5743546
+    },
+    {
+      "file": "teach_PXL_20260718_100451543_05-30_05-54.mp4",
+      "source": "PXL_20260718_100451543.mp4",
+      "start": "05:30.00",
+      "end": "05:54.00",
+      "duration_seconds": 24.0,
+      "description": "Teacher walks to the chalkboard and stands at the board.",
+      "bytes": 7530529
+    },
+    {
+      "file": "teach_PXL_20260718_101956755_00-00_00-49.mp4",
+      "source": "PXL_20260718_101956755.mp4",
+      "start": "00:00.00",
+      "end": "00:49.51",
+      "duration_seconds": 49.5,
+      "description": "Teacher circulates through a packed class, helping and talking with students.",
+      "bytes": 15739134
+    },
+    {
+      "file": "teach_PXL_20260718_103540706_00-00_00-17.mp4",
+      "source": "PXL_20260718_103540706.mp4",
+      "start": "00:00.00",
+      "end": "00:17.77",
+      "duration_seconds": 17.8,
+      "description": "Teacher walks among the desks, checking students’ work.",
+      "bytes": 5298336
+    },
+    {
+      "file": "teach_shot-1_00-00_00-13.mp4",
+      "source": "shot-1.mp4",
+      "start": "00:00.00",
+      "end": "00:13.00",
+      "duration_seconds": 13.0,
+      "description": "Teacher stands talking with seated students at their desks.",
+      "bytes": 3472385
+    },
+    {
+      "file": "teach_shot-1_00-18_01-01.mp4",
+      "source": "shot-1.mp4",
+      "start": "00:18.00",
+      "end": "01:01.97",
+      "duration_seconds": 44.0,
+      "description": "Teacher teaches from the front, gestures, and talks with students in the rows.",
+      "bytes": 8636187
+    },
+    {
+      "file": "teach_shot-2_00-00_00-12.mp4",
+      "source": "shot-2.mp4",
+      "start": "00:00.00",
+      "end": "00:12.00",
+      "duration_seconds": 12.0,
+      "description": "Teacher at the chalkboard teaching, students around her.",
+      "bytes": 3087197
+    },
+    {
+      "file": "teach_shot-2_00-14_00-38.mp4",
+      "source": "shot-2.mp4",
+      "start": "00:14.00",
+      "end": "00:38.00",
+      "duration_seconds": 24.0,
+      "description": "Teacher leans in at the desks to help students with their work.",
+      "bytes": 7832441
+    },
+    {
+      "file": "teach_shot-2_01-06_01-26.mp4",
+      "source": "shot-2.mp4",
+      "start": "01:06.00",
+      "end": "01:26.00",
+      "duration_seconds": 20.0,
+      "description": "Teacher circulates and talks with students.",
+      "bytes": 3872670
+    },
+    {
+      "file": "teach_shot-2_01-36_02-10.mp4",
+      "source": "shot-2.mp4",
+      "start": "01:36.00",
+      "end": "02:10.70",
+      "duration_seconds": 34.7,
+      "description": "Teacher teaches at the front with the projector.",
+      "bytes": 8617157
+    },
+    {
+      "file": "teach_shot-3_00-09_00-13.mp4",
+      "source": "shot-3.mp4",
+      "start": "00:09.00",
+      "end": "00:13.00",
+      "duration_seconds": 4.0,
+      "description": "Teacher at the front beside the projector, speaking to the class.",
+      "bytes": 868498
+    },
+    {
+      "file": "teach_shot-3_00-43_00-58.mp4",
+      "source": "shot-3.mp4",
+      "start": "00:43.00",
+      "end": "00:58.00",
+      "duration_seconds": 15.0,
+      "description": "Teacher teaches from the front left of the classroom.",
+      "bytes": 3497715
+    },
+    {
+      "file": "teach_shot-3_01-20_01-25.mp4",
+      "source": "shot-3.mp4",
+      "start": "01:20.00",
+      "end": "01:25.00",
+      "duration_seconds": 5.0,
+      "description": "Teacher in profile with papers, students mostly from behind, projector ahead (the ending-style teaching shot).",
+      "bytes": 1175094
+    },
+    {
+      "file": "teach_shot-4_00-00_00-16.mp4",
+      "source": "shot-4.mp4",
+      "start": "00:00.00",
+      "end": "00:16.00",
+      "duration_seconds": 16.0,
+      "description": "Teacher presenting at the front of the class.",
+      "bytes": 4290697
+    },
+    {
+      "file": "teach_shot-4_00-30_00-58.mp4",
+      "source": "shot-4.mp4",
+      "start": "00:30.00",
+      "end": "00:58.00",
+      "duration_seconds": 28.0,
+      "description": "Teacher at the front teaching, moving along the rows.",
+      "bytes": 7060568
+    },
+    {
+      "file": "teach_shot-4_01-10_01-16.mp4",
+      "source": "shot-4.mp4",
+      "start": "01:10.00",
+      "end": "01:16.00",
+      "duration_seconds": 6.0,
+      "description": "Teacher standing in the aisle addressing students.",
+      "bytes": 1154541
+    },
+    {
+      "file": "teach_shot-4_01-26_01-56.mp4",
+      "source": "shot-4.mp4",
+      "start": "01:26.00",
+      "end": "01:56.00",
+      "duration_seconds": 30.0,
+      "description": "Packed class with many hands raised; teacher visible at the side/front.",
+      "bytes": 6701402
+    },
+    {
+      "file": "teach_shot-5_00-36_01-59.mp4",
+      "source": "shot-5.mp4",
+      "start": "00:36.00",
+      "end": "01:59.19",
+      "duration_seconds": 83.2,
+      "description": "Teacher circulates, leans in, and checks students’ work throughout.",
+      "bytes": 23436840
+    },
+    {
+      "file": "teach_shot-6_00-00_00-20.mp4",
+      "source": "shot-6.mp4",
+      "start": "00:00.00",
+      "end": "00:20.00",
+      "duration_seconds": 20.0,
+      "description": "Teacher leans in at the desks to help students.",
+      "bytes": 6355544
+    },
+    {
+      "file": "teach_shot-6_00-52_01-00.mp4",
+      "source": "shot-6.mp4",
+      "start": "00:52.00",
+      "end": "01:00.00",
+      "duration_seconds": 8.0,
+      "description": "Teacher talks to students near the window.",
+      "bytes": 1733107
+    },
+    {
+      "file": "teach_shot-6_01-08_01-20.mp4",
+      "source": "shot-6.mp4",
+      "start": "01:08.00",
+      "end": "01:20.00",
+      "duration_seconds": 12.0,
+      "description": "Teacher circulates among the desks.",
+      "bytes": 3363719
+    },
+    {
+      "file": "teach_shot-6_01-30_02-20.mp4",
+      "source": "shot-6.mp4",
+      "start": "01:30.00",
+      "end": "02:20.00",
+      "duration_seconds": 50.0,
+      "description": "Teacher teaches mid-class and at the front.",
+      "bytes": 10918342
+    },
+    {
+      "file": "teach_shot-6_02-40_03-27.mp4",
+      "source": "shot-6.mp4",
+      "start": "02:40.00",
+      "end": "03:27.88",
+      "duration_seconds": 47.9,
+      "description": "Teacher discusses with a group of students, then continues teaching.",
+      "bytes": 10558764
+    },
+    {
+      "file": "teach_shot-7_00-00_00-06.mp4",
+      "source": "shot-7.mp4",
+      "start": "00:00.00",
+      "end": "00:06.00",
+      "duration_seconds": 6.0,
+      "description": "Teacher at the front of the class at the start of the take.",
+      "bytes": 1584278
+    },
+    {
+      "file": "teach_shot-7_00-18_00-38.mp4",
+      "source": "shot-7.mp4",
+      "start": "00:18.00",
+      "end": "00:38.00",
+      "duration_seconds": 20.0,
+      "description": "Teacher teaching at the front, walking and speaking to the class.",
+      "bytes": 5050974
+    },
+    {
+      "file": "teach_shot-7_02-00_02-16.mp4",
+      "source": "shot-7.mp4",
+      "start": "02:00.00",
+      "end": "02:16.00",
+      "duration_seconds": 16.0,
+      "description": "Teacher circulates among the desks.",
+      "bytes": 4446859
+    },
+    {
+      "file": "teach_shot-7_02-44_03-04.mp4",
+      "source": "shot-7.mp4",
+      "start": "02:44.00",
+      "end": "03:04.83",
+      "duration_seconds": 20.8,
+      "description": "Teacher at the front, teaching toward the end of the take.",
+      "bytes": 7480838
+    },
+    {
+      "file": "teach_shot-8_00-00_00-24.mp4",
+      "source": "shot-8.mp4",
+      "start": "00:00.00",
+      "end": "00:24.28",
+      "duration_seconds": 24.3,
+      "description": "Teacher at the front pointing and teaching; students seated at their desks throughout.",
+      "bytes": 5483273
+    },
+    {
+      "file": "teach_shot-10_00-00_00-48.mp4",
+      "source": "shot-10.mp4",
+      "start": "00:00.00",
+      "end": "00:48.00",
+      "duration_seconds": 48.0,
+      "description": "Teacher circulates among the desks, talking with students.",
+      "bytes": 14067925
+    },
+    {
+      "file": "teach_shot-10_00-48_01-00.mp4",
+      "source": "shot-10.mp4",
+      "start": "00:48.00",
+      "end": "01:00.00",
+      "duration_seconds": 12.0,
+      "description": "Close-up of the teacher talking with a student.",
+      "bytes": 3842790
+    },
+    {
+      "file": "teach_shot-10_01-00_01-49.mp4",
+      "source": "shot-10.mp4",
+      "start": "01:00.00",
+      "end": "01:49.80",
+      "duration_seconds": 49.8,
+      "description": "Teacher continues circulating and helping students.",
+      "bytes": 15941198
+    },
+    {
+      "file": "teach_shot-11_01-32_01-42.mp4",
+      "source": "shot-11.mp4",
+      "start": "01:32.00",
+      "end": "01:42.00",
+      "duration_seconds": 10.0,
+      "description": "Teacher circulates among students who are writing.",
+      "bytes": 3589725
+    },
+    {
+      "file": "teach_shot-11_01-58_02-15.mp4",
+      "source": "shot-11.mp4",
+      "start": "01:58.00",
+      "end": "02:15.39",
+      "duration_seconds": 17.4,
+      "description": "Teacher among the class, seen partly from behind, then at the front.",
+      "bytes": 5524749
+    }
+  ]
+}
