@@ -2,11 +2,11 @@
 
 A one-story scrolling site for Twiga, a teaching companion on WhatsApp for Tanzania's secondary school teachers. The story runs: a hero that zooms through the O of "companion", the belief, a teacher's day, the numbers, what Twiga is, before, during and after class, meeting the moment, the film, a teacher's voice, questions teachers ask, a closing line, credits and a dark footer. A Swahili page lives at `/sw/`.
 
-A "Send Hi on WhatsApp" pill stays at the bottom and opens `https://wa.me/255743464912`.
+A "0X / 05 Send Hi on WhatsApp" pill stays at the bottom and opens `https://wa.me/255743464912`.
 
 ## Layout
 
-- `src/gen.py`: all page content and markup. Writes `src/page.html`, `src/sw.html`, `src/facts.html` and `src/root/` (robots.txt, sitemap.xml, site.webmanifest). Edit this, never the generated files.
+- `src/gen.py`: all page content and markup. Writes `src/page.html`, `src/sw.html` and `src/root/` (robots.txt, sitemap.xml, site.webmanifest). Edit this, never the generated files.
 - `shared/`: CSS, JS, fonts, vendor (GSAP, ScrollTrigger, CustomEase, Lenis), logos, media, and `seo/` (share image, logo, icons).
 - `build.py`: runs `gen.py` and assembles `site/`, copying only the media and logos the pages use.
 - `site/`: the built static site. Serve this folder.
@@ -29,5 +29,3 @@ Add `?review=1` to show unfinished stat and claim placeholders. They stay hidden
 - Only pills are rounded. No cards or shadows.
 - Fonts: Libre Caslon Condensed (headings), Newsreader (text), Plus Jakarta Sans (labels and small text).
 - SEO steps outside this repo: `docs/seo-offpage.md`.
-
-- Teacher quotes: the Teacher voices section is built but off. Fill `TEACHER_QUOTES` in `src/gen.py` with two real quotes (quote, name, role, place, optional photo) and set `SHOW_TEACHER_VOICES=True`. It refuses to build with empty slots.
