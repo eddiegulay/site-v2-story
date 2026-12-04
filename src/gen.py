@@ -171,31 +171,31 @@ voice=f'''
 #   tv-board  — teacher in a brown print dress with a phone, chalkboard behind (crop from SV-002 / PXL_20260522_082501597-frame-0033, 22 May 2026 workshop).
 # Quotes remain invented placeholders. Photo alts describe the shot, not the placeholder name.
 # PLACEHOLDER teacher testimonials for layout review only.
-# Invented names and quotes. When the real quotes arrive, replace this list
+# Invented quotes, no names (kept general on purpose). When the real quotes arrive, replace this list
 # (2 or 3 entries) and set PLACEHOLDER_TEACHER_QUOTES=False.
 # Do not merge to main until approved.
 PLACEHOLDER_TEACHER_QUOTES=True
 TEACHER_QUOTES=[
     dict(photo='tv-lab', pos='55% 80%',
-         en=dict(quote='The night before a lesson, I ask Twiga to help me plan from the TIE syllabus. I walk in knowing where the topic starts.',
-                 name='Mwalimu Amina', role='Biology, Form 2, Dodoma',
+         en=dict(quote='I asked Twiga to turn an English comprehension passage into a fun game. My students understood the passage while they played.',
+                 role='English teacher, Form 1',
                  alt='A teacher using Twiga on a phone at a computer desk, with a textbook beside her'),
-         sw=dict(quote='Usiku kabla ya kipindi, ninamwomba Twiga anisaidie kuandaa somo kutoka kwenye mtaala wa TET. Ninaingia darasani nikiwa najua somo linaanzia wapi.',
-                 name='Mwalimu Amina', role='Biolojia, Kidato cha 2, Dodoma',
+         sw=dict(quote='Nilimwomba Twiga ageuze kifungu cha ufahamu wa Kiingereza kuwa mchezo wa kufurahisha. Wanafunzi wangu walikielewa kifungu huku wakicheza.',
+                 role='Mwalimu wa Kiingereza, Kidato cha 1',
                  alt='Mwalimu akitumia Twiga kwenye simu, kwenye meza ya kompyuta, kando ya kitabu')),
     dict(photo='tv-civics', pos='55% 35%',
          en=dict(quote='I asked for another way to explain a topic my class was stuck on. Twiga gave me a second approach I could take into the room.',
-                 name='Mwalimu Joseph', role='Mathematics, Form 4, Mwanza',
+                 role='Mathematics teacher, Form 4',
                  alt='A teacher using a phone at a classroom desk, with a Civics Form One textbook on the chair'),
          sw=dict(quote='Niliomba njia nyingine ya kueleza mada ambayo darasa lilikuwa limekwama. Twiga alinipa njia ya pili nilioweza kuipeleka darasani.',
-                 name='Mwalimu Joseph', role='Hisabati, Kidato cha 4, Mwanza',
+                 role='Mwalimu wa Hisabati, Kidato cha 4',
                  alt='Mwalimu akitumia simu mezani darasani, kando ya kitabu cha Civics cha Kidato cha 1')),
     dict(photo='tv-board', pos='28% 48%',
          en=dict(quote='I asked for a short class activity for the period. It was ready on WhatsApp before I left my desk.',
-                 name='Mwalimu Neema', role='English, Form 1, Mbeya',
+                 role='English teacher, Form 1',
                  alt='A teacher sitting at a classroom desk with a phone, a chalkboard behind her'),
          sw=dict(quote='Niliomba zoezi fupi la darasani kwa kipindi hicho. Lilikuwa tayari kwenye WhatsApp kabla sijaondoka mezani.',
-                 name='Mwalimu Neema', role='Kiingereza, Kidato cha 1, Mbeya',
+                 role='Mwalimu wa Kiingereza, Kidato cha 1',
                  alt='Mwalimu ameketi mezani darasani na simu, ubaoni nyuma yake')),
 ]
 TV_HEAD={'en':('Teachers, in their own words','From the people who <em>use&nbsp;it.</em>'),
@@ -213,8 +213,7 @@ def tvoices(lang='en'):
             f'<div class="tv__ph" style="--pos:{q["pos"]}">{pic(q["photo"],"",t["alt"])}</div>'
             f'<blockquote class="tv__b"><span class="tv__mark" aria-hidden="true">&ldquo;</span>'
             f'<p class="tv__q">{t["quote"]}</p></blockquote>'
-            f'<figcaption class="tv__who"><b>{t["name"]}</b>'
-            f'<span class="tv__role">{t["role"]}</span>{TV_UND}</figcaption>'
+            f'<figcaption class="tv__who"><b>{t["role"]}</b>{TV_UND}</figcaption>'
             f'</div></figure>')
     note='\n<!-- PLACEHOLDER teacher testimonials: invented for layout review. Replace with real quotes. Do not ship to main until approved. -->\n' if PLACEHOLDER_TEACHER_QUOTES else ''
     lbl,title=TV_HEAD[lang]
