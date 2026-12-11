@@ -1,7 +1,7 @@
 /* Twiga site. Built on brand guide v1 (brand/index.html): four colours, Lexend, 8px spacing, calm motion. */
 @font-face{font-family:"Lexend";src:url(../fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --evergreen:#0A261C;--pencil:#2B2D2F;--sky:#F4F8FB;--lake:#24527A;
+  --evergreen:#0A261C;--pencil:#2B2D2F;--sky:#F4F8FB;--lake:#24527A;--acacia:#F2B33D;
   --pencil-85:color-mix(in srgb,var(--pencil) 85%,var(--sky));
   --sky-85:color-mix(in srgb,var(--sky) 85%,var(--evergreen));
   --evergreen-4:color-mix(in srgb,var(--evergreen) 4%,var(--sky));
@@ -93,6 +93,11 @@ html:not(.past-hero) .top__bar{--tc:var(--evergreen)}
 .top__side--r{justify-content:flex-start;transform:translateX(-16px)}
 .top__side a{font:600 12px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size var(--d-base) var(--ease)}
 .top__side a:hover,.top__side a:focus-visible{background-size:100% 1px}
+/* pressed: the accent shows the link was touched, then eases back on release */
+.top__side a{position:relative;isolation:isolate;transition:background-size var(--d-base) var(--ease),color var(--d-fast) var(--ease)}
+.top__side a::before{content:"";position:absolute;z-index:-1;inset:2px -12px;border-radius:999px;background:var(--acacia);opacity:0;transition:opacity var(--d-fast) var(--ease)}
+.top__side a:active{color:var(--evergreen)}
+.top__side a:active::before{opacity:1;transition:none}
 .top__bar.open .top__side,.top__bar.peek .top__side,.top__bar:focus-within .top__side{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .55s var(--ease)}
 .top__bar.open,.top__bar.peek,.top__bar:focus-within{--mk:1.08;--ln:14px;--lo:.9}
 html.scrolled .top__bar{--mk:.8;--ln:16px;--lg:3px;column-gap:40px}

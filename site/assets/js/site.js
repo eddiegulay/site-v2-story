@@ -25,6 +25,7 @@
     topBar.style.setProperty('--cap-l',(first.x-20)+'px'); topBar.style.setProperty('--cap-w',(end-first.x+20)+'px');
   }
   function openLinks(o){fitCap();topBar.classList.toggle('open',o);html.classList.toggle('menu-open',o)}
+  document.addEventListener('touchstart',function(){},{passive:true}); /* lets :active show on touch screens */
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitCap);
   addEventListener('resize',fitCap);
   topBar.addEventListener('transitionend',function(e){if(e.target===topBar&&e.propertyName==='column-gap')fitCap()});
