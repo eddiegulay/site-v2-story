@@ -652,30 +652,45 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div><dt>Breakpoints</dt><dd>600px, 1000px and 1440px.</dd></div>
         <div><dt>Common splits</dt><dd>3 + 9 (label and content), 6 + 6 (image and text), 4 + 4 + 4 (three facts).</dd></div>
       </dl>
+      <h3 class="h3">The hero frame</h3>
+      <dl class="spec">
+        <div><dt>Frame</dt><dd>The opening video sits in a sky frame: 84px from the top (72px on phones) to clear the navigation, and a gutter of 12 to 28px (1.9% of the width) on the sides and bottom. Corners 10px.</dd></div>
+        <div><dt>Headline</dt><dd>Top left, inside the frame: 4% of the width in from the frame edge and 10% of the height down from its top. On phones it spans the frame with 20px either side.</dd></div>
+        <div><dt>Notch</dt><dd>The bottom right corner of the frame is cut away to hold the two hero buttons. The buttons line up with the frame's right and bottom edges; the notch leaves 14px above and to the left of them. It is part of the frame's outline, never a panel laid over the video.</dd></div>
+        <div><dt>Phones</dt><dd>The watch button becomes a 48px round play button so both buttons fit; its label stays for screen readers.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
 <section class="div" id="elements">
   <span class="div__n">06</span>
-  <div><h2 class="div__t">Elements</h2><p class="div__p">Buttons, links, cards, lines and sources: the parts every page is built from.</p></div>
+  <div><h2 class="div__t">Elements</h2><p class="div__p">Buttons, links, the hero frame, cards, lines and sources: the parts every page is built from.</p></div>
   <div class="div__foot"><span>Twiga brand guidelines</span><span>18</span></div>
 </section>
 <section class="pg">
   <div class="pg__head"><span>06 Elements</span><span>Shape and controls</span><span>19</span></div>
   <div class="pg__body">
-    <div class="pg__side"><h2 class="pg__t">Shape and controls</h2><p class="pg__lead">Gently rounded corners and no shadows. Controls 6px, cards and images 10px.</p></div>
+    <div class="pg__side"><h2 class="pg__t">Shape and controls</h2><p class="pg__lead">Gently rounded corners and no shadows. Controls 6px, cards and images 10px. The navigation capsule is the one pill.</p></div>
     <div class="pg__main">
       <div class="els">
-        <div class="el" style="grid-column:1/-1"><div><h4>Button states</h4><p class="cap">All states ease over 200ms using brand colours only; no shadows, borders or scaling.<br><b>Hover:</b> primary lightens to evergreen 85%; secondary deepens lake 12% to 20%; accent deepens gold 88% with evergreen; on dark dims sky to 85%; text links thicken the underline 1px to 2px.<br><b>Pressed:</b> the label moves down 1px; primary returns to full evergreen; secondary goes to lake 28%.<br><b>Focus:</b> 2px ring, 3px gap: evergreen on light grounds, sky on dark grounds.<br><b>Disabled:</b> evergreen 10% fill with pencil 85% label, no hover, not-allowed cursor, label always kept.</p></div></div>
+        <div class="el" style="grid-column:1/-1"><div><h4>Button states</h4><p class="cap">All states ease over 200ms using brand colours only; no shadows, borders or scaling.<br><b>Hover:</b> primary lightens to evergreen 85%; secondary deepens lake 12% to 20%; on dark dims sky to 85%; text links thicken the underline 1px to 2px.<br><b>Pressed:</b> the label moves down 1px; primary returns to full evergreen; secondary goes to lake 28%.<br><b>Focus:</b> 2px ring, 3px gap: evergreen on light grounds, sky on dark grounds.<br><b>Disabled:</b> evergreen 10% fill with pencil 85% label, no hover, not-allowed cursor, label always kept.</p></div></div>
         <div class="el" style="grid-column:1/-1"><div><h4>Link behaviour</h4><p class="cap">Every text link on the site behaves the same way, in the navigation, in body text, in the FAQ and in the footer.<br><b>At rest:</b> the colour of its context (lake on sky for links in text, the navigation and footer colour for those links).<br><b>Hover:</b> the underline shows or thickens; the colour does not change.<br><b>Pressed:</b> the text turns acacia gold at once, to show it was touched.<br><b>Release:</b> it eases back to its resting colour over 200ms.<br><b>Focus:</b> the 2px focus ring, evergreen on light, sky on dark.<br>Buttons are not links in this sense: they keep the button states above.</p></div></div>
-        <div class="el"><div class="el__s"><a class="btn btn--accent" href="#elements">Send Hi on WhatsApp</a></div><div><h4>Accent button</h4><p class="cap">Acacia gold with an evergreen label, 6px corners, no edge or shadow; the label identifies it. Only for Send Hi on WhatsApp. The single most important action on a screen; at most one per screen.</p></div></div>
+        <div class="el" style="grid-column:1/-1"><div class="el__s" style="display:block"><svg viewBox="0 0 524 204" style="width:100%;max-width:560px;display:block" role="img" aria-label="The hero frame with the notch cut into its bottom right corner, holding the watch and WhatsApp buttons, wrapped by the S line">
+          <path fill="#0A261C" d="M18 8 H502 A10 10 0 0 1 512 18 V124 A10 10 0 0 1 502 134 H262 A10 10 0 0 0 252 144 V182 A10 10 0 0 1 242 192 H18 A10 10 0 0 1 8 182 V18 A10 10 0 0 1 18 8 Z"/>
+          <text x="28" y="44" fill="#F4F8FB" font-family="Lexend" font-weight="600" font-size="22">A teaching</text><text x="28" y="70" fill="#F4F8FB" font-family="Lexend" font-weight="600" font-size="22">companion for</text><text x="28" y="96" fill="#F4F8FB" font-family="Lexend" font-weight="600" font-size="22">every teacher</text>
+          <rect x="266" y="156" width="128" height="36" rx="6" fill="#0A261C"/><circle cx="281" cy="174" r="8" fill="#F4F8FB"/><path d="M278.5 170v8l6.5-4z" fill="#0A261C"/><text x="294" y="177.5" fill="#F4F8FB" font-family="Lexend" font-weight="500" font-size="9">Watch what Twiga is</text>
+          <rect x="402" y="156" width="110" height="36" rx="6" fill="rgba(36,82,122,.12)"/><text x="414" y="177.5" fill="#24527A" font-family="Lexend" font-weight="500" font-size="9">Send Hi on WhatsApp</text>
+          <path d="M262 162 V186 A10 10 0 0 0 272 196 H388 A10 10 0 0 0 398 186 V162 A10 10 0 0 1 408 152 H506 A10 10 0 0 1 516 162 V186" fill="none" stroke="#24527A" stroke-width="1.5" stroke-linecap="round"/>
+        </svg></div><div><h4>Hero frame, notch and button pair</h4><p class="cap">The video is clipped to one outline: the frame with 10px corners and a notch cut into its bottom right corner, whose three corners are also 10px. Nothing is painted over the video, so the edges stay clean at every size and during motion.<br><b>Buttons:</b> the primary "Watch what Twiga is" with a round sky play mark (28px, scales to 108% on hover), then the secondary "Send Hi on WhatsApp".<br><b>The S line:</b> one 1.5px lake blue stroke, 5px outside the buttons: down the watch button's left side, along its bottom, up through the gap, along the WhatsApp button's top and down its right side. It is the only line drawn around controls, and it appears only here.</p></div></div>
+        <div class="el"><div><h4>Navigation capsule</h4><p class="cap">Once the page scrolls, the header links sit on a sky capsule with 24px corners that resizes to fit them. It is the one pill shape in the system; buttons, tags and labels never use it.</p></div></div>
+        <div class="el"><div><h4>Gold is not a button</h4><p class="cap">Acacia gold is never a button fill or a large surface. On elements it appears only as the pressed state of text links (see Link behaviour).</p></div></div>
         <div class="el"><div class="el__s"><a class="btn btn--primary" href="#elements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Send Hi on WhatsApp</a></div><div><h4>Primary button</h4><p class="cap">Evergreen with a sky label, 48px tall, sentence case. Every main action except Send Hi.</p></div></div>
         <div class="el"><div class="el__s"><a class="btn btn--secondary" href="#elements">Watch the film</a><a class="btn btn--text" href="#elements">Read the FAQ</a></div><div><h4>Secondary and text buttons</h4><p class="cap">Lake blue on a lake 12% fill for a second action, underlined lake-blue text for a third.</p></div></div>
         <div class="el el--dark"><div class="el__s"><a class="btn btn--onDark" href="#elements">Send Hi on WhatsApp</a></div><div><h4>On dark grounds</h4><p class="cap">Sky white button with an evergreen label.</p></div></div>
         <div class="el"><div class="el__s"><p class="t-body" style="font-size:16px">Up to 7 students per book.<span class="src" title="Source: World Bank, 2023">i</span></p></div><div><h4>Source marker</h4><p class="cap">Every fact has one; tap or hover shows the source. 18px graphite outline circle.</p></div></div>
         <div class="el"><div class="card"><img src="../shared/media/pn-during.jpg" alt="A teacher at a chalkboard"><div><b>Before the lesson</b><span class="cap">Prepare a topic from the textbook.</span></div></div><div><h4>Card</h4><p class="cap">10px radius, white on sky (or sky on white), no border, no shadow.</p></div></div>
-        <div class="el"><ul class="rule-demo"><li><span>Is it free?</span><span>+</span></li><li><span>Does it work offline?</span><span>+</span></li><li><span>Is it always right?</span><span>+</span></li></ul><div><h4>Lines</h4><p class="cap">1px, pencil at 14%, between list items. A 1px pencil line opens a table or list.</p></div></div>
+        <div class="el"><ul class="rule-demo"><li><span>Is it free?</span><span>+</span></li><li><span>Does it work offline?</span><span>+</span></li><li><span>Is it always right?</span><span>+</span></li></ul><div><h4>Lines</h4><p class="cap">1px, pencil at 14%, between list items. A 1px pencil line opens a table or list. The lake blue S line around the hero buttons is the one exception.</p></div></div>
       </div>
     </div>
   </div>
@@ -703,8 +718,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div><dt>Captions</dt><dd>Small text below the image, or over an evergreen-deep gradient at its foot. No tags, rings or arrows drawn on photos.</dd></div>
         <div><dt>Text over images</dt><dd>Only over an evergreen-deep gradient (up to 88%), only on the calm side of the frame.</dd></div>
         <div><dt>Video</dt><dd>Silent loops at 24fps, a 1280px file plus an 854px phone file, fast start. Captions for any speech.</dd></div>
+        <div><dt>Hero video</dt><dd>A classroom loop fills the hero frame. An evergreen shade runs from the left (72% fading to clear by 55% of the width) so the sky white headline sits on the calm side. The video starts 12% enlarged and settles to full size as the frame opens.</dd></div>
+        <div><dt>Grain</dt><dd>A still paper grain covers the page: pencil at 6% on light sections, sky at 4.5% on dark ones. Videos carry a moving film grain (overlay at 22%) that stops under reduced motion. Grain is texture only; it never carries meaning.</dd></div>
       </dl>
-      <div class="over" style="margin-top:var(--s5)"><img src="../shared/media/hero-teach-poster.jpg" alt="A teacher leading a discussion in a classroom"><div><span class="t-label" style="color:var(--on-dark);margin-bottom:10px">Example</span><b>Every teacher deserves a companion</b></div></div>
+      <div class="over" style="margin-top:var(--s5)"><img src="../shared/media/hero-teach-poster.jpg" alt="A teacher leading a discussion in a classroom"><div><span class="t-label" style="color:var(--on-dark);margin-bottom:10px">Example</span><b>A teaching companion for every teacher</b></div></div>
     </div>
   </div>
 </section>
@@ -717,7 +734,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="pg">
   <div class="pg__head"><span>08 Motion</span><span>Timing and behaviour</span><span>24</span></div>
   <div class="pg__body">
-    <div class="pg__side"><h2 class="pg__t">Timing and behaviour</h2><p class="pg__lead">One easing curve and three durations.</p></div>
+    <div class="pg__side"><h2 class="pg__t">Timing and behaviour</h2><p class="pg__lead">One easing curve and three durations. The hero is the one choreographed unit.</p></div>
     <div class="pg__main">
       <div class="mo">
         <button type="button" data-d=".2s"><div class="mo__t"><i></i></div><div><b>Fast, 200ms</b><p class="cap">Hover, focus, press</p></div></button>
@@ -728,9 +745,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <dl class="spec" style="margin-top:var(--s5)">
         <div><dt>Easing</dt><dd>cubic-bezier(.22, 1, .36, 1): a quick start and a long, soft landing.</dd></div>
         <div><dt>Arrival</dt><dd>Fade in and rise 24px, once, as content enters the screen. Headlines fade in place.</dd></div>
-        <div><dt>Allowed</dt><dd>The hero frame opening onto the classroom, content arriving, hover and press feedback.</dd></div>
-        <div><dt>Never</dt><dd>Scroll-jacking, parallax, looping decoration, anything that moves while someone reads.</dd></div>
-        <div><dt>Reduced motion</dt><dd>When the device asks for reduced motion, everything appears in place without animation.</dd></div>
+        <div><dt>Allowed</dt><dd>The hero (below), content arriving, hover and press feedback.</dd></div>
+        <div><dt>Hero on load</dt><dd>One thing moves at a time, with short holds. The headline lines fade in (700ms, 80ms apart); the frame's bottom right corner squares off (450ms); the notch grows leftward until the watch button fits (650ms); the watch button fades in (450ms); the notch's corners round (550ms), which is the pause; the notch grows again as the WhatsApp button pushes in from the right (750ms, the button fading in from 350ms); then the S line draws in one stroke (1.6s). About 7 seconds in all.</dd></div>
+        <div><dt>Hero on scroll</dt><dd>The scroll position drives the hero, both ways; nothing plays on its own. Over the first 30% of the hero's scroll: the S line retracts, the WhatsApp button pushes out, the watch button fades, the notch closes into the corner keeping its round corners, and the frame corner rounds again. The headline wipes out line by line, last line first, finishing as the last button disappears. Then the frame opens to full bleed, the video dims and the belief rises in. Scrolling before the load sequence ends completes it first.</dd></div>
+        <div><dt>Never</dt><dd>Scroll-jacking, parallax, looping decoration, anything that moves while someone reads, or a second scroll-driven effect outside the hero.</dd></div>
+        <div><dt>Reduced motion</dt><dd>When the device asks for reduced motion, everything appears in place without animation: the hero shows its frame with the buttons beneath it.</dd></div>
       </dl>
     </div>
   </div>
