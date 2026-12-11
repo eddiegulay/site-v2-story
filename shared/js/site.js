@@ -9,10 +9,14 @@
   /* ---------- header: links either side of the mark, on hover, on tap (touch) or as a timed peek ---------- */
   var topBar=$('.top__bar'), mark=$('.top__mark');
   function openLinks(o){topBar.classList.toggle('open',o)}
+  var peekT;
   function peekLinks(wait){
     if(!window.matchMedia('(hover:hover) and (min-width:761px)').matches) return;
-    setTimeout(function(){topBar.classList.add('peek');setTimeout(function(){topBar.classList.remove('peek')},10000)},wait);
+    clearTimeout(peekT);
+    peekT=setTimeout(function(){topBar.classList.add('peek');peekT=setTimeout(function(){topBar.classList.remove('peek')},10000)},wait);
   }
+  /* scrolling up when already at the top shows the links again */
+  addEventListener('wheel',function(e){if(e.deltaY<0&&scrollY<=0)peekLinks(0)},{passive:true});
   $('.top__brand').addEventListener('click',function(e){
     if(!window.matchMedia('(hover:none)').matches) return;
     if(topBar.classList.contains('open')) return openLinks(false);
