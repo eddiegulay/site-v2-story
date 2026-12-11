@@ -178,6 +178,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn--onDark{background:var(--sky);color:var(--evergreen)}
 .btn--onDark:hover{background:var(--evergreen-tint)}
 .btn--text{padding:0;height:auto;color:var(--lake);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.btn{transition:background-color var(--d-fast) var(--ease),color var(--d-fast) var(--ease),transform var(--d-fast) var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn--primary:hover{background:color-mix(in srgb,var(--evergreen) 85%,var(--sky));opacity:1}
+.btn--primary:active{background:var(--evergreen)}
+.btn--secondary:hover{background:color-mix(in srgb,var(--lake) 20%,var(--sky))}
+.btn--secondary:active{background:color-mix(in srgb,var(--lake) 28%,var(--sky))}
+.btn--accent:hover,.btn--accent:active{background:color-mix(in srgb,var(--acacia) 88%,var(--evergreen));opacity:1}
+.btn--onDark:hover{background:var(--on-dark)}
+.btn--text:hover{text-decoration-thickness:2px}
+.btn[aria-disabled="true"],.btn:disabled{background:var(--evergreen-tint);color:var(--graphite);pointer-events:none;cursor:not-allowed;transform:none}
+:is(.film,.foot,.el--dark,.cover,.div,.split__l) :focus-visible{outline-color:var(--sky)}
+
 .els{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
 .el{border-radius:var(--r-card);background:var(--white);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s4);justify-content:space-between;min-height:200px}
 .el--dark{background:var(--evergreen)}
@@ -655,6 +667,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="pg__side"><h2 class="pg__t">Shape and controls</h2><p class="pg__lead">Gently rounded corners and no shadows. Controls 6px, cards and images 10px.</p></div>
     <div class="pg__main">
       <div class="els">
+        <div class="el" style="grid-column:1/-1"><div><h4>Button states</h4><p class="cap">All states ease over 200ms using brand colours only; no shadows, borders or scaling.<br><b>Hover:</b> primary lightens to evergreen 85%; secondary deepens lake 12% to 20%; accent deepens gold 88% with evergreen; on dark dims sky to 85%; text links thicken the underline 1px to 2px.<br><b>Pressed:</b> the label moves down 1px; primary returns to full evergreen; secondary goes to lake 28%.<br><b>Focus:</b> 2px ring, 3px gap: evergreen on light grounds, sky on dark grounds.<br><b>Disabled:</b> evergreen 10% fill with pencil 85% label, no hover, not-allowed cursor, label always kept.</p></div></div>
         <div class="el"><div class="el__s"><a class="btn btn--accent" href="#elements">Send Hi on WhatsApp</a></div><div><h4>Accent button</h4><p class="cap">Acacia gold with an evergreen label, 6px corners, no edge or shadow; the label identifies it. Only for Send Hi on WhatsApp. The single most important action on a screen; at most one per screen.</p></div></div>
         <div class="el"><div class="el__s"><a class="btn btn--primary" href="#elements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Send Hi on WhatsApp</a></div><div><h4>Primary button</h4><p class="cap">Evergreen with a sky label, 48px tall, sentence case. Every main action except Send Hi.</p></div></div>
         <div class="el"><div class="el__s"><a class="btn btn--secondary" href="#elements">Watch the film</a><a class="btn btn--text" href="#elements">Read the FAQ</a></div><div><h4>Secondary and text buttons</h4><p class="cap">Lake blue on a lake 12% fill for a second action, underlined lake-blue text for a third.</p></div></div>
