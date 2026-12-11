@@ -250,26 +250,37 @@
 
   if(rm){ reducedMotion(); return; }
 
-  /* ---------- hero: the frame and its cutout open to full bleed as the video settles from its zoom, then the belief comes in ---------- */
+  /* ---------- hero: one frame shape, cutout included, squeezes open to full bleed ----------
+     The video is clipped to a single polygon: the cream border plus a notch at the bottom left, cut into one band per
+     line of the headline. Scrolling down, the bands close right to left one after another from the bottom, so the video
+     wipes the words away line by line while the border closes; scrolling up plays it back, top line first. */
   (function(){
-    var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), inner=$('.hero__in'), vid=$('.hero__video'), clip=$('video',vid), bel=$('.hero__belief');
-    if(!sec||!stage) return;
+    var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), vid=$('.hero__video'), clip=$('video',vid), bel=$('.hero__belief');
+    if(!sec||!stage||!head) return;
+    var parts=$$('.hero__t .ln',head).concat($$('.hero__sub',head)), G=null, pr={p:0};
     function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))}
     function smooth(t){return t*t*(3-2*t)}
+    function measure(){
+      var rs=stage.getBoundingClientRect(), rh=head.getBoundingClientRect(), cs=getComputedStyle(stage);
+      var box=parts.map(function(el){var r=el.getBoundingClientRect();return {t:r.top-rs.top,b:r.bottom-rs.top}});
+      var cuts=[rh.top-rs.top];
+      for(var i=1;i<box.length;i++) cuts.push((box[i-1].b+box[i].t)/2);
+      G={w:rs.width,h:rs.height,ft:parseFloat(cs.paddingTop),fs:parseFloat(cs.paddingLeft),r:rh.right-rs.left,cuts:cuts};
+    }
+    function px(x,y){return x.toFixed(1)+'px '+y.toFixed(1)+'px'}
     function set(p){
-      var k=smooth(seg(p,.02,.45));
-      stage.style.setProperty('--k',k);
+      if(!G) return;
+      var n=G.cuts.length, k=smooth(seg(p,.02,.45)), L=G.fs*(1-k), T=G.ft*(1-k), R=G.w-L, B=G.h-G.fs*(1-k);
+      var xs=G.cuts.map(function(c,i){var j=n-1-i, r=smooth(seg(p,.03+j*.06,.15+j*.06)); return L+(G.r-G.fs)*(1-r)});
+      var pts=[px(L,T),px(R,T),px(R,B),px(xs[n-1],B)];
+      for(var i=n-1;i>=0;i--){var top=Math.min(G.cuts[i],B); pts.push(px(xs[i],top)); pts.push(px(i?xs[i-1]:L,top))}
+      vid.style.clipPath='polygon('+pts.join(',')+')';
       if(clip) gsap.set(clip,{scale:1.12-.12*smooth(seg(p,0,.6))});
-      /* the words fade first, then the cutout folds into its corner as the frame opens */
-      var c=smooth(seg(p,.08,.4));
-      if(p>0) gsap.set(inner,{opacity:1-seg(p,.02,.12)});
-      head.style.clipPath=c>0?'inset('+100*c+'% '+100*c+'% 0 0)':'';
-      head.style.visibility=c>=1?'hidden':'';
       vid.style.setProperty('--dim',seg(p,.5,.62));
       var b=seg(p,.56,.7); gsap.set(bel,{opacity:b,y:40*(1-b)});
     }
-    var pr={p:0};
-    gsap.to(pr,{p:1,ease:'none',onUpdate:function(){set(pr.p)},scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.8,onRefresh:function(){set(pr.p)}}});
+    gsap.to(pr,{p:1,ease:'none',onUpdate:function(){set(pr.p)},scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.8,
+      onRefresh:function(){measure();set(pr.p)}}});
   })();
 
   /* ---------- annotations: rings draw, dots and tag pop ---------- */

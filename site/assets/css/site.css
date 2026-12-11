@@ -175,17 +175,21 @@ html.js.wa-on:not(.wa-hide) .wapill{opacity:1;transform:translate(-50%,0);pointe
 html.js.at-foot .wapill{opacity:0;transform:translate(-50%,24px);pointer-events:none}
 
 /* ---------- HERO ----------
-   The classroom in a cream frame from the first screen, with the headline in a cream cutout at its bottom left corner
-   (a cream box flush with the frame, so it reads as part of the frame). --k (0 to 1, set while scrolling) opens the frame
-   to full bleed; --ft clears the header, --fs is the frame's side and bottom. The scrim comes in with the belief. */
+   The classroom in a cream frame from the first screen, with the headline in a cutout at its bottom left corner.
+   --ft clears the header, --fs is the frame's side and bottom (the stage's padding carries them so the script can read them).
+   With motion, the script draws the frame and its cutout as one shape on the video and the headline sits beneath it,
+   on the cream; without motion, the frame is the inset below and the cutout is a cream box over the video. */
 .hero{position:relative;height:220vh}
-.hero__stage{--k:0;--ft:84px;position:sticky;top:0;height:100vh;overflow:hidden}
-.hero__video{position:absolute;inset:0;overflow:hidden;background:#262D28;clip-path:inset(calc(var(--ft)*(1 - var(--k))) calc(var(--fs)*(1 - var(--k))) calc(var(--fs)*(1 - var(--k))))}
+.hero__stage{--ft:84px;position:sticky;top:0;height:100vh;overflow:hidden;padding:var(--ft) var(--fs) var(--fs)}
+.hero__video{position:absolute;inset:0;overflow:hidden;background:#262D28;clip-path:inset(var(--ft) var(--fs) var(--fs))}
 .hero__video video{width:100%;height:100%;object-fit:cover}
 .hero__video::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--dim,0);background:linear-gradient(180deg,rgba(19,25,21,0) 36%,rgba(19,25,21,.74)),linear-gradient(90deg,rgba(19,25,21,.34),rgba(19,25,21,0) 62%)}
 .hero__video::after{content:"";position:absolute;inset:0;background:rgba(19,25,21,.38);opacity:var(--dim,0)}
 .hero__head,.sw__cut{position:absolute;left:0;bottom:0;background:var(--cream);text-align:left;padding:5.5vh 56px calc(var(--fs) + 6vh) var(--pad)}
 .hero__mark{position:absolute;left:0;right:0;top:56%;bottom:0;pointer-events:none}
+html.js:not(.rm) .hero__head{z-index:0;background:none}
+html.js:not(.rm) .hero__video{z-index:1}
+html.js:not(.rm) .hero__belief{z-index:2}
 html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
 .hero__belief{position:absolute;left:var(--pad);bottom:13vh;max-width:640px;color:var(--cream)}
 .hero__belief .lbl{color:var(--cream)}
@@ -444,7 +448,7 @@ html.js:not(.rm) [data-reveal]{opacity:0;transform:translateY(26px)}
 
 /* static hero and tones: no JS or reduced motion */
 html:not(.js) .hero,html.rm .hero{height:auto}
-html:not(.js) .hero__stage,html.rm .hero__stage{position:relative;height:auto;overflow:visible}
+html:not(.js) .hero__stage,html.rm .hero__stage{position:relative;height:auto;overflow:visible;padding:0}
 html:not(.js) .hero__video,html.rm .hero__video{position:relative;inset:auto;height:100vh;height:100svh}
 html:not(.js) .hero__head,html.rm .hero__head{bottom:auto;top:100vh;top:100svh;transform:translateY(-100%)}
 html:not(.js) .hero__belief,html.rm .hero__belief{position:relative;order:2;left:auto;bottom:auto;margin:16vh auto;padding:0 var(--pad);color:var(--ink)}
