@@ -180,14 +180,16 @@
       gsap.set(cta,{clipPath:'inset(0px 0px 0px '+W+'px)'});
       gsap.set(watch,{x:shift});
       gsap.set(wa,{x:24});
-      tl.to(HERO,{br:0,duration:.25,ease:'power1.inOut',onUpdate:function(){HERO.redraw()}},'-=.15')
-        .to(cta,{clipPath:'inset(0px 0px 0px '+shift+'px)',duration:.5,ease:EASE})
-        .to(watch,{opacity:1,duration:.3,ease:EASE},'-=.15')
-        .to(cta,{clipPath:'inset(0px 0px 0px 0px)',duration:.5,ease:'power2.inOut'},'-=.1')
-        .to(watch,{x:0,duration:.5,ease:'power2.inOut'},'<')
-        .to(wa,{x:0,opacity:1,duration:.5,ease:'power2.inOut'},'<')
-        .add(function(){gsap.set(cta,{clearProps:'clipPath'});cta.style.setProperty('--r','0px');cta.classList.add('in')})
-        .to(cta,{'--r':'10px',duration:.3,ease:EASE});
+      /* one thing moves at a time, with a short hold between steps */
+      tl.to(HERO,{br:0,duration:.45,ease:'power2.inOut',onUpdate:function(){HERO.redraw()}},'+=.15')
+        .to(cta,{clipPath:'inset(0px 0px 0px '+shift+'px)',duration:.65,ease:EASE},'+=.1')
+        .to(watch,{opacity:1,duration:.45,ease:'power1.out'})
+        .to(cta,{clipPath:'inset(0px 0px 0px 0px)',duration:.75,ease:'power2.inOut'},'+=.35')
+        .to(watch,{x:0,duration:.75,ease:'power2.inOut'},'<')
+        .to(wa,{x:0,duration:.75,ease:'power2.inOut'},'<')
+        .to(wa,{opacity:1,duration:.45,ease:'power1.out'},'<.35')
+        .add(function(){gsap.set(cta,{clearProps:'clipPath'});cta.style.setProperty('--r','0px');cta.classList.add('in')},'+=.25')
+        .to(cta,{'--r':'10px',duration:.55,ease:'power2.inOut'});
       addEventListener('scroll',function skip(){removeEventListener('scroll',skip);if(tl.isActive())tl.progress(1)},{passive:true});
     }
   }
