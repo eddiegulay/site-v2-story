@@ -49,7 +49,8 @@
 
   /* ---------- opening: on a session's first load (flagged in the head) the mark travels from the centre to the header.
      Arriving mid-page, a hidden tab, or anything the reader does ends it at once in the final state. ---------- */
-  var firstLoad=html.classList.contains('intro'), opening=firstLoad, openingTl=null;
+  var firstLoad=html.classList.contains('intro'), opening=firstLoad, openingTl=null, liftCover=function(){};
+  if(opening) clearTimeout(window.twSafe);
   var STOPS=['wheel','touchstart','keydown','pointerdown','scroll','resize'];
   function watchStops(on){
     STOPS.forEach(function(t){(on?addEventListener:removeEventListener)(t,endOpening,{passive:true})});
@@ -59,6 +60,7 @@
     if(!opening) return; opening=false; watchStops(false);
     if(openingTl) openingTl.progress(1);
     html.classList.remove('intro','intro-l'); mark.style.transform='';
+    liftCover();
     peekLinks(0);
   }
   if(opening){ if(scrollY>0||document.hidden) endOpening(); else watchStops(true); }
@@ -196,15 +198,18 @@
     setCh(1);
   }
 
-  /* ---------- page start: the cover lifts once the headline fonts are in; on a first load the mark travels home as it lifts ---------- */
+  /* ---------- page start ----------
+     First load of a session: the centred mark is the loading state. It holds (at least 0.9s, at most 8s) until the page
+     has loaded, the headline fonts are in and the hero clip can play, then travels home as the cover lifts.
+     Other loads: the cover lifts once the fonts are in (at most 1.4s). */
   var heroLines=$$('.hero__t .ln>span'), heroPeek={v:0,f:null}, heroPeep={v:0,f:null};
   function begin(){
-    var travel=opening, T=travel?{lines:.6,sub:1.4,peek:1.4,video:1200}:{lines:.35,sub:1.1,peek:1.2,video:900};
+    var travel=opening, T=travel?{lines:.6,sub:1.4,peek:1.4}:{lines:.35,sub:1.1,peek:1.2};
     html.classList.add('loaded');
     if(travel) openingTl=gsap.timeline({onComplete:endOpening}).to(mark,{y:0,scale:1,duration:.9,ease:E}).call(function(){html.classList.add('intro-l')},null,.75);
     else if(!firstLoad) peekLinks(2000);
     if(rm) return;
-    setTimeout(loadHero,T.video);
+    setTimeout(loadHero,900);
     /* the headline fades in where it stands (no slide); the clip inside the O appears only once it has settled */
     gsap.to(heroLines,{opacity:1,duration:.9,ease:'power1.out',stagger:.08,delay:T.lines,onComplete:function(){
       ScrollTrigger.refresh();
@@ -214,10 +219,14 @@
     gsap.to(heroPeek,{v:1,duration:1.4,ease:E,delay:T.peek,onUpdate:function(){if(heroPeek.f)heroPeek.f()}});
   }
   if(!rm){gsap.set(heroLines,{opacity:0})}
-  /* the centred mark holds for at least 0.9s on a first load so it registers before it moves */
-  var started=false; function start(){if(started)return;started=true;setTimeout(begin,rm?0:opening?Math.max(250,900-performance.now()):250)}
-  var heroFonts=['500 1em "Figtree"','400 1em "Fraunces"'];
-  (document.fonts&&document.fonts.load?Promise.all(heroFonts.map(function(f){return document.fonts.load(f)})):Promise.resolve()).then(start,start); setTimeout(start,1400);
+  var started=false;
+  function start(){if(started)return;started=true;setTimeout(begin,rm?0:opening?Math.max(250,900-performance.now()):250)}
+  liftCover=start;
+  function fontsIn(){var f=['500 1em "Figtree"','400 1em "Fraunces"'];return document.fonts&&document.fonts.load?Promise.all(f.map(function(x){return document.fonts.load(x)})):Promise.resolve()}
+  function pageIn(){return new Promise(function(res){if(document.readyState==='complete')res();else addEventListener('load',res,{once:true})})}
+  function clipIn(){return new Promise(function(res){if(!hv)return res();loadHero();if(hv.readyState>=3)return res();hv.addEventListener('canplay',res,{once:true})})}
+  Promise.all(opening?[fontsIn(),pageIn(),clipIn()]:[fontsIn()]).then(start,start);
+  setTimeout(start,opening?8000:1400);
 
   if(rm){ reducedMotion(); return; }
 
