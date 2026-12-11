@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiga brand guidelines</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="../shared/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+
+:root{
+  --evergreen:#123B2C;--pencil:#2B2D2F;--sky:#F4F8FB;--lake:#24527A;
+  /* everything else is one of the four at a set strength */
+  --graphite:color-mix(in srgb,var(--pencil) 85%,var(--sky));
+  --on-dark:color-mix(in srgb,var(--sky) 85%,var(--evergreen));
+  --evergreen-tint:color-mix(in srgb,var(--evergreen) 10%,var(--sky));
+  --lake-tint:color-mix(in srgb,var(--lake) 12%,var(--sky));
+  --white:color-mix(in srgb,var(--evergreen) 4%,var(--sky));
+  --evergreen-deep:var(--evergreen);--error:var(--pencil);
+  --line:color-mix(in srgb,var(--pencil) 14%,transparent);
+  --line-strong:color-mix(in srgb,var(--pencil) 55%,transparent);--line-dark:color-mix(in srgb,var(--sky) 20%,transparent);
+  --font:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px;--s9:128px;
+  --r-control:6px;--r-card:10px;
+  --ease:cubic-bezier(.22,1,.36,1);--d-fast:.2s;--d-base:.4s;--d-slow:.7s;
+}
+@font-face{font-family:"Lexend";src:url(../shared/fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sky);color:var(--pencil);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 16px/1.55 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+img{display:block;max-width:100%}
+a{color:var(--lake)}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--evergreen);outline-offset:3px}
+
+.nav{position:fixed;top:0;left:0;bottom:0;width:232px;padding:28px 24px;background:var(--white);border-right:1px solid var(--line);overflow:auto;z-index:10}
+.nav__brand{display:flex;align-items:center;gap:10px;color:var(--evergreen);text-decoration:none;font-weight:600;font-size:15px;margin-bottom:32px}
+.nav__brand svg{width:30px;height:30px}
+.nav li a{display:grid;grid-template-columns:28px 1fr;padding:7px 0;font-size:14px;line-height:1.35;color:var(--graphite);text-decoration:none}
+.nav li a span{color:rgba(92,96,100,.6);font-size:12px;padding-top:1px}
+.nav li a:hover{color:var(--pencil)}
+.nav li a.on{color:var(--evergreen);font-weight:600}
+.nav li a.on span{color:var(--lake)}
+.nav__meta{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--graphite)}
+.doc{margin-left:232px}
+
+.pg{padding:var(--s6) var(--s7) var(--s8);border-bottom:1px solid var(--line)}
+.pg__head{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s4);padding-bottom:var(--s3);margin-bottom:var(--s7);border-bottom:1px solid var(--pencil);font-size:12px;font-weight:500;letter-spacing:.02em}
+.pg__head span:nth-child(1){grid-column:1/4}
+.pg__head span:nth-child(2){grid-column:4/12;color:var(--graphite)}
+.pg__head span:nth-child(3){grid-column:12;text-align:right}
+.pg__body{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s4)}
+.pg__side{grid-column:1/4}
+.pg__main{grid-column:4/13;min-width:0}
+.pg__t{font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.02em;color:var(--evergreen);margin-bottom:var(--s3)}
+.pg__lead{font-size:16px;line-height:1.6;color:var(--graphite)}
+
+.div{min-height:88vh;display:flex;flex-direction:column;justify-content:space-between;padding:var(--s6) var(--s7);background:var(--evergreen);color:var(--sky)}
+.div__n{font-size:14px;font-weight:500;color:var(--on-dark)}
+.div__t{font-size:clamp(56px,7vw,112px);line-height:1;font-weight:600;letter-spacing:-.035em}
+.div__p{max-width:34em;margin-top:var(--s4);font-size:18px;line-height:1.55;color:var(--on-dark)}
+.div__foot{display:flex;justify-content:space-between;font-size:12px;color:rgba(245,247,245,.7);border-top:1px solid var(--line-dark);padding-top:var(--s3)}
+
+.h3{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:var(--s7) 0 var(--s3)}
+.p{font-size:16px;line-height:1.6;max-width:42em}
+.cap{font-size:13px;line-height:1.5;color:var(--graphite)}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+
+.spec{border-top:1px solid var(--pencil)}
+.spec>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.spec dt{font-weight:600;font-size:14px}
+.spec dd{font-size:15px;line-height:1.55}
+.spec dd small{display:block;font-size:13px;color:var(--graphite);margin-top:2px}
+
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--graphite);padding:0 var(--s3) var(--s2) 0;border-bottom:1px solid var(--pencil)}
+.tbl td{padding:12px var(--s3) 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.chip{display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:-3px;margin-right:8px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pencil) 55%,transparent)}
+.pass,.fail{font-weight:600;color:var(--pencil)}.pass::before,.fail::before{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:8px;border-radius:50%;font-size:11px;vertical-align:1px}.pass::before{content:"\2713";background:var(--evergreen);color:var(--sky)}.fail::before{content:"\2715";box-shadow:inset 0 0 0 1.5px var(--pencil)}.lvl{font-weight:600}
+
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-top:var(--s6)}
+.dd>div{border:1px solid color-mix(in srgb,var(--pencil) 55%,transparent);border-radius:var(--r-card);padding:var(--s4)}
+.dd h4{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:var(--s2)}
+.dd h4::before{content:"\2713";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--evergreen);color:var(--sky);font-size:12px}
+.dd .no h4::before{content:"\2715";background:none;color:var(--pencil);box-shadow:inset 0 0 0 1.5px var(--pencil)}
+.dd li{font-size:15px;line-height:1.5;padding:8px 0;border-top:1px solid var(--line)}
+
+.cover{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:var(--s6) var(--s7);background:var(--evergreen);color:var(--sky)}
+.cover__top{display:flex;justify-content:space-between;font-size:13px;color:var(--on-dark)}
+.cover__mid{display:flex;flex-direction:column;justify-content:center;gap:var(--s5)}
+.cover__mark{width:120px;height:120px;color:var(--sky)}
+.cover__t{font-size:clamp(64px,9vw,148px);line-height:.95;font-weight:600;letter-spacing:-.04em}
+.cover__t span{color:var(--lake-tint)}
+.cover__bot{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);border-top:1px solid var(--line-dark);padding-top:var(--s3);font-size:13px;color:var(--on-dark)}
+
+.lg3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.tile{position:relative;aspect-ratio:4/3;border-radius:var(--r-card);display:grid;place-items:center}
+.tile svg{width:34%;aspect-ratio:1;height:auto}
+.tile figcaption{position:absolute;left:var(--s3);bottom:12px;font-size:12px;font-weight:500}
+.logos{display:flex;flex-wrap:wrap;gap:var(--s7);align-items:center;padding:var(--s6);background:var(--white);border-radius:var(--r-card)}
+.lockup{display:inline-flex;align-items:center;gap:14px;color:var(--evergreen)}
+.lockup svg{width:72px;height:72px}
+.lockup b{font-size:44px;font-weight:600;letter-spacing:-.025em}
+.lockup--stack{flex-direction:column;gap:10px}
+.lockup--stack b{font-size:28px}
+.clear{position:relative;display:inline-grid;place-items:center;padding:36px;background:repeating-linear-gradient(45deg,rgba(44,95,138,.16) 0 1px,transparent 1px 8px);border:1px dashed var(--lake);border-radius:4px}
+.clear>div{background:var(--sky)}
+.clear svg{display:block;width:72px;height:72px;color:var(--evergreen)}
+.clear i{position:absolute;left:6px;top:4px;font-style:normal;font-size:11px;color:var(--lake)}
+.sizes{display:flex;align-items:flex-end;gap:var(--s6);color:var(--evergreen)}
+.sizes figure{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--graphite)}
+.mis{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.mis figure{position:relative;aspect-ratio:1;border-radius:var(--r-card);background:var(--white);display:grid;place-items:center;overflow:hidden}
+.mis figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),var(--error) 50%,transparent calc(50% + 1px))}
+.mis svg{width:46%;height:46%}
+.mis figcaption{font-size:13px;margin-top:8px;color:var(--graphite)}
+
+.prim{display:grid;grid-template-columns:2fr 1.4fr 1fr;gap:var(--s3)}
+.sw{border-radius:var(--r-card);padding:var(--s4);min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
+.sw b{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.sw p{font-size:13px;line-height:1.5;margin-top:6px;max-width:22em}
+.sw dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:12px}
+.sw dt{opacity:.75}
+.sup{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.sup .sw{min-height:180px;padding:var(--s3)}
+.sup .sw b{font-size:16px}
+.ratio{display:flex;height:72px;border-radius:var(--r-card);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.ratio>div{display:flex;align-items:flex-end;padding:10px 12px;font-size:12px;font-weight:600}
+.cb{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.cb figure{border-radius:var(--r-card);background:var(--white);padding:var(--s3)}
+.cb .row{box-shadow:inset 0 0 0 1px var(--line);display:flex;height:56px;border-radius:6px;overflow:hidden;margin-top:10px}
+.cb .row>div{flex:1}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.why>div{border-top:3px solid var(--evergreen);padding-top:var(--s3)}
+.why>div:nth-child(2){border-color:var(--lake)}
+.why>div:nth-child(3){border-color:var(--evergreen-tint)}
+.why h4{font-size:16px;font-weight:600;margin-bottom:6px}
+.why p{font-size:14px;line-height:1.55;color:var(--graphite)}
+
+.face{border-radius:var(--r-card);background:var(--white);padding:var(--s5);display:grid;grid-template-columns:auto 1fr;gap:var(--s6);align-items:center}
+.face__aa{font-size:150px;line-height:.9;font-weight:600;letter-spacing:-.04em;color:var(--evergreen)}
+.face__w{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.face__w div{border-top:1px solid var(--line);padding-top:10px}
+.face__w b{display:block;font-size:28px}
+.face__w span{font-size:12px;color:var(--graphite)}
+.scale{border-top:1px solid var(--pencil)}
+.scale>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--s4);align-items:baseline;padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.scale dt b{display:block;font-size:14px;font-weight:600}
+.scale dt span{font-size:12px;color:var(--graphite);line-height:1.5;display:block;margin-top:2px}
+.scale dd{min-width:0;overflow-wrap:anywhere}
+.t-display{font-size:clamp(44px,5.6vw,80px);line-height:1.04;font-weight:600;letter-spacing:-.03em}
+.t-h1{font-size:clamp(36px,4vw,56px);line-height:1.08;font-weight:600;letter-spacing:-.025em}
+.t-h2{font-size:clamp(28px,2.8vw,40px);line-height:1.15;font-weight:600;letter-spacing:-.02em}
+.t-h3{font-size:clamp(20px,1.8vw,24px);line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.t-lead{font-size:20px;line-height:1.55}
+.t-body{font-size:17px;line-height:1.6}
+.t-small{font-size:14px;line-height:1.5}
+.t-label{font-size:12px;line-height:1.3;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.t-num{font-size:clamp(56px,6vw,96px);line-height:1;font-weight:500;letter-spacing:-.03em}
+
+.spc{border-top:1px solid var(--pencil)}
+.spc>div{display:grid;grid-template-columns:80px 80px 1fr 2fr;gap:var(--s3);align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.spc i{display:block;height:16px;background:var(--evergreen-tint);border-left:2px solid var(--evergreen)}
+.grid12{position:relative;aspect-ratio:2/1;border-radius:var(--r-card);background:var(--white);overflow:hidden}
+.grid12__cols{position:absolute;inset:0 7%;display:grid;grid-template-columns:repeat(12,1fr);gap:2.2%}
+.grid12__cols i{background:rgba(216,230,220,.6)}
+.grid12__blk{position:absolute;border-radius:4px}
+
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:var(--r-control);font:600 16px/1 var(--font);text-decoration:none;transition:background-color var(--d-fast) var(--ease)}
+.btn svg{width:18px;height:18px}
+.btn--primary{background:var(--evergreen);color:var(--sky)}
+.btn--primary:hover{opacity:.9}
+.btn--secondary{box-shadow:inset 0 0 0 1.5px var(--lake);color:var(--lake)}
+.btn--secondary:hover{background:var(--lake-tint)}
+.btn--onDark{background:var(--sky);color:var(--evergreen)}
+.btn--onDark:hover{background:var(--evergreen-tint)}
+.btn--text{padding:0;height:auto;color:var(--lake);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.els{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.el{border-radius:var(--r-card);background:var(--white);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s4);justify-content:space-between;min-height:200px}
+.el--dark{background:var(--evergreen)}
+.el--dark .cap,.el--dark h4{color:var(--on-dark)}
+.el__s{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.el h4{font-size:14px;font-weight:600;margin-bottom:4px}
+.src{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:4px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--graphite);color:var(--graphite);font-size:11px;font-weight:600;vertical-align:2px}
+.hl{background:linear-gradient(transparent 58%,var(--lake-tint) 58%);padding:0 2px}
+.card{border-radius:var(--r-card);background:var(--sky);overflow:hidden;width:100%}
+.card img{aspect-ratio:16/9;width:100%;object-fit:cover;object-position:50% 30%}
+.card div{padding:14px 16px 16px}
+.card b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+.rule-demo{width:100%}
+.rule-demo li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rule-demo li:first-child{border-top:1px solid var(--pencil)}
+.gone{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.gone>div{position:relative;border-radius:var(--r-card);background:var(--white);padding:var(--s3);min-height:160px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.gone .x{position:absolute;top:12px;right:14px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--error)}
+.gone .old{opacity:.5}
+
+.ph{display:grid;grid-template-columns:5fr 4fr;grid-template-rows:1fr 1fr;gap:var(--s3);height:620px}
+.ph figure{position:relative;border-radius:var(--r-card);overflow:hidden}
+.ph figure:first-child{grid-row:1/3}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(18,59,44,.82));color:var(--sky);font-size:13px}
+.over{position:relative;border-radius:var(--r-card);overflow:hidden;aspect-ratio:21/9}
+.over img{width:100%;height:100%;object-fit:cover}
+.over div{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,59,44,.88) 0%,rgba(18,59,44,.55) 45%,rgba(18,59,44,0) 75%);display:flex;flex-direction:column;justify-content:flex-end;padding:var(--s5);color:var(--sky)}
+.over b{font-size:clamp(26px,3vw,40px);line-height:1.12;font-weight:600;letter-spacing:-.02em;max-width:12em}
+
+.mo{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.mo button{text-align:left;border-radius:var(--r-card);background:var(--white);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s4)}
+.mo__t{position:relative;height:4px;border-radius:2px;background:var(--lake-tint)}
+.mo__t i{position:absolute;left:0;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--evergreen)}
+.mo button.go .mo__t i{left:calc(100% - 16px)}
+.mo b{font-size:15px}
+
+.code{border-radius:var(--r-card);background:var(--evergreen-deep);color:var(--on-dark);padding:var(--s4);font:400 14px/1.7 var(--font);overflow:auto;white-space:pre}
+.code b{color:var(--lake-tint);font-weight:400}
+.src-list li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.src-list li:first-child{border-top:1px solid var(--pencil)}
+
+
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:92vh}
+.split__half{display:flex;flex-direction:column;padding:var(--s6) var(--s7)}
+.split__head{display:flex;justify-content:space-between;font-size:12px;font-weight:500;padding-bottom:var(--s3);border-bottom:1px solid currentColor;opacity:.85}
+.split__t{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(48px,6.4vw,104px);line-height:.92;font-weight:700;letter-spacing:-.03em;text-transform:uppercase}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);max-width:760px}
+.tile2{aspect-ratio:1;border-radius:var(--r-card);display:flex;align-items:flex-end;justify-content:flex-end;padding:var(--s3);text-align:right}
+.tile2 span{font-size:clamp(20px,2.2vw,32px);line-height:1;font-weight:600;letter-spacing:-.02em;text-transform:uppercase}
+.tile2:nth-child(3){grid-column:2}
+.tile-notes{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin-top:var(--s5);border-top:1px solid var(--pencil);padding-top:var(--s3)}
+.tile-notes dt,.side-notes dt{font-size:13px;font-weight:600}
+.tile-notes dd{font-size:13px;line-height:1.5;color:var(--graphite);margin-top:4px}
+.side-notes{margin-top:var(--s4)}
+.side-notes div{margin-bottom:var(--s2)}
+.side-notes dd{font-size:13px;color:var(--graphite)}
+@media (max-width:1000px){.split{grid-template-columns:1fr}.split__half{min-height:60vh;padding:var(--s5) 22px}.tile-notes{grid-template-columns:1fr 1fr}}
+@media (max-width:1000px){
+  .nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .nav ol{display:grid;grid-template-columns:1fr 1fr}
+  .nav__meta{display:none}
+  .doc{margin-left:0}
+  .pg,.div,.cover{padding-left:22px;padding-right:22px}
+  .pg__body{grid-template-columns:1fr}
+  .pg__side,.pg__main{grid-column:1}
+  .pg__head{margin-bottom:var(--s5)}
+  .pg__head span:nth-child(2){display:none}
+  .pg__head span:nth-child(1){grid-column:1/10}
+  .lg3,.prim,.sup,.mis,.why,.els,.gone,.mo,.cb,.dd{grid-template-columns:1fr 1fr}
+  .face{grid-template-columns:1fr}
+  .face__aa{font-size:110px}
+  .spec>div,.scale>div{grid-template-columns:1fr;gap:6px}
+  .ph{grid-template-columns:1fr;grid-template-rows:none;height:auto}
+  .ph figure{aspect-ratio:4/3}
+  .ph figure:first-child{grid-row:auto}
+  .spc>div{grid-template-columns:48px 56px 1fr}
+  .spc>div span:last-child{display:none}
+  .cover__bot{grid-template-columns:1fr}
+  .over{aspect-ratio:4/3}
+  .logos{padding:var(--s4);gap:var(--s5)}
+}
+@media (max-width:600px){
+  .lg3,.prim,.sup,.mis,.why,.els,.gone,.mo,.cb,.dd{grid-template-columns:1fr}
+  .tblwrap{overflow-x:auto}
+  .tbl{font-size:12px}
+  .face__w b{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" id="sprite"></svg>
+
+<nav class="nav" aria-label="Contents">
+  <a class="nav__brand" href="#cover"><svg aria-hidden="true"><use href="#twiga-mark"/></svg>Twiga</a>
+  <ol>
+    <li><a href="#intro"><span>00</span>Introduction</a></li>
+    <li><a href="#foundations"><span>01</span>Foundations</a></li>
+    <li><a href="#logo"><span>02</span>Logo</a></li>
+    <li><a href="#colour"><span>03</span>Colour</a></li>
+    <li><a href="#type"><span>04</span>Typography</a></li>
+    <li><a href="#layout"><span>05</span>Layout</a></li>
+    <li><a href="#elements"><span>06</span>Elements</a></li>
+    <li><a href="#imagery"><span>07</span>Imagery</a></li>
+    <li><a href="#motion"><span>08</span>Motion</a></li>
+    <li><a href="#voice"><span>09</span>Voice</a></li>
+    <li><a href="#tokens"><span>10</span>Tokens</a></li>
+    <li><a href="#sources"><span>11</span>Sources</a></li>
+  </ol>
+  <p class="nav__meta">Version 1.0, December 2026<br>Scope: website, partner deck, documents.<br>Not yet covered: social media, partner lock-ups, print.</p>
+</nav>
+
+<main class="doc">
+
+<section class="cover" id="cover">
+  <div class="cover__top"><span>Twiga</span><span>Brand guidelines, version 1.0</span></div>
+  <div class="cover__mid">
+    <svg class="cover__mark" aria-hidden="true"><use href="#twiga-mark"/></svg>
+    <h1 class="cover__t">Brand<br>guidelines<span>.</span></h1>
+  </div>
+  <div class="cover__bot"><span>A teaching companion for Tanzania's secondary school teachers</span><span>Tanzania AI Community</span><span>December 2026</span></div>
+</section>
+
+<section class="pg" id="intro">
+  <div class="pg__head"><span>00 Introduction</span><span>How to use this guide</span><span>01</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">About this guide</h2><p class="pg__lead">The rules that make Twiga look and sound like one organisation, wherever it appears.</p></div>
+    <div class="pg__main">
+      <p class="p">Every rule here has three parts: a value you can copy, where it is used, and why. When a decision is not covered, choose the calmer and clearer option, then add the rule here so the next person does not have to decide again.</p>
+      <h3 class="h3">What it covers</h3>
+      <dl class="spec">
+        <div><dt>In scope</dt><dd>The website (English and Swahili), the partner deck, reports and documents.</dd></div>
+        <div><dt>Not yet</dt><dd>Social media templates, partner and sponsor lock-ups, printed material, merchandise.</dd></div>
+        <div><dt>Source of truth</dt><dd>This guide and the tokens in section 10. Code follows the guide; the guide does not follow the code.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="div" id="foundations">
+  <span class="div__n">01</span>
+  <div><h2 class="div__t">Foundations</h2><p class="div__p">Who we are, who we serve and how we want people to feel when they meet us.</p></div>
+  <div class="div__foot"><span>Twiga brand guidelines</span><span>02</span></div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>01 Foundations</span><span>Purpose and personality</span><span>03</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Why Twiga exists</h2><p class="pg__lead">Every teacher deserves a companion.</p></div>
+    <div class="pg__main">
+      <dl class="spec">
+        <div><dt>What we are</dt><dd>A teaching companion on WhatsApp for Tanzania's secondary school teachers. Free, grounded in TIE textbooks, in English and Swahili.</dd></div>
+        <div><dt>Who we serve</dt><dd>Teachers first. Then the people who support them: schools, partners, funders and government.</dd></div>
+        <div><dt>The feeling</dt><dd>Calm and informed. A teacher should leave every screen with less to worry about and one clear next step.</dd></div>
+      </dl>
+      <h3 class="h3">Personality</h3>
+      <div class="why">
+        <div><h4>Calm</h4><p>Unhurried, spacious, quiet colour. We lower the temperature of a busy day.</p></div>
+        <div><h4>Informative</h4><p>Clear structure, plain words, real sources. Every element helps someone understand.</p></div>
+        <div><h4>Warm</h4><p>Human and local. Real teachers, real classrooms, natural light. Warmth comes from people, not colour.</p></div>
+      </div>
+      <div class="dd">
+        <div><h4>We are</h4><ul><li>Steady and reassuring</li><li>Specific and evidence-based</li><li>Respectful of teachers as professionals</li><li>Equally at home in Swahili and English</li></ul></div>
+        <div class="no"><h4>We are not</h4><ul><li>Loud, flashy or urgent</li><li>Futuristic or robotic</li><li>Decorative for its own sake</li><li>Vague about what we can and cannot do</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="div" id="logo">
+  <span class="div__n">02</span>
+  <div><h2 class="div__t">Logo</h2><p class="div__p">The giraffe mark and the Twiga wordmark: how to place, size and colour them.</p></div>
+  <div class="div__foot"><span>Twiga brand guidelines</span><span>04</span></div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>02 Logo</span><span>Versions</span><span>05</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Mark and lock-ups</h2><p class="pg__lead">The giraffe is one solid shape, always in a single colour.</p></div>
+    <div class="pg__main">
+      <div class="logos">
+        <svg aria-hidden="true" style="width:120px;height:120px;color:var(--evergreen)"><use href="#twiga-mark"/></svg>
+        <div class="lockup"><svg aria-hidden="true"><use href="#twiga-mark"/></svg><b>Twiga</b></div>
+        <div class="lockup lockup--stack"><svg aria-hidden="true"><use href="#twiga-mark"/></svg><b>Twiga</b></div>
+      </div>
+      <dl class="spec" style="margin-top:var(--s5)">
+        <div><dt>Mark</dt><dd>The giraffe alone. Default in our own spaces: site header, footer, favicon, slide corner, WhatsApp profile.</dd></div>
+        <div><dt>Horizontal lock-up</dt><dd>Mark and wordmark side by side. Wordmark in Lexend SemiBold, cap height about half the mark's height.<small>Use where people may not know us yet: document covers, partner pages, the deck title.</small></dd></div>
+        <div><dt>Stacked lock-up</dt><dd>Wordmark centred under the mark, for square spaces and narrow columns.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>02 Logo</span><span>Colour, clear space and size</span><span>06</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Colour, space and size</h2><p class="pg__lead">Evergreen on light grounds, white on dark grounds. One colour at a time.</p></div>
+    <div class="pg__main">
+      <div class="lg3">
+        <figure class="tile" style="background:var(--sky);box-shadow:inset 0 0 0 1px var(--line);color:var(--evergreen)"><svg aria-hidden="true"><use href="#twiga-mark"/></svg><figcaption>Evergreen on sky, default</figcaption></figure>
+        <figure class="tile" style="background:var(--evergreen);color:var(--sky)"><svg aria-hidden="true"><use href="#twiga-mark"/></svg><figcaption>White on evergreen</figcaption></figure>
+        <figure class="tile" style="background:var(--white);box-shadow:inset 0 0 0 1px var(--line);color:var(--pencil)"><svg aria-hidden="true"><use href="#twiga-mark"/></svg><figcaption>Pencil, one-colour use</figcaption></figure>
+      </div>
+      <h3 class="h3">Clear space</h3>
+      <p class="p">Leave half the mark's width free on every side. Nothing enters it: text, edges, photo detail or other logos.</p>
+      <div style="margin-top:var(--s4)"><div class="clear"><i>½ width</i><div><svg aria-hidden="true"><use href="#twiga-mark"/></svg></div></div></div>
+      <h3 class="h3">Minimum size</h3>
+      <div class="sizes">
+        <figure><svg width="24" height="24" aria-hidden="true"><use href="#twiga-mark"/></svg>24px minimum</figure>
+        <figure><svg width="40" height="40" aria-hidden="true"><use href="#twiga-mark"/></svg>40px header</figure>
+        <figure><svg width="72" height="72" aria-hidden="true"><use href="#twiga-mark"/></svg>72px cover</figure>
+      </div>
+      <p class="cap" style="margin-top:var(--s3)">Print minimum: 8mm wide. Smaller than this, the neck and legs fill in.</p>
+</div>
+  </div>
+</section>
+
+<section class="split" id="colour">
+  <div class="split__half" style="background:var(--evergreen);color:var(--white)">
+    <div class="split__head"><span>03 Colour</span><span>07</span></div>
+    <p class="split__t">Rooted<br>like the<br>forest</p>
+  </div>
+  <div class="split__half" style="background:var(--sky);color:var(--evergreen)">
+    <div class="split__head" style="visibility:hidden"><span>.</span></div>
+    <p class="split__t">Open<br>like the<br>sky</p>
+  </div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>03 Colour</span><span>Brand palette</span><span>08</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Brand colours</h2><p class="pg__lead">Our colours are few on purpose. A narrow palette builds a strong association with evergreen and keeps every view quiet.</p><dl class="side-notes"><div><dt>Evergreen</dt><dd>Rooted, steady, the land.</dd></div><div><dt>Pencil black</dt><dd>Ink on paper; softer than pure black.</dd></div><div><dt>Sky white</dt><dd>Room to think, without glare.</dd></div><div><dt>Lake blue</dt><dd>Clear water; the colour of information.</dd></div></dl></div>
+    <div class="pg__main">
+      <div class="tiles">
+        <div class="tile2" style="background:var(--evergreen);color:var(--sky)"><span>Evergreen</span></div>
+        <div class="tile2" style="background:var(--lake);color:var(--sky)"><span>Lake<br>blue</span></div>
+        <div class="tile2" style="background:var(--sky);color:var(--evergreen);box-shadow:inset 0 0 0 1.5px var(--evergreen)"><span>Sky<br>white</span></div>
+        <div class="tile2" style="background:var(--pencil);color:var(--sky)"><span>Pencil<br>black</span></div>
+      </div>
+      <dl class="tile-notes">
+        <div><dt>Evergreen</dt><dd>#123B2C · RGB 18 59 44<br>Primary. Logo, buttons, headings, dark sections.</dd></div>
+        <div><dt>Pencil black</dt><dd>#2B2D2F · RGB 43 45 47<br>All text and icons.</dd></div>
+        <div><dt>Sky white</dt><dd>#F4F8FB · RGB 244 248 251<br>Base. Page grounds and open space.</dd></div>
+        <div><dt>Lake blue</dt><dd>#24527A · RGB 36 82 122<br>Secondary. Links, information, data.</dd></div>
+      </dl>
+      <h3 class="h3">Proportion</h3>
+      <p class="p">Calm comes from proportion. Sky white fills most of a view, evergreen gives it structure, lake blue appears only where there is something to follow or learn.</p>
+      <div class="ratio" style="margin-top:var(--s3)">
+        <div style="flex:65;background:var(--sky)">Sky 65%</div>
+        <div style="flex:25;background:var(--evergreen);color:var(--white)">Evergreen 25%</div>
+        <div style="flex:7;background:var(--lake);color:var(--white)">Lake</div>
+        <div style="flex:3;background:var(--pencil)"></div>
+      </div>
+      <p class="cap" style="margin-top:8px">Pencil black is text, so its share is the words on the page.</p>
+    </div>
+  </div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>03 Colour</span><span>Strengths</span><span>09</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Strengths, not new colours</h2><p class="pg__lead">We have four colours and nothing else. When something needs to be quieter, we use one of the four at a set strength.</p></div>
+    <div class="pg__main">
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr><th>Use</th><th>Made from</th><th>Strength</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Secondary text, captions</td><td>Pencil black on sky</td><td>85%</td><td><span class="chip" style="background:var(--graphite);width:48px"></span></td></tr>
+          <tr><td>Secondary text on dark</td><td>Sky white on evergreen</td><td>85%</td><td><span class="chip" style="background:var(--on-dark);width:48px"></span></td></tr>
+          <tr><td>Quiet panels, hover, cards</td><td>Evergreen on sky</td><td>4 to 10%</td><td><span class="chip" style="background:var(--evergreen-tint);width:48px"></span></td></tr>
+          <tr><td>Information panels, highlights</td><td>Lake blue on sky</td><td>12%</td><td><span class="chip" style="background:var(--lake-tint);width:48px"></span></td></tr>
+          <tr><td>Decorative dividers</td><td>Pencil black</td><td>14%</td><td><span class="chip" style="background:var(--line);width:48px"></span></td></tr>
+          <tr><td>Borders that matter: inputs, cards, chips</td><td>Pencil black</td><td>55%</td><td><span class="chip" style="background:color-mix(in srgb,var(--pencil) 55%,var(--sky));width:48px"></span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="cap" style="margin-top:var(--s3)">No pure white, no extra greys, no warning colours. Errors are written in pencil with an icon and a clear sentence.</p>
+    </div>
+  </div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>03 Colour</span><span>Why these colours</span><span>10</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">The reasoning</h2><p class="pg__lead">What colour research says and how it shaped each choice. Sources in section 11.</p></div>
+    <div class="pg__main">
+      <div class="why">
+        <div><h4>Evergreen: calm and grounded</h4><p>In controlled studies, green and blue produce the lowest arousal and rank among the most pleasant hues; saturation is what raises arousal. A deep, moderately saturated green stays at the calm end. On Tanzania's flag, green stands for the land and its growth.</p></div>
+        <div><h4>Lake blue: clear and trusted</h4><p>Blue sits with green at the calm end and is widely read as the colour of information: links, notes, facts. It is Tanzania's lakes and coast, the blue in the flag. Kept muted, it informs without shouting.</p></div>
+        <div><h4>Sky white and pencil: open and legible</h4><p>Brightness is the strongest driver of pleasantness and lowers arousal. A white with a hint of blue keeps pages bright without the glare of pure white on phones, and sits naturally beside green. Pencil black is softer than pure black and reads like ink on paper.</p></div>
+      </div>
+      <h3 class="h3">Built for everyone</h3>
+      <p class="p">Red-green colour blindness affects about 1 in 12 men. Blue is unaffected by it, so evergreen and lake blue stay distinct even though they are similarly dark. Evergreen and pencil are almost equally dark (1.1:1), so they never carry different meanings side by side: pencil is always text, evergreen is always surface or brand. A status always has a word or an icon, never colour alone.</p>
+      <div class="cb" style="margin-top:var(--s3)">
+        <figure><span class="lbl">Typical vision</span><div class="row"><div style="background:#123B2C"></div><div style="background:#24527A"></div><div style="background:#2B2D2F"></div><div style="background:#F4F8FB"></div></div></figure>
+        <figure><span class="lbl">Simulated deuteranopia</span><div class="row"><div style="background:#34322D"></div><div style="background:#344B79"></div><div style="background:#2C2D2F"></div><div style="background:#F6F7FB"></div></div></figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>03 Colour</span><span>Contrast and usage</span><span>11</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Contrast</h2><p class="pg__lead">Measured two ways. WCAG 2.2 ratio: 4.5:1 is AA, 7:1 is AAA. APCA (Lc), the perceptual method drafted for WCAG 3: 75 or more for body text, 90 preferred. Running text is AAA everywhere.</p></div>
+    <div class="pg__main">
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr><th>Text</th><th>Ground</th><th>Ratio</th><th>WCAG</th><th>APCA Lc</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>12.9:1</td><td class="lvl">AAA</td><td>96</td><td><span class="pass">Any text</span></td></tr>
+<tr><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>11.7:1</td><td class="lvl">AAA</td><td>94</td><td><span class="pass">Any text, headings</span></td></tr>
+<tr><td><span class="chip" style="background:#494B4E"></span>Pencil 85%</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>8.2:1</td><td class="lvl">AAA</td><td>85</td><td><span class="pass">Secondary text</span></td></tr>
+<tr><td><span class="chip" style="background:#24527A"></span>Lake</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>7.7:1</td><td class="lvl">AAA</td><td>84</td><td><span class="pass">Links, sources, data labels</span></td></tr>
+<tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#DBE4EC"></span>Lake 12%</td><td>10.7:1</td><td class="lvl">AAA</td><td>84</td><td><span class="pass">Text in info panels</span></td></tr>
+<tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#DDE5E6"></span>Evergreen 10%</td><td>10.8:1</td><td class="lvl">AAA</td><td>84</td><td><span class="pass">Text in quiet panels</span></td></tr>
+<tr><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>11.7:1</td><td class="lvl">AAA</td><td>97</td><td><span class="pass">Any text, buttons</span></td></tr>
+<tr><td><span class="chip" style="background:#D2DCDC"></span>Sky 85%</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>8.9:1</td><td class="lvl">AAA</td><td>78</td><td><span class="pass">Secondary text on dark</span></td></tr>
+<tr><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td><span class="chip" style="background:#24527A"></span>Lake</td><td>7.7:1</td><td class="lvl">AAA</td><td>88</td><td><span class="pass">Text on lake fills</span></td></tr>
+<tr><td><span class="chip" style="background:#24527A"></span>Lake</td><td><span class="chip" style="background:#DBE4EC"></span>Lake 12%</td><td>6.4:1</td><td class="lvl">AA</td><td>71</td><td><span class="pass">Bold or 18px+ only</span></td></tr>
+<tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>1.1:1</td><td class="lvl">Fail</td><td>8</td><td><span class="fail">Never</span></td></tr>
+<tr><td><span class="chip" style="background:#24527A"></span>Lake</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>1.5:1</td><td class="lvl">Fail</td><td>8</td><td><span class="fail">Never: use sky on dark</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="dd">
+        <div><h4>Do</h4><ul><li>Use evergreen for structure: headings, primary buttons, dark sections</li><li>Use lake blue for links, sources, information and data</li><li>Use sky white (100% or 85%) for text on evergreen</li><li>Put full-strength pencil on every tinted panel</li><li>Pair every status with a word or icon</li></ul></div>
+        <div class="no"><h4>Do not</h4><ul><li>Set pencil or lake text on evergreen</li><li>Use lighter secondary text than pencil 85%</li><li>Use a tint alone to mark a boundary: add a pencil 55% line</li><li>Use lake blue for primary buttons or large fills</li><li>Add hues outside the palette (orange, yellow, purple)</li><li>Invent a new shade: use a strength of the four</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="pg__head"><span>03 Colour</span><span>Accessibility and visibility</span><span>12</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Accessibility and visibility</h2><p class="pg__lead">The palette is chosen so every reader can use it: on a cheap phone in sunlight, with low vision, or with colour blindness.</p></div>
+    <div class="pg__main">
+      <dl class="spec">
+        <div><dt>Text contrast</dt><dd>All running text meets WCAG AAA (7:1 or more) and APCA Lc 75 or more. The one AA pairing, lake on lake 12%, is kept for bold or large text only.</dd></div>
+        <div><dt>Sunlight and glare</dt><dd>Teachers read outdoors and on dim, low-cost screens. High-contrast dark-on-light text survives screen glare; sky white avoids the harsh glare of pure white indoors.</dd></div>
+        <div><dt>Colour blindness</dt><dd>Evergreen and lake blue stay distinct for red-green colour blindness because blue is unaffected. We still never use colour alone: links are underlined, statuses have words or icons.</dd></div>
+        <div><dt>Similar darks</dt><dd>Evergreen and pencil black are almost equally dark (1.1:1). They are never placed side by side to mean different things, never used as text on each other, and never adjacent in charts.</dd></div>
+        <div><dt>Controls</dt><dd>Buttons and focus rings need 3:1 against their surroundings: evergreen on sky is 11.7:1, lake on sky 7.7:1, and borders that mark a control use pencil 55% (3.3:1). Focus is a 2px evergreen outline, offset 3px. Touch targets are at least 44 by 44px.</dd></div>
+        <div><dt>Quiet tints</dt><dd>Evergreen 10% and lake 12% panels are only 1.2:1 against sky, so on a dim screen they can vanish. They group content but never carry meaning alone: when a panel edge matters, it gets a pencil 55% border, and its text is full-strength pencil.</dd></div>
+        <div><dt>Type</dt><dd>Lexend was designed for reading ease. Body text is at least 16px, line height 1.6, lines 45 to 75 characters, left-aligned, no paragraphs in capitals.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="div" id="type">
+  <span class="div__n">04</span>
+  <div><h2 class="div__t">Typography</h2><p class="div__p">Our typeface is Lexend. One family, three weights, nine styles, used for everything: website, deck, documents and this guide. Hierarchy comes from size and weight, never from a second font.</p></div>
+  <div class="div__foot"><span>Twiga brand guidelines</span><span>12</span></div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>04 Typography</span><span>Typeface</span><span>13</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><span class="lbl">Our typeface</span><h2 class="pg__t" style="font-size:48px;line-height:1.05;margin-top:8px">Lexend</h2><p class="pg__lead">A calm, rounded sans designed to make reading easier: wide letters, open shapes and generous spacing reduce visual crowding. Professional in structure, friendly in its curves. Free under the SIL Open Font License, and it covers every Swahili character.</p></div>
+    <div class="pg__main">
+      <div class="face">
+        <div class="face__aa">Aa</div>
+        <div>
+          <p style="font-size:22px;line-height:1.4;font-weight:500;margin-bottom:var(--s4);overflow-wrap:anywhere">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 · Kila mwalimu anastahili msaidizi</p>
+          <div class="face__w">
+            <div><b style="font-weight:400">Regular</b><span>400, body text</span></div>
+            <div><b style="font-weight:500">Medium</b><span>500, lead, figures</span></div>
+            <div><b style="font-weight:600">SemiBold</b><span>600, headings, buttons</span></div>
+          </div>
+        </div>
+      </div>
+      <dl class="spec" style="margin-top:var(--s5)">
+        <div><dt>Typeface</dt><dd>Lexend, by Bonnie Shaver-Troup and Thomas Jockin. Weights 400 Regular, 500 Medium, 600 SemiBold. File: shared/fonts/lexend.woff2 (variable). Download for documents: fonts.google.com/specimen/Lexend.</dd></div>
+        <div><dt>Fallback</dt><dd>system-ui, -apple-system, Segoe UI, sans-serif. In documents and slides without Lexend installed, use Arial.</dd></div>
+        <div><dt>Not used</dt><dd>Serif accents, italic display type, weights above 600, any second family.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>04 Typography</span><span>Type scale</span><span>14</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Type scale</h2><p class="pg__lead">Nine styles cover everything. Sizes scale smoothly from phone to desktop. Never add a size between two steps.</p></div>
+    <div class="pg__main">
+      <dl class="scale">
+        <div><dt><b>Display</b><span>44 to 80px, 600, line 1.04, tracking −3%. Hero and cover, once per page.</span></dt><dd class="t-display">Every teacher deserves a companion</dd></div>
+        <div><dt><b>Heading 1</b><span>36 to 56px, 600, line 1.08, −2.5%. Section titles.</span></dt><dd class="t-h1">Further from town, the gaps grow</dd></div>
+        <div><dt><b>Heading 2</b><span>28 to 40px, 600, line 1.15, −2%. Sub-sections, statements.</span></dt><dd class="t-h2">Up to 7 students per book</dd></div>
+        <div><dt><b>Heading 3</b><span>20 to 24px, 600, line 1.3, −1%. Cards, list titles.</span></dt><dd class="t-h3">Teachers, in their own words</dd></div>
+        <div><dt><b>Figure</b><span>56 to 96px, 500, line 1.0, −3%, tabular. Key numbers.</span></dt><dd class="t-num" style="color:var(--evergreen)">128,696</dd></div>
+        <div><dt><b>Lead</b><span>20px, 400, line 1.55. Opening paragraph.</span></dt><dd class="t-lead">Twiga is a teaching companion for Tanzania's secondary school teachers, on WhatsApp.</dd></div>
+        <div><dt><b>Body</b><span>17px (16 on phones), 400, line 1.6. All running text.</span></dt><dd class="t-body">Twiga draws on the TIE textbooks and shows the sources it used, so a teacher can check an answer before taking it.</dd></div>
+        <div><dt><b>Small</b><span>14px, 400, line 1.5, graphite. Captions, notes, sources.</span></dt><dd class="t-small" style="color:var(--graphite)">Source: World Bank, 2023.</dd></div>
+        <div><dt><b>Label</b><span>12px, 600, uppercase, +6%. Eyebrows, table heads.</span></dt><dd class="t-label" style="color:var(--graphite)">03 What Twiga is</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>04 Typography</span><span>Setting text</span><span>15</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Setting text</h2><p class="pg__lead">Small rules that keep every page consistent.</p></div>
+    <div class="pg__main">
+      <dl class="spec">
+        <div><dt>Emphasis</dt><dd>Use SemiBold, or a lake-tint highlight behind the words: <span class="hl">a highlighted phrase</span>. One emphasis per heading. No coloured words in headlines.</dd></div>
+        <div><dt>Case</dt><dd>Sentence case for headings and buttons. Uppercase only for labels of five words or fewer.</dd></div>
+        <div><dt>Alignment</dt><dd>Left. Centre only a single short line, such as a closing statement.</dd></div>
+        <div><dt>Line length</dt><dd>45 to 75 characters for body text, about 34em.</dd></div>
+        <div><dt>Numbers</dt><dd>Tabular figures in tables, counters and statistics. Thousands with commas: 128,696.</dd></div>
+        <div><dt>Two languages</dt><dd>Swahili and English share every style. Allow about 20% more length for Swahili; never shrink it to fit.</dd></div>
+      </dl>
+      <div class="dd">
+        <div><h4>Do</h4><ul><li>Build hierarchy with size and weight</li><li>Keep headings short and specific</li><li>Use graphite for secondary information</li></ul></div>
+        <div class="no"><h4>Do not</h4><ul><li>Add a second typeface</li><li>Use italics or underlines for emphasis</li><li>Set paragraphs in uppercase or below 14px</li><li>Colour body text green or blue (links excepted)</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="div" id="layout">
+  <span class="div__n">05</span>
+  <div><h2 class="div__t">Layout</h2><p class="div__p">An 8px spacing system and a 12-column grid. Space is how we stay calm.</p></div>
+  <div class="div__foot"><span>Twiga brand guidelines</span><span>16</span></div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>05 Layout</span><span>Spacing and grid</span><span>17</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Spacing and grid</h2><p class="pg__lead">Every distance is a step on this scale. Larger steps separate ideas; smaller steps group related things.</p></div>
+    <div class="pg__main">
+      <div class="spc">
+        <div><b>s1</b><span>4px</span><i style="width:4px"></i><span class="cap">Icon to label</span></div>
+        <div><b>s2</b><span>8px</span><i style="width:8px"></i><span class="cap">Inside small elements</span></div>
+        <div><b>s3</b><span>16px</span><i style="width:16px"></i><span class="cap">Related lines, card padding on phones</span></div>
+        <div><b>s4</b><span>24px</span><i style="width:24px"></i><span class="cap">Grid gutter, card padding</span></div>
+        <div><b>s5</b><span>32px</span><i style="width:32px"></i><span class="cap">Heading to content</span></div>
+        <div><b>s6</b><span>48px</span><i style="width:48px"></i><span class="cap">Between groups</span></div>
+        <div><b>s7</b><span>64px</span><i style="width:64px"></i><span class="cap">Page margin on desktop</span></div>
+        <div><b>s8</b><span>96px</span><i style="width:96px"></i><span class="cap">Between sections on phones</span></div>
+        <div><b>s9</b><span>128px</span><i style="width:128px"></i><span class="cap">Between sections on desktop</span></div>
+      </div>
+      <h3 class="h3">Grid</h3>
+      <div class="grid12">
+        <div class="grid12__cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="grid12__blk" style="left:7%;width:20.5%;top:14%;height:20%;background:var(--evergreen)"></div>
+        <div class="grid12__blk" style="left:36.5%;width:56.5%;top:14%;height:72%;background:var(--evergreen-tint)"></div>
+        <div class="grid12__blk" style="left:7%;width:20.5%;top:40%;height:5%;background:var(--graphite);opacity:.45"></div>
+        <div class="grid12__blk" style="left:7%;width:15%;top:49%;height:5%;background:var(--graphite);opacity:.45"></div>
+      </div>
+      <dl class="spec" style="margin-top:var(--s4)">
+        <div><dt>Columns</dt><dd>12 on desktop, 6 on tablet, 4 on phone. Gutter 24px (16px on phone).</dd></div>
+        <div><dt>Margins</dt><dd>64px on desktop, 40px on tablet, 22px on phone.</dd></div>
+        <div><dt>Max width</dt><dd>1320px for layouts, 34em for reading columns.</dd></div>
+        <div><dt>Breakpoints</dt><dd>600px, 1000px and 1440px.</dd></div>
+        <div><dt>Common splits</dt><dd>3 + 9 (label and content), 6 + 6 (image and text), 4 + 4 + 4 (three facts).</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="div" id="elements">
+  <span class="div__n">06</span>
+  <div><h2 class="div__t">Elements</h2><p class="div__p">Buttons, links, cards, lines and sources: the parts every page is built from.</p></div>
+  <div class="div__foot"><span>Twiga brand guidelines</span><span>18</span></div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>06 Elements</span><span>Shape and controls</span><span>19</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Shape and controls</h2><p class="pg__lead">Gently rounded corners and no shadows. Controls 6px, cards and images 10px.</p></div>
+    <div class="pg__main">
+      <div class="els">
+        <div class="el"><div class="el__s"><a class="btn btn--primary" href="#elements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Send Hi on WhatsApp</a></div><div><h4>Primary button</h4><p class="cap">Evergreen with a white label, 48px tall, sentence case. One per view.</p></div></div>
+        <div class="el"><div class="el__s"><a class="btn btn--secondary" href="#elements">Watch the film</a><a class="btn btn--text" href="#elements">Read the FAQ</a></div><div><h4>Secondary and text buttons</h4><p class="cap">Lake blue outline for a second action, underlined lake-blue text for a third.</p></div></div>
+        <div class="el el--dark"><div class="el__s"><a class="btn btn--onDark" href="#elements">Send Hi on WhatsApp</a></div><div><h4>On dark grounds</h4><p class="cap">Sky white button with an evergreen label.</p></div></div>
+        <div class="el"><div class="el__s"><p class="t-body" style="font-size:16px">Up to 7 students per book.<span class="src" title="Source: World Bank, 2023">i</span></p></div><div><h4>Source marker</h4><p class="cap">Every fact has one; tap or hover shows the source. 18px graphite outline circle.</p></div></div>
+        <div class="el"><div class="card"><img src="../shared/media/pn-during.jpg" alt="A teacher at a chalkboard"><div><b>Before the lesson</b><span class="cap">Prepare a topic from the textbook.</span></div></div><div><h4>Card</h4><p class="cap">10px radius, white on sky (or sky on white), no border, no shadow.</p></div></div>
+        <div class="el"><ul class="rule-demo"><li><span>Is it free?</span><span>+</span></li><li><span>Does it work offline?</span><span>+</span></li><li><span>Is it always right?</span><span>+</span></li></ul><div><h4>Lines</h4><p class="cap">1px, pencil at 14%, between list items. A 1px pencil line opens a table or list.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="div" id="imagery">
+  <span class="div__n">07</span>
+  <div><h2 class="div__t">Imagery</h2><p class="div__p">Real teachers, real classrooms, natural light.</p></div>
+  <div class="div__foot"><span>Twiga brand guidelines</span><span>21</span></div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>07 Imagery</span><span>Photography and video</span><span>22</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Photography and video</h2><p class="pg__lead">We show the work of teaching as it is. Images inform first; they are never decoration.</p></div>
+    <div class="pg__main">
+      <div class="ph">
+        <figure><img src="../shared/media/pn-during.jpg" alt="A teacher explaining a topic at the chalkboard"><figcaption>The teacher at work: close, natural light, unposed</figcaption></figure>
+        <figure><img src="../shared/media/st-books.jpg" alt="Hands writing in an exercise book"><figcaption>Detail that tells the story: books, chalk, hands</figcaption></figure>
+        <figure><img src="../shared/media/h-chat-1600.jpg" alt="A teacher using Twiga on a phone"><figcaption>Twiga in use, on a real phone</figcaption></figure>
+      </div>
+      <dl class="spec" style="margin-top:var(--s5)">
+        <div><dt>Subject</dt><dd>Tanzanian teachers preparing, teaching and marking. Students only from behind or with recorded consent.</dd></div>
+        <div><dt>Light and colour</dt><dd>Natural light, true colour. No filters, duotones or heavy grading.</dd></div>
+        <div><dt>Crops</dt><dd>16:9 wide, 4:5 beside text, 1:1 for cards. 10px corners.</dd></div>
+        <div><dt>Captions</dt><dd>Small text below the image, or over an evergreen-deep gradient at its foot. No tags, rings or arrows drawn on photos.</dd></div>
+        <div><dt>Text over images</dt><dd>Only over an evergreen-deep gradient (up to 88%), only on the calm side of the frame.</dd></div>
+        <div><dt>Video</dt><dd>Silent loops at 24fps, a 1280px file plus an 854px phone file, fast start. Captions for any speech.</dd></div>
+      </dl>
+      <div class="over" style="margin-top:var(--s5)"><img src="../shared/media/hero-teach-poster.jpg" alt="A teacher leading a discussion in a classroom"><div><span class="t-label" style="color:var(--on-dark);margin-bottom:10px">Example</span><b>Every teacher deserves a companion</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="div" id="motion">
+  <span class="div__n">08</span>
+  <div><h2 class="div__t">Motion</h2><p class="div__p">Motion that settles. Things arrive once, then stay still.</p></div>
+  <div class="div__foot"><span>Twiga brand guidelines</span><span>23</span></div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>08 Motion</span><span>Timing and behaviour</span><span>24</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Timing and behaviour</h2><p class="pg__lead">One easing curve and three durations.</p></div>
+    <div class="pg__main">
+      <div class="mo">
+        <button type="button" data-d=".2s"><div class="mo__t"><i></i></div><div><b>Fast, 200ms</b><p class="cap">Hover, focus, press</p></div></button>
+        <button type="button" data-d=".4s"><div class="mo__t"><i></i></div><div><b>Base, 400ms</b><p class="cap">Menus, panels, tabs</p></div></button>
+        <button type="button" data-d=".7s"><div class="mo__t"><i></i></div><div><b>Slow, 700ms</b><p class="cap">Content arriving, section tone</p></div></button>
+      </div>
+      <p class="cap" style="margin-top:10px">Select a card to play its timing.</p>
+      <dl class="spec" style="margin-top:var(--s5)">
+        <div><dt>Easing</dt><dd>cubic-bezier(.22, 1, .36, 1): a quick start and a long, soft landing.</dd></div>
+        <div><dt>Arrival</dt><dd>Fade in and rise 24px, once, as content enters the screen. Headlines fade in place.</dd></div>
+        <div><dt>Allowed</dt><dd>The hero frame opening onto the classroom, content arriving, hover and press feedback.</dd></div>
+        <div><dt>Never</dt><dd>Scroll-jacking, parallax, looping decoration, anything that moves while someone reads.</dd></div>
+        <div><dt>Reduced motion</dt><dd>When the device asks for reduced motion, everything appears in place without animation.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="div" id="voice">
+  <span class="div__n">09</span>
+  <div><h2 class="div__t">Voice</h2><p class="div__p">Speak the way a trusted colleague would: plainly, specifically and kindly.</p></div>
+  <div class="div__foot"><span>Twiga brand guidelines</span><span>25</span></div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>09 Voice</span><span>Writing</span><span>26</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">How we write</h2><p class="pg__lead">Informative before persuasive.</p></div>
+    <div class="pg__main">
+      <dl class="spec">
+        <div><dt>Plain</dt><dd>Short sentences, common words. "Walk into every lesson ready", not "AI-powered lesson planning".</dd></div>
+        <div><dt>Specific</dt><dd>Name the subject, the form, the book. Real examples over adjectives.</dd></div>
+        <div><dt>Honest</dt><dd>Every number has a source we have read. We say what Twiga cannot do.</dd></div>
+        <div><dt>Respectful</dt><dd>Teachers are professionals. Twiga is a companion, never a replacement.</dd></div>
+        <div><dt>Bilingual</dt><dd>Everything exists in English and Swahili. Swahili is written for Swahili readers, not translated word for word.</dd></div>
+        <div><dt>Name</dt><dd>Twiga. Not TWIGA, not "the Twiga app", not "the bot".</dd></div>
+        <div><dt>Testimonials</dt><dd>Subject and school type only. No names or towns without consent.</dd></div>
+        <div><dt>Punctuation</dt><dd>No exclamation marks. Curly quotes and apostrophes.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="div" id="tokens">
+  <span class="div__n">10</span>
+  <div><h2 class="div__t">Tokens</h2><p class="div__p">The same values, ready for code. Copy them as they are.</p></div>
+  <div class="div__foot"><span>Twiga brand guidelines</span><span>27</span></div>
+</section>
+<section class="pg">
+  <div class="pg__head"><span>10 Tokens</span><span>CSS variables</span><span>28</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Design tokens</h2><p class="pg__lead">Every colour, size, space and timing in this guide, as CSS variables for the website and the deck.</p></div>
+    <div class="pg__main">
+<div class="code">:root{
+  <b>/* colour: the only four */</b>
+  --evergreen:#123B2C;  --pencil:#2B2D2F;  --sky:#F4F8FB;  --lake:#24527A;
+  <b>/* strengths of the four */</b>
+  --pencil-85:color-mix(in srgb,var(--pencil) 85%,var(--sky));
+  --sky-85:color-mix(in srgb,var(--sky) 85%,var(--evergreen));
+  --evergreen-10:color-mix(in srgb,var(--evergreen) 10%,var(--sky));
+  --lake-12:color-mix(in srgb,var(--lake) 12%,var(--sky));
+  --line:color-mix(in srgb,var(--pencil) 14%,transparent);
+  --line-strong:color-mix(in srgb,var(--pencil) 55%,transparent);
+  <b>/* type */</b>
+  --font:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --t-display:600 clamp(48px,6vw,88px)/1 var(--font);
+  --t-h1:600 clamp(36px,4vw,56px)/1.08 var(--font);
+  --t-h2:600 clamp(28px,2.8vw,40px)/1.15 var(--font);
+  --t-h3:600 clamp(20px,1.8vw,24px)/1.3 var(--font);
+  --t-figure:500 clamp(56px,6vw,96px)/1 var(--font);
+  --t-lead:400 20px/1.55 var(--font);
+  --t-body:400 17px/1.6 var(--font);
+  --t-small:400 14px/1.5 var(--font);
+  --t-label:600 12px/1.3 var(--font);
+  <b>/* space: 8px base */</b>
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px;
+  --s6:48px; --s7:64px; --s8:96px; --s9:128px;
+  <b>/* shape */</b>
+  --r-control:6px; --r-card:10px;
+  <b>/* motion */</b>
+  --ease:cubic-bezier(.22,1,.36,1); --d-fast:.2s; --d-base:.4s; --d-slow:.7s;
+}</div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" id="sources">
+  <div class="pg__head"><span>11 Sources</span><span>Research behind the colour choices</span><span>29</span></div>
+  <div class="pg__body">
+    <div class="pg__side"><h2 class="pg__t">Sources</h2><p class="pg__lead">The studies and standards this guide relies on.</p></div>
+    <div class="pg__main">
+      <ol class="src-list">
+        <li>Valdez, P. and Mehrabian, A. (1994). Effects of color on emotions. <i>Journal of Experimental Psychology: General</i>, 123(4), 394 to 409. Brightness raises pleasure and lowers arousal; saturation raises arousal; blue, blue-green and green rate most pleasant, yellow least. <a href="https://pubmed.ncbi.nlm.nih.gov/7996122/">PubMed</a></li>
+        <li>Wilms, L. and Oberfeld, D. (2018). Color and emotion: effects of hue, saturation, and brightness. <i>Psychological Research</i>, 82, 896 to 914. Arousal rises from blue and green to red, and with saturation and brightness. <a href="https://link.springer.com/article/10.1007/s00426-017-0880-8">Springer</a></li>
+        <li>W3C (2023). Web Content Accessibility Guidelines 2.2, criteria 1.4.3 and 1.4.11 (contrast). <a href="https://www.w3.org/TR/WCAG22/">w3.org</a></li>
+        <li>WebAIM. Visual disabilities: colour-blindness. People with red-green deficiencies still tell light from dark. <a href="https://webaim.org/articles/visual/colorblind">webaim.org</a></li>
+        <li>Flag of Tanzania: green represents the land and its vegetation; blue the lakes and the Indian Ocean. <a href="https://en.wikipedia.org/wiki/Flag_of_Tanzania">Wikipedia</a></li>
+        <li>Machado, G. M., Oliveira, M. M. and Fernandes, L. A. F. (2009). A physiologically-based model for simulation of color vision deficiency. <i>IEEE TVCG</i>, 15(6). Used for the simulation in section 03.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+fetch('../shared/logos/mark-symbol.svgfrag').then(function(r){return r.text()}).then(function(t){document.getElementById('sprite').innerHTML=t});
+document.querySelectorAll('.mo button').forEach(function(b){var i=b.querySelector('i');i.style.transition='left '+b.dataset.d+' cubic-bezier(.22,1,.36,1)';b.addEventListener('click',function(){b.classList.toggle('go')})});
+var links=[].slice.call(document.querySelectorAll('.nav li a'));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-30% 0px -65% 0px'});
+document.querySelectorAll('main>section[id]').forEach(function(s){io.observe(s)});
+</script>
+</body>
+</html>
