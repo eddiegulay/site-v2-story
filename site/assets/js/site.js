@@ -165,16 +165,30 @@
 
   /* the headline fades in where it stands in the cutout, then the line under it */
   var heroLines=$$('.hero__t .ln>span');
-  var cta=$('.hero__cta'), ctaBtns=cta?$$('.btn',cta):[];
+  var cta=$('.hero__cta'), ctaBtns=cta?$$('.btn',cta):[], HERO={br:1,redraw:function(){}};
   gsap.set(heroLines,{opacity:0});
-  if(cta){gsap.set(cta,{clipPath:'inset(100% 0% 0% 100% round 10px)'});gsap.set(ctaBtns,{opacity:0,y:12})}
-  /* the headline arrives, then the corner notch grows out of the frame's corner, then its buttons rise in */
+  if(cta) gsap.set(ctaBtns,{opacity:0});
+  /* the headline arrives; the frame's bottom right corner squares off; a notch grows leftward from it just wide
+     enough for the watch button, which fades in; the notch grows again as the WhatsApp button pushes in from the
+     right; last, the notch's corners round. Steps overlap slightly so it reads as one planned motion. */
   function showHero(){
     var tl=gsap.timeline({delay:.2,onComplete:function(){ScrollTrigger.refresh()}});
     tl.to(heroLines,{opacity:1,duration:.7,ease:EASE,stagger:.08});
-    if(cta){
-      tl.to(cta,{clipPath:'inset(0% 0% 0% 0% round 10px)',duration:.7,ease:EASE,onComplete:function(){gsap.set(cta,{clearProps:'clipPath'});cta.classList.add('in')}},'-=.2')
-        .to(ctaBtns,{opacity:1,y:0,duration:.4,ease:EASE,stagger:.08},'-=.25');
+    if(cta&&ctaBtns.length===2){
+      var watch=ctaBtns[0], wa=ctaBtns[1];
+      var W=cta.offsetWidth, shift=wa.offsetWidth+parseFloat(getComputedStyle(cta).columnGap||12);
+      gsap.set(cta,{clipPath:'inset(0px 0px 0px '+W+'px)'});
+      gsap.set(watch,{x:shift});
+      gsap.set(wa,{x:24});
+      tl.to(HERO,{br:0,duration:.25,ease:'power1.inOut',onUpdate:function(){HERO.redraw()}},'-=.15')
+        .to(cta,{clipPath:'inset(0px 0px 0px '+shift+'px)',duration:.5,ease:EASE})
+        .to(watch,{opacity:1,duration:.3,ease:EASE},'-=.15')
+        .to(cta,{clipPath:'inset(0px 0px 0px 0px)',duration:.5,ease:'power2.inOut'},'+=.05')
+        .to(watch,{x:0,duration:.5,ease:'power2.inOut'},'<')
+        .to(wa,{x:0,opacity:1,duration:.5,ease:'power2.inOut'},'<')
+        .add(function(){gsap.set(cta,{clearProps:'clipPath'});cta.style.setProperty('--r','0px');cta.classList.add('in')})
+        .to(cta,{'--r':'10px',duration:.3,ease:EASE});
+      addEventListener('scroll',function skip(){removeEventListener('scroll',skip);if(tl.isActive())tl.progress(1)},{passive:true});
     }
   }
   (document.fonts&&document.fonts.load?document.fonts.load('600 1em "Lexend"'):Promise.resolve()).then(showHero,showHero);
@@ -185,13 +199,14 @@
     var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), vid=$('.hero__video'), clip=$('video',vid), bel=$('.hero__belief'), cta=$('.hero__cta');
     if(!sec||!stage||!head) return;
     var G=null, pr={p:0};
+    HERO.redraw=function(){set(pr.p)};
     function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))}
     function smooth(t){return t*t*(3-2*t)}
     function measure(){var cs=getComputedStyle(stage);G={ft:parseFloat(cs.paddingTop),fs:parseFloat(cs.paddingLeft)}}
     function set(p){
       if(!G) return;
       var k=smooth(seg(p,.02,.45)), f=G.fs*(1-k), t=G.ft*(1-k);
-      vid.style.clipPath='inset('+t.toFixed(1)+'px '+f.toFixed(1)+'px '+f.toFixed(1)+'px round '+(10*(1-k)).toFixed(1)+'px)';
+      vid.style.clipPath='inset('+t.toFixed(1)+'px '+f.toFixed(1)+'px '+f.toFixed(1)+'px round '+(10*(1-k)).toFixed(1)+'px '+(10*(1-k)).toFixed(1)+'px '+(10*(1-k)*HERO.br).toFixed(1)+'px '+(10*(1-k)).toFixed(1)+'px)';
       var h=seg(p,.04,.3); gsap.set([head,cta],{opacity:1-h,y:-24*h}); if(cta) cta.style.visibility=h>=1?'hidden':'';
       if(clip) gsap.set(clip,{scale:1.12-.12*smooth(seg(p,0,.6))});
       vid.style.setProperty('--dim',seg(p,.5,.62));
