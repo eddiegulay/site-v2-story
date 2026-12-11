@@ -6,12 +6,81 @@
   var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
   var mobile=window.matchMedia('(max-width:760px)').matches;
 
-  /* ---------- chrome that works without gsap ---------- */
-  var menuBtn=$('.top__menu'), menu=$('#menu'), menuVeil=document.createElement('div'); menuVeil.className='menu-veil'; document.body.appendChild(menuVeil);
-  function setMenu(o){menu.classList.toggle('open',o);menuVeil.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'Close':'Menu'}
-  menuBtn.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
-  menuVeil.addEventListener('click',function(){setMenu(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setMenu(false)}});
+  /* ---------- header: links either side of the mark, on hover, on tap (touch) or as a timed peek ---------- */
+  var topBar=$('.top__bar'), mark=$('.top__mark');
+  function openLinks(o){fitCap();topBar.classList.toggle('open',o);html.classList.toggle('menu-open',o)}
+  /* the capsule: on once the page has scrolled; when the links show it spans from the first link to the last */
+  function fitCap(){
+    var a=$$('.top__side a'); if(!a.length) return;
+    var first=at(a[0]), last=a[a.length-1], end=at(last).x+last.offsetWidth+20;
+    topBar.style.setProperty('--cap-l',(first.x-20)+'px'); topBar.style.setProperty('--cap-w',(end-first.x+20)+'px');
+  }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitCap); addEventListener('resize',fitCap);
+  /* the header condenses on scroll (the gap beside the mark narrows), so the capsule is refitted once that settles and on each hover */
+  topBar.addEventListener('transitionend',function(e){if(e.target===topBar&&e.propertyName==='column-gap')fitCap()});
+  topBar.addEventListener('pointerenter',fitCap);
+  var capTick=false;
+  function onCap(){capTick=false;html.classList.toggle('scrolled',scrollY>24)}
+  addEventListener('scroll',function(){if(!capTick){capTick=true;requestAnimationFrame(onCap)}},{passive:true}); onCap();
+  var peekT;
+  function peekLinks(wait){
+    if(!window.matchMedia('(hover:hover) and (min-width:761px)').matches) return;
+    clearTimeout(peekT);
+    peekT=setTimeout(function(){fitCap();topBar.classList.add('peek');peekT=setTimeout(function(){topBar.classList.remove('peek')},10000)},wait);
+  }
+  /* scrolling up when already at the top shows the links again */
+  addEventListener('wheel',function(e){if(e.deltaY<0&&scrollY<=0)peekLinks(0)},{passive:true});
+  $('.top__brand').addEventListener('click',function(e){
+    if(!window.matchMedia('(hover:none)').matches) return;
+    if(topBar.classList.contains('open')) return openLinks(false);
+    e.preventDefault(); openLinks(true);
+  });
+  document.addEventListener('click',function(e){if(!topBar.contains(e.target))openLinks(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')openLinks(false)});
+  /* desktop: the line beside the mark travels under the hovered or focused link, and home again when that side is left.
+     Positions come from the offset chain, so the links' slide-in transform never skews them. */
+  var brand=$('.top__brand'), travels=window.matchMedia('(hover:hover) and (min-width:761px)');
+  var restTop={};
+  function at(el){var x=0,y=0;while(el&&el!==topBar){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return {x:x,y:y}}
+  function travel(a){
+    if(!travels.matches) return;
+    var left=!!a.closest('.top__side--l'), k=left?'l':'r', s=getComputedStyle(brand,left?'::before':'::after');
+    var b=at(brand), p=at(a), w=a.offsetWidth;
+    var dx=left?p.x+w-(b.x+brand.offsetWidth-parseFloat(s.right)):p.x-(b.x+parseFloat(s.left));
+    if(restTop[k]==null) restTop[k]=parseFloat(s.top);
+    var dy=p.y+a.offsetHeight-1-(b.y+restTop[k]);
+    brand.style.setProperty('--dx-'+k,dx+'px'); brand.style.setProperty('--dy-'+k,dy+'px'); brand.style.setProperty('--lw-'+k,w+'px');
+    brand.classList.toggle('go-'+k,brand.classList.contains('tr-'+k)); brand.classList.add('tr-'+k);
+  }
+  $$('.top__side').forEach(function(side){
+    var k=side.classList.contains('top__side--l')?'l':'r';
+    function home(){brand.classList.remove('tr-'+k,'go-'+k)}
+    $$('a',side).forEach(function(a){a.addEventListener('pointerenter',function(){travel(a)});a.addEventListener('focus',function(){travel(a)})});
+    side.addEventListener('pointerleave',home);
+    side.addEventListener('focusout',function(e){if(!side.contains(e.relatedTarget))home()});
+  });
+
+  /* ---------- opening: on a session's first load (flagged in the head) the mark travels from the centre to the header.
+     Arriving mid-page, a hidden tab, or anything the reader does ends it at once in the final state.
+     Resize is not a stop: browsers fire it on their own while loading (scrollbars), and the travel is to the header, not a measured point. ---------- */
+  var firstLoad=html.classList.contains('intro'), opening=firstLoad, openingTl=null, liftCover=function(){}, showContent=function(){};
+  if(opening) clearTimeout(window.twSafe);
+  var STOPS=['wheel','touchstart','keydown','pointerdown','scroll'];
+  function watchStops(on){
+    STOPS.forEach(function(t){(on?addEventListener:removeEventListener)(t,endOpening,{passive:true})});
+    document[on?'addEventListener':'removeEventListener']('visibilitychange',endOpening);
+  }
+  /* the nav settles first (mark home, label, lines, links); the page content follows once it has.
+     If the reader cut the opening short, the content comes at once. */
+  function endOpening(e){
+    if(!opening) return; opening=false; watchStops(false);
+    if(openingTl) openingTl.progress(1);
+    html.classList.remove('intro','intro-l'); mark.style.transform='';
+    liftCover();
+    peekLinks(0);
+    setTimeout(function(){showContent()},e&&e.type?0:500);
+  }
+  if(opening){ if(scrollY>0||document.hidden) endOpening(); else watchStops(true); }
 
   /* videos: load and play only when visible */
   var vids=$$('video[data-src]');
@@ -128,43 +197,60 @@
     hosts.forEach(function(h){var g=document.createElement('i');g.className='vgrain';g.setAttribute('aria-hidden','true');h.appendChild(g)});
   })();
 
-  if(!window.gsap||!window.ScrollTrigger){html.classList.add('rm','loaded','past-hero');return}
+  if(!window.gsap||!window.ScrollTrigger){html.classList.add('rm','loaded','past-hero');if(firstLoad)endOpening();else peekLinks(2000);return}
   gsap.registerPlugin(ScrollTrigger);
   if(window.CustomEase){CustomEase.create('tw','0.22,1,0.36,1')}
   var E=window.CustomEase?'tw':'power3.out';
 
   window.TW={lenis:null};
   function go(t){var el=typeof t==='string'?$(t):t; if(!el)return; el.scrollIntoView({behavior:rm?'auto':'smooth'})}
-  $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href'); if(h.length<2)return; var t=$(h); if(!t)return; e.preventDefault(); setMenu(false); go(t)})});
+  $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href'); if(h.length<2)return; var t=$(h); if(!t)return; e.preventDefault(); openLinks(false); go(t)})});
 
-  /* chapter counter, rail and menu highlight */
+  /* chapter counter and rail highlight */
   function chapters(){
-    var rail=$$('.rail>a'), mlinks=$$('.menu a'), plinks=$$('.rail__pop a');
+    var rail=$$('.rail>a'), plinks=$$('.rail__pop a');
     function setCh(n){n=Math.max(1,n);
-      [rail,mlinks,plinks].forEach(function(l){l.forEach(function(a,i){a.classList.toggle('on',i===n-1)})})}
+      [rail,plinks].forEach(function(l){l.forEach(function(a,i){a.classList.toggle('on',i===n-1)})})}
     $$('[data-ch]').forEach(function(s){ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:function(st){if(st.isActive)setCh(+s.dataset.ch)}})});
     setCh(1);
   }
 
-  /* ---------- loader + hero intro ---------- */
+  /* ---------- page start ----------
+     First load of a session: the centred mark is the loading state. It holds (at least 0.9s, at most 8s) until the page
+     has loaded, the headline fonts are in and the hero clip can play, then travels home as the cover lifts.
+     Other loads: the cover lifts once the fonts are in (at most 1.4s). */
   var heroLines=$$('.hero__t .ln>span'), heroPeek={v:0,f:null}, heroPeep={v:0,f:null};
-  function intro(){
-    html.classList.add('loaded');
-    if(rm) return;
-    setTimeout(loadHero,900);
-    /* the headline fades in where it stands (no slide); the clip inside the O appears only once it has settled */
+  /* the hero content: the headline fades in where it stands (no slide); the clip inside the O appears only once it has settled */
+  var contentShown=false;
+  showContent=function(){
+    if(contentShown||rm) return; contentShown=true;
     gsap.to(heroLines,{opacity:1,duration:.9,ease:'power1.out',stagger:.08,delay:.35,onComplete:function(){
       ScrollTrigger.refresh();
       gsap.to(heroPeep,{v:1,duration:.7,ease:'power1.out',onUpdate:function(){if(heroPeep.f)heroPeep.f()}});
     }});
     gsap.to('.hero__q,.hero__sub',{opacity:1,duration:1,delay:1.1});
     gsap.to(heroPeek,{v:1,duration:1.4,ease:E,delay:1.2,onUpdate:function(){if(heroPeek.f)heroPeek.f()}});
+  };
+  /* first load: the mark travels home and the content waits for the nav (endOpening); other loads: content as the cover lifts */
+  function begin(){
+    html.classList.add('loaded');
+    if(!rm) setTimeout(loadHero,900);
+    if(opening){
+      openingTl=gsap.timeline({onComplete:endOpening}).to(mark,{y:0,scale:1,duration:.9,ease:E}).call(function(){html.classList.add('intro-l')},null,.75);
+      return;
+    }
+    if(!firstLoad) peekLinks(2000);
+    showContent();
   }
   if(!rm){gsap.set(heroLines,{opacity:0})}
-  gsap.to('.loader__mark',{opacity:1,duration:.6,ease:'power1.out'});
-  var started=false; function start(){if(started)return;started=true;setTimeout(intro,rm?0:250)}
-  var heroFonts=['500 1em "Figtree"','400 1em "Fraunces"'];
-  (document.fonts&&document.fonts.load?Promise.all(heroFonts.map(function(f){return document.fonts.load(f)})):Promise.resolve()).then(start,start); setTimeout(start,1400);
+  var started=false;
+  function start(){if(started)return;started=true;setTimeout(begin,rm?0:opening?Math.max(250,900-performance.now()):250)}
+  liftCover=start;
+  function fontsIn(){var f=['500 1em "Figtree"','400 1em "Fraunces"'];return document.fonts&&document.fonts.load?Promise.all(f.map(function(x){return document.fonts.load(x)})):Promise.resolve()}
+  function pageIn(){return new Promise(function(res){if(document.readyState==='complete')res();else addEventListener('load',res,{once:true})})}
+  function clipIn(){return new Promise(function(res){if(!hv)return res();loadHero();if(hv.readyState>=3)return res();hv.addEventListener('canplay',res,{once:true})})}
+  Promise.all(opening?[fontsIn(),pageIn(),clipIn()]:[fontsIn()]).then(start,start);
+  setTimeout(start,opening?8000:1400);
 
   if(rm){ reducedMotion(); return; }
 
