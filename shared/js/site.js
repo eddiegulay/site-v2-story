@@ -8,12 +8,22 @@
 
   /* ---------- header: links either side of the mark, on hover, on tap (touch) or as a timed peek ---------- */
   var topBar=$('.top__bar'), mark=$('.top__mark');
-  function openLinks(o){topBar.classList.toggle('open',o)}
+  function openLinks(o){fitCap();topBar.classList.toggle('open',o);html.classList.toggle('menu-open',o)}
+  /* the capsule: on once the page has scrolled; when the links show it spans from the first link to the last */
+  function fitCap(){
+    var a=$$('.top__side a'); if(!a.length) return;
+    var first=at(a[0]), last=a[a.length-1], end=at(last).x+last.offsetWidth+28;
+    topBar.style.setProperty('--cap-l',(first.x-28)+'px'); topBar.style.setProperty('--cap-w',(end-first.x+28)+'px');
+  }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitCap); addEventListener('resize',fitCap);
+  var capTick=false;
+  function onCap(){capTick=false;html.classList.toggle('scrolled',scrollY>24)}
+  addEventListener('scroll',function(){if(!capTick){capTick=true;requestAnimationFrame(onCap)}},{passive:true}); onCap();
   var peekT;
   function peekLinks(wait){
     if(!window.matchMedia('(hover:hover) and (min-width:761px)').matches) return;
     clearTimeout(peekT);
-    peekT=setTimeout(function(){topBar.classList.add('peek');peekT=setTimeout(function(){topBar.classList.remove('peek')},10000)},wait);
+    peekT=setTimeout(function(){fitCap();topBar.classList.add('peek');peekT=setTimeout(function(){topBar.classList.remove('peek')},10000)},wait);
   }
   /* scrolling up when already at the top shows the links again */
   addEventListener('wheel',function(e){if(e.deltaY<0&&scrollY<=0)peekLinks(0)},{passive:true});
