@@ -1,0 +1,36 @@
+# Twiga brand guide, version 1
+
+**Started:** 2026-12-11. **Branch:** `feature/brand-guide` (worktree `../site-v2-story-brand`). **Page:** `brand/index.html`.
+
+## Why
+The site was designed by feel. We studied the F1 brand guidelines (PDF in Downloads, 205 pages) for structure only: every rule has a value, a use and a reason. We did not copy its personality (extreme, tight) or any content.
+
+## How to view
+From the repo root: `python3 -m http.server 8772 --bind 127.0.0.1`, then open http://127.0.0.1:8772/brand/. It is standalone (its own CSS) and is not part of the generated site. Lexend loads from Google Fonts, so it needs a connection.
+
+## Decisions (user, 2026-12-11)
+| Topic | Decision |
+|---|---|
+| Scope | Website, partner deck, documents. Out: social media, partner lock-ups, print. |
+| Framing | First version. No "retired" or "what changed" content. |
+| Colour | Four colours only: Evergreen `#123B2C` (primary), Pencil black `#2B2D2F` (text), Sky white `#F4F8FB` (ground), Lake blue `#2C5F8A` (secondary: links, info, data). |
+| Extra tones | None. Quieter needs use one of the four at a set strength: pencil 75% (secondary text), sky 75% on evergreen, evergreen 4 to 10% (panels), lake 12% (info), pencil 14% (lines). No pure white, no error red. |
+| Proportion | Sky about 65%, evergreen about 25%, lake 5 to 10%, pencil is the text. |
+| Rejected | Cream + clay orange + yellow (too close to Claude/Anthropic: `#FAF9F5`, `#D97757`, `#141413`). Sunset orange accent. Forest/sunset/cloud. |
+| Type | One family: Lexend, weights 400, 500, 600. Nine-step scale (Display to Label). |
+| Elements | No pill buttons, no yellow tags or drawn rings on photos, no shadows. Buttons 6px radius, cards and images 10px. Primary button evergreen; secondary lake outline. |
+| Logo | Giraffe mark in one colour: evergreen on sky, sky on evergreen, or pencil. Clear space half the mark width, minimum 24px. No misuse page. |
+| Colour page layout | Split statement opener ("Rooted like the forest" / "Open like the sky"), then square tiles with the name set large: Evergreen, Lake / Sky, Pencil. Evergreen and pencil never adjacent (1.1:1). |
+
+## Research behind the colours
+- Valdez and Mehrabian (1994): brightness raises pleasure and lowers arousal; saturation raises arousal; blue, blue-green and green most pleasant, yellow least.
+- Wilms and Oberfeld (2018): arousal rises from blue and green to red, and with saturation.
+- Blue is unaffected by red-green colour blindness, so evergreen and lake stay distinct.
+- Tanzania flag: green for the land, blue for lakes and ocean.
+- All text pairings 5.4:1 or higher (most above 11:1).
+
+## Not done yet
+- Apply the system to the site (`shared/css/site.css`, `src/gen.py`) and the deck. The site still uses the old palette, Figtree/Fraunces and yellow pills.
+- Add Lexend as a local font file in `shared/fonts/` (needs a download).
+- Point `docs/WORKFLOW.md` section 3 at the guide.
+- `feature/hero-window` (hero frame, cutout, typewriter) is still unmerged and separate from this branch.
