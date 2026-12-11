@@ -12,10 +12,13 @@
   /* the capsule: on once the page has scrolled; when the links show it spans from the first link to the last */
   function fitCap(){
     var a=$$('.top__side a'); if(!a.length) return;
-    var first=at(a[0]), last=a[a.length-1], end=at(last).x+last.offsetWidth+28;
-    topBar.style.setProperty('--cap-l',(first.x-28)+'px'); topBar.style.setProperty('--cap-w',(end-first.x+28)+'px');
+    var first=at(a[0]), last=a[a.length-1], end=at(last).x+last.offsetWidth+20;
+    topBar.style.setProperty('--cap-l',(first.x-20)+'px'); topBar.style.setProperty('--cap-w',(end-first.x+20)+'px');
   }
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitCap); addEventListener('resize',fitCap);
+  /* the header condenses on scroll (the gap beside the mark narrows), so the capsule is refitted once that settles and on each hover */
+  topBar.addEventListener('transitionend',function(e){if(e.target===topBar&&e.propertyName==='column-gap')fitCap()});
+  topBar.addEventListener('pointerenter',fitCap);
   var capTick=false;
   function onCap(){capTick=false;html.classList.toggle('scrolled',scrollY>24)}
   addEventListener('scroll',function(){if(!capTick){capTick=true;requestAnimationFrame(onCap)}},{passive:true}); onCap();
