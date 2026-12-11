@@ -48,3 +48,6 @@ Shoot lime `#C6F26E` added as the one accent, in the guide only (site not yet). 
 **Replaced the same day:** the user rejected shoot lime. The accent is now jacaranda violet `#A493F5` (Tanzania's jacaranda trees): 6.2:1 with evergreen (APCA Lc 50, so text on it bold 16px+), 2.4:1 on sky (never text there), shifts toward blue under deuteranopia so never beside lake blue as a second meaning.
 
 **Replaced again:** jacaranda was rejected as too unusual. The accent is now acacia gold `#F2B33D` (acacia flowers, the gold of the flag): 8.6:1 with evergreen (AAA, APCA Lc 66), 1.7:1 on sky (never text there), stays warm yellow under deuteranopia (9.3:1 from evergreen). Never as pills, tags or warnings, so it does not bring back the old yellow pill.
+
+## Guide covers all of Twiga (user, 2026-12-12)
+Website-only rules were generalised; website values live in `docs/features/site-hero.md`. Approved: slide and page margins about 5% of the width; the frame and notch are for openings (site first view, deck cover, report cover); the guiding line and the signature move (frame opening) appear once per piece.
