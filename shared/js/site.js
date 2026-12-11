@@ -236,7 +236,12 @@
         line.style.strokeDashoffset=f2(G.len*(1-st.line));
         cta.style.pointerEvents=(st.push===1&&st.watch===1)?'auto':'none';
       }
-      var h=seg(p,.04,.3); head.style.opacity=1-h; head.style.transform='translateY('+f2(-24*h)+'px)';
+      /* the headline wipes out line by line, last line first, finishing as the last button disappears */
+      var hp=seg(p,.01,.01+.64*.29);
+      for(var i=0;i<lines.length;i++){
+        var j=lines.length-1-i, w=smooth(seg(hp,j*.25,j*.25+.5));
+        lines[i].style.clipPath=w>0?'inset(-20% '+f2(100*w)+'% -20% -20%)':'';
+      }
       if(clip) clip.style.transform='scale('+(1.12-.12*smooth(seg(p,0,.6))).toFixed(4)+')';
       vid.style.setProperty('--dim',seg(p,.5,.62));
       var b=seg(p,.56,.7); bel.style.opacity=b; bel.style.transform='translateY('+f2(24*(1-b))+'px)';

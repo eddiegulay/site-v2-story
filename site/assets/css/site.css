@@ -201,6 +201,7 @@ html.js:not(.rm) .hero__belief{z-index:2}
 .hero__t{font:600 min(10vh,7vw)/.98 var(--font);letter-spacing:-.035em;color:var(--sky);margin-left:-.04em}
 .ln{display:block;overflow:hidden;padding:.02em .06em .12em;margin-bottom:-.1em}
 .ln>span{display:block}
+.hero__t .ln>span{display:inline-block}
 .hero__sub{max-width:24em;margin-top:3.6vh;font:400 clamp(17px,1.4vw,20px)/1.5 var(--font);color:var(--pencil)}
 
 /* ---------- sections ---------- */
