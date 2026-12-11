@@ -92,6 +92,16 @@ html.tone-dark .top__bar{--cap:rgba(19,25,21,.9)}
 html.scrolled .top__bar::before{opacity:1}
 html.scrolled .top__brand span{opacity:0}
 .top__bar.open::before,.top__bar.peek::before,.top__bar:focus-within::before{left:var(--cap-l,calc(50% - 56px));width:var(--cap-w,112px)}
+/* on the capsule, links and capsule take turns: opening, the capsule widens first and the links fade in once they fit;
+   closing, the links fade out first and the capsule then closes around the mark */
+html.scrolled .top__side{transition:opacity .25s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+html.scrolled .top__bar::before{transition:opacity .4s var(--ease),left .5s var(--ease) .2s,width .5s var(--ease) .2s,background-color .7s var(--ease)}
+html.scrolled .top__bar.open .top__side,html.scrolled .top__bar.peek .top__side,html.scrolled .top__bar:focus-within .top__side{transition:opacity .35s var(--ease) .4s,transform .45s var(--ease) .4s,visibility 0s .4s}
+html.scrolled .top__bar.open::before,html.scrolled .top__bar.peek::before,html.scrolled .top__bar:focus-within::before{transition:opacity .4s var(--ease),left .55s var(--ease),width .55s var(--ease),background-color .7s var(--ease)}
+@media (hover:hover){
+  html.scrolled .top__bar:hover .top__side{transition:opacity .35s var(--ease) .4s,transform .45s var(--ease) .4s,visibility 0s .4s}
+  html.scrolled .top__bar:hover::before{transition:opacity .4s var(--ease),left .55s var(--ease),width .55s var(--ease),background-color .7s var(--ease)}
+}
 
 /* desktop: the line on each side travels under the hovered or focused link (offsets set by site.js) and replaces the link underline.
    Out: drop to the underline level, then slide along it (.tr). Link to link: slide only (.go). */
