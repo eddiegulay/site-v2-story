@@ -50,7 +50,7 @@ html.rm .vgrain{animation:none}
 .hero__bt,.foot__t{font:600 clamp(36px,4vw,56px)/1.08 var(--font);letter-spacing:-.025em}
 .facts__t,.row__t,.tvoices__t,.film__t,.credits__t,.faq__t,.voice__t,.proof__t{font:600 clamp(28px,2.8vw,40px)/1.15 var(--font);letter-spacing:-.02em;color:var(--head)}
 .faq__q,.pair__l li{font:600 clamp(20px,1.8vw,24px)/1.3 var(--font);letter-spacing:-.01em;color:var(--head)}
-.gaps__p,.film__p,.row__p,.foot__lead,.hero__bp,.pair__p{font-size:20px;line-height:1.55;color:var(--fg-2)}
+.gaps__p,.film__p,.row__p,.foot__lead,.pair__p{font-size:20px;line-height:1.55;color:var(--fg-2)}
 .facts__n{font:500 clamp(56px,6vw,96px)/1 var(--font);letter-spacing:-.03em;color:var(--head)}
 .facts__n small{font-size:.4em;font-weight:500;letter-spacing:0;margin-left:.2em}
 .facts__src,.voice__who,.tv__who,.credits figcaption,.pair figcaption,.foot__p,.foot__bar{font-size:14px;line-height:1.5;color:var(--fg-2)}
@@ -195,9 +195,7 @@ html:not(.js) .hero__cta,html.rm .hero__cta{position:static;justify-content:flex
 .hero__mark{position:absolute;left:0;right:0;top:56%;bottom:0;pointer-events:none}
 html.js:not(.rm) .hero__video{z-index:1}
 html.js:not(.rm) .hero__belief{z-index:2}
-.hero__belief{position:absolute;left:var(--pad);bottom:13vh;max-width:640px;color:var(--sky)}
-.hero__belief .label{color:var(--sky-85)}
-.hero__bp{margin-top:var(--s4);color:var(--sky-85);max-width:31em}
+.hero__belief{position:absolute;left:var(--pad);bottom:13vh;max-width:880px;color:var(--sky)}
 .hero__t{font:600 min(10vh,7vw)/.98 var(--font);letter-spacing:-.035em;color:var(--sky);margin-left:-.04em}
 .ln{display:block;overflow:hidden;padding:.02em .06em .12em;margin-bottom:-.1em}
 .ln>span{display:block}
@@ -348,9 +346,7 @@ html:not(.js) .hero,html.rm .hero{height:auto}
 html:not(.js) .hero__stage,html.rm .hero__stage{position:relative;height:auto;overflow:visible;padding:0}
 html:not(.js) .hero__video,html.rm .hero__video{position:relative;inset:auto;height:100vh;height:100svh;clip-path:inset(var(--ft) var(--fs) var(--fs) round var(--r-card))}
 html:not(.js) .hero__belief,html.rm .hero__belief{position:relative;left:auto;bottom:auto;margin:var(--s9) auto var(--s8);padding:0 var(--pad);color:var(--pencil)}
-html:not(.js) .hero__belief .label,html.rm .hero__belief .label{color:var(--pencil-85)}
 html:not(.js) .hero__bt,html.rm .hero__bt{color:var(--evergreen)}
-html:not(.js) .hero__bp,html.rm .hero__bp{color:var(--pencil-85)}
 html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
 
 /* ---------- smaller screens ---------- */
@@ -367,7 +363,7 @@ html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
 }
 @media (max-width:760px){
   body{font-size:16px}
-  .gaps__p,.film__p,.row__p,.foot__lead,.hero__bp,.pair__p{font-size:18px}
+  .gaps__p,.film__p,.row__p,.foot__lead,.pair__p{font-size:18px}
   .hero__stage{--ft:72px}
   .hero__t{font-size:min(9vh,11.5vw)}
   .hero__head{left:calc(var(--fs) + 20px);right:calc(var(--fs) + 20px)}

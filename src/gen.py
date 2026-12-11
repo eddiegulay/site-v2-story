@@ -44,8 +44,7 @@ T={
   hero_sub='Twiga is a teaching companion for Tanzania&rsquo;s secondary school teachers, on WhatsApp.',
   watch='Watch what Twiga is',
   hero_alt='A teacher teaching and talking with students in a Tanzanian secondary classroom',
-  belief_k='What we believe', belief_t='Teachers shape everything that comes after them.',
-  belief_p='Twiga starts from a simple belief. A skilled teacher, given the right support at the right moment, can do extraordinary things for a classroom. So we built a companion that stays beside Tanzania&rsquo;s teachers.',
+  belief_t='A skilled teacher, given the right support at the right moment, can do extraordinary things for a classroom.',
   gaps_t='Further from town, the gaps grow.',
   gaps_p='A teacher&rsquo;s day is full anywhere. In rural and public schools, the support around it thins out too.',
   facts_t='That is one teacher&rsquo;s day. Now multiply it.',
@@ -96,8 +95,7 @@ T={
   hero_sub='Twiga ni msaidizi wa ufundishaji kwa walimu wa shule za sekondari Tanzania, kwenye WhatsApp. Ni bure.',
   watch='Tazama filamu',
   hero_alt='Mwalimu akifundisha na kuzungumza na wanafunzi darasani',
-  belief_k='Tunachoamini', belief_t='Walimu wanaunda kila kinachokuja baada yao.',
-  belief_p='Twiga anaanzia kwenye imani rahisi. Mwalimu mahiri, akipata msaada sahihi kwa wakati sahihi, anaweza kufanya mambo makubwa kwa darasa. Kwa hiyo tulijenga msaidizi anayekaa kando ya walimu wa Tanzania.',
+  belief_t='Mwalimu mahiri, akipata msaada sahihi kwa wakati sahihi, anaweza kufanya mambo makubwa kwa darasa.',
   gaps_t='Mbali na mji, mapengo yanakua.',
   gaps_p='Siku ya mwalimu imejaa popote. Katika shule za vijijini na za umma, msaada unaomzunguka unapungua pia.',
   facts_t='Hiyo ni siku ya mwalimu mmoja. Sasa izidishe.',
@@ -195,9 +193,7 @@ def hero(t):
     </div>
     <div class="hero__cta"><svg class="hero__line" aria-hidden="true"><path/></svg><a class="btn btn--primary hero__watch" href="#ch04"><span class="hero__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span><span class="hero__wl">{t['watch']}</span></a><a class="btn btn--secondary" href="{WA}" {EXT}>{t['send_hi']}</a></div>
     <div class="hero__belief">
-      {label(t['belief_k'])}
       <h2 class="hero__bt">{t['belief_t']}</h2>
-      <p class="hero__bp">{t['belief_p']}</p>
     </div>
   </div>
   <div class="hero__mark" id="ch01" data-ch="1" data-tone="dark"></div>
