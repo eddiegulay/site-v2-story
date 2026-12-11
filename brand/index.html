@@ -9,8 +9,8 @@
 <style>
 
 :root{
-  --evergreen:#0A261C;--pencil:#2B2D2F;--sky:#F4F8FB;--lake:#24527A;--jacaranda:#A493F5;
-  /* everything else is one of the four base colours at a set strength; jacaranda violet is the accent and has no strengths */
+  --evergreen:#0A261C;--pencil:#2B2D2F;--sky:#F4F8FB;--lake:#24527A;--acacia:#F2B33D;
+  /* everything else is one of the four base colours at a set strength; acacia gold is the accent and has no strengths */
   --graphite:color-mix(in srgb,var(--pencil) 85%,var(--sky));
   --on-dark:color-mix(in srgb,var(--sky) 85%,var(--evergreen));
   --evergreen-tint:color-mix(in srgb,var(--evergreen) 10%,var(--sky));
@@ -171,7 +171,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn svg{width:18px;height:18px}
 .btn--primary{background:var(--evergreen);color:var(--sky)}
 .btn--primary:hover{opacity:.9}
-.btn--accent{background:var(--jacaranda);color:var(--evergreen)}
+.btn--accent{background:var(--acacia);color:var(--evergreen)}
 .btn--accent:hover{opacity:.9}
 .btn--secondary{box-shadow:inset 0 0 0 1.5px var(--lake);color:var(--lake)}
 .btn--secondary:hover{background:var(--lake-tint)}
@@ -407,29 +407,29 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="pg">
   <div class="pg__head"><span>03 Colour</span><span>Brand palette</span><span>08</span></div>
   <div class="pg__body">
-    <div class="pg__side"><h2 class="pg__t">Brand colours</h2><p class="pg__lead">Our colours are few on purpose. A narrow palette builds a strong association with evergreen and keeps every view quiet.</p><dl class="side-notes"><div><dt>Evergreen</dt><dd>Rooted, steady, the land.</dd></div><div><dt>Pencil black</dt><dd>Ink on paper; softer than pure black.</dd></div><div><dt>Sky white</dt><dd>Room to think, without glare.</dd></div><div><dt>Lake blue</dt><dd>Clear water; the colour of information.</dd></div><div><dt>Jacaranda violet</dt><dd>Jacaranda in bloom; the one thing to notice.</dd></div></dl></div>
+    <div class="pg__side"><h2 class="pg__t">Brand colours</h2><p class="pg__lead">Our colours are few on purpose. A narrow palette builds a strong association with evergreen and keeps every view quiet.</p><dl class="side-notes"><div><dt>Evergreen</dt><dd>Rooted, steady, the land.</dd></div><div><dt>Pencil black</dt><dd>Ink on paper; softer than pure black.</dd></div><div><dt>Sky white</dt><dd>Room to think, without glare.</dd></div><div><dt>Lake blue</dt><dd>Clear water; the colour of information.</dd></div><div><dt>Acacia gold</dt><dd>Acacia in flower, the gold of the flag; the one thing to notice.</dd></div></dl></div>
     <div class="pg__main">
       <div class="tiles">
         <div class="tile2" style="background:var(--evergreen);color:var(--sky)"><span>Evergreen</span></div>
         <div class="tile2" style="background:var(--lake);color:var(--sky)"><span>Lake<br>blue</span></div>
         <div class="tile2" style="background:var(--sky);color:var(--evergreen);box-shadow:inset 0 0 0 1.5px var(--evergreen)"><span>Sky<br>white</span></div>
         <div class="tile2" style="background:var(--pencil);color:var(--sky)"><span>Pencil<br>black</span></div>
-        <div class="tile2" style="background:var(--jacaranda);color:var(--evergreen);grid-column:3;grid-row:1"><span>Jacaranda<br>violet</span></div>
+        <div class="tile2" style="background:var(--acacia);color:var(--evergreen);grid-column:3;grid-row:1"><span>Acacia<br>gold</span></div>
       </div>
       <dl class="tile-notes">
         <div><dt>Evergreen</dt><dd>#0A261C · RGB 10 38 28<br>Primary. Logo, buttons, headings, dark sections.</dd></div>
         <div><dt>Pencil black</dt><dd>#2B2D2F · RGB 43 45 47<br>All text and icons.</dd></div>
         <div><dt>Sky white</dt><dd>#F4F8FB · RGB 244 248 251<br>Base. Page grounds and open space.</dd></div>
         <div><dt>Lake blue</dt><dd>#24527A · RGB 36 82 122<br>Secondary. Links, information, data.</dd></div>
-        <div><dt>Jacaranda violet</dt><dd>#A493F5 · RGB 164 147 245<br>Accent. The main call to action and one highlight. At most one per screen; text on it bold, 16px or larger.</dd></div>
+        <div><dt>Acacia gold</dt><dd>#F2B33D · RGB 242 179 61<br>Accent. The main call to action and one highlight. At most one per screen.</dd></div>
       </dl>
       <h3 class="h3">Proportion</h3>
-      <p class="p">Calm comes from proportion. Sky white fills most of a view, evergreen gives it structure, lake blue appears only where there is something to follow or learn, and jacaranda violet marks the one thing to act on.</p>
+      <p class="p">Calm comes from proportion. Sky white fills most of a view, evergreen gives it structure, lake blue appears only where there is something to follow or learn, and acacia gold marks the one thing to act on.</p>
       <div class="ratio" style="margin-top:var(--s3)">
         <div style="flex:65;background:var(--sky)">Sky 65%</div>
         <div style="flex:25;background:var(--evergreen);color:var(--white)">Evergreen 25%</div>
         <div style="flex:6;background:var(--lake);color:var(--white)">Lake</div>
-        <div style="flex:2;background:var(--jacaranda)"></div>
+        <div style="flex:2;background:var(--acacia)"></div>
         <div style="flex:3;background:var(--pencil)"></div>
       </div>
       <p class="cap" style="margin-top:8px">Pencil black is text, so its share is the words on the page.</p>
@@ -469,8 +469,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <h3 class="h3">Built for everyone</h3>
       <p class="p">Red-green colour blindness affects about 1 in 12 men. Blue is unaffected by it, so evergreen and lake blue stay distinct even though they are similarly dark. Evergreen and pencil are almost equally dark (1.2:1), so they never carry different meanings side by side: pencil is always text, evergreen is always surface or brand. A status always has a word or an icon, never colour alone.</p>
       <div class="cb" style="margin-top:var(--s3)">
-        <figure><span class="lbl">Typical vision</span><div class="row"><div style="background:#0A261C"></div><div style="background:#24527A"></div><div style="background:#2B2D2F"></div><div style="background:#F4F8FB"></div><div style="background:#A493F5"></div></div></figure>
-        <figure><span class="lbl">Simulated deuteranopia</span><div class="row"><div style="background:#21201D"></div><div style="background:#344B79"></div><div style="background:#2C2D2F"></div><div style="background:#F6F7FB"></div><div style="background:#759EF3"></div></div></figure>
+        <figure><span class="lbl">Typical vision</span><div class="row"><div style="background:#0A261C"></div><div style="background:#24527A"></div><div style="background:#2B2D2F"></div><div style="background:#F4F8FB"></div><div style="background:#F2B33D"></div></div></figure>
+        <figure><span class="lbl">Simulated deuteranopia</span><div class="row"><div style="background:#21201D"></div><div style="background:#344B79"></div><div style="background:#2C2D2F"></div><div style="background:#F6F7FB"></div><div style="background:#DAC442"></div></div></figure>
       </div>
     </div>
   </div>
@@ -493,16 +493,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <tr><td><span class="chip" style="background:#D1D8DA"></span>Sky 85%</td><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td>11.1:1</td><td class="lvl">AAA</td><td>78</td><td><span class="pass">Secondary text on dark</span></td></tr>
 <tr><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td><span class="chip" style="background:#24527A"></span>Lake</td><td>7.7:1</td><td class="lvl">AAA</td><td>88</td><td><span class="pass">Text on lake fills</span></td></tr>
 <tr><td><span class="chip" style="background:#24527A"></span>Lake</td><td><span class="chip" style="background:#DBE4EC"></span>Lake 12%</td><td>6.4:1</td><td class="lvl">AA</td><td>71</td><td><span class="pass">Bold or 18px+ only</span></td></tr>
-<tr><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td><span class="chip" style="background:#A493F5"></span>Jacaranda</td><td>6.2:1</td><td class="lvl">AA</td><td>50</td><td><span class="pass">Accent button text, bold 16px+</span></td></tr>
-<tr><td><span class="chip" style="background:#A493F5"></span>Jacaranda</td><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td>6.2:1</td><td class="lvl">AA</td><td>49</td><td><span class="pass">Marks and large text on dark</span></td></tr>
-<tr><td><span class="chip" style="background:#A493F5"></span>Jacaranda</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>2.4:1</td><td class="lvl">Fail</td><td>46</td><td><span class="fail">Never: fill only, with evergreen text</span></td></tr>
+<tr><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td><span class="chip" style="background:#F2B33D"></span>Acacia</td><td>8.6:1</td><td class="lvl">AAA</td><td>66</td><td><span class="pass">Accent button text, highlights</span></td></tr>
+<tr><td><span class="chip" style="background:#F2B33D"></span>Acacia</td><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td>8.6:1</td><td class="lvl">AAA</td><td>65</td><td><span class="pass">Marks and large text on dark</span></td></tr>
+<tr><td><span class="chip" style="background:#F2B33D"></span>Acacia</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>1.7:1</td><td class="lvl">Fail</td><td>30</td><td><span class="fail">Never: fill only, with evergreen text</span></td></tr>
 <tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td>1.2:1</td><td class="lvl">Fail</td><td>8</td><td><span class="fail">Never</span></td></tr>
 <tr><td><span class="chip" style="background:#24527A"></span>Lake</td><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td>2.0:1</td><td class="lvl">Fail</td><td>8</td><td><span class="fail">Never: use sky on dark</span></td></tr>
         </tbody>
       </table></div>
       <div class="dd">
-        <div><h4>Do</h4><ul><li>Use evergreen for structure: headings, primary buttons, dark sections</li><li>Use lake blue for links, sources, information and data</li><li>Use sky white (100% or 85%) for text on evergreen</li><li>Put full-strength pencil on every tinted panel</li><li>Pair every status with a word or icon</li><li>Use jacaranda once per screen, as a fill with bold evergreen text or as marks on evergreen</li></ul></div>
-        <div class="no"><h4>Do not</h4><ul><li>Set pencil or lake text on evergreen</li><li>Use lighter secondary text than pencil 85%</li><li>Set jacaranda text, lines or icons on sky, or next to lake blue as a second meaning</li><li>Use a tint alone to mark a boundary: add a pencil 55% line</li><li>Use lake blue for primary buttons or large fills</li><li>Add hues outside the palette (orange, yellow, purple)</li><li>Invent a new shade: use a strength of the four</li></ul></div>
+        <div><h4>Do</h4><ul><li>Use evergreen for structure: headings, primary buttons, dark sections</li><li>Use lake blue for links, sources, information and data</li><li>Use sky white (100% or 85%) for text on evergreen</li><li>Put full-strength pencil on every tinted panel</li><li>Pair every status with a word or icon</li><li>Use acacia gold once per screen, as a fill with evergreen text or as marks on evergreen</li></ul></div>
+        <div class="no"><h4>Do not</h4><ul><li>Set pencil or lake text on evergreen</li><li>Use lighter secondary text than pencil 85%</li><li>Set acacia gold text, lines or icons on sky, or use it for pills, tags or warnings</li><li>Use a tint alone to mark a boundary: add a pencil 55% line</li><li>Use lake blue for primary buttons or large fills</li><li>Add hues outside the palette (orange, yellow, purple)</li><li>Invent a new shade: use a strength of the four</li></ul></div>
       </div>
     </div>
   </div>
@@ -516,7 +516,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <dl class="spec">
         <div><dt>Text contrast</dt><dd>All running text meets WCAG AAA (7:1 or more) and APCA Lc 75 or more. The one AA pairing, lake on lake 12%, is kept for bold or large text only.</dd></div>
         <div><dt>Sunlight and glare</dt><dd>Teachers read outdoors and on dim, low-cost screens. High-contrast dark-on-light text survives screen glare; sky white avoids the harsh glare of pure white indoors.</dd></div>
-        <div><dt>Colour blindness</dt><dd>Evergreen and lake blue stay distinct for red-green colour blindness because blue is unaffected, jacaranda shifts toward blue (#759EF3), so it never sits beside lake blue as a different meaning; it stays 6.2:1 from evergreen. We still never use colour alone: links are underlined, statuses have words or icons.</dd></div>
+        <div><dt>Colour blindness</dt><dd>Evergreen and lake blue stay distinct for red-green colour blindness because blue is unaffected, acacia gold stays a clear warm yellow (#DAC442), 9.3:1 from evergreen. We still never use colour alone: links are underlined, statuses have words or icons.</dd></div>
         <div><dt>Similar darks</dt><dd>Evergreen and pencil black are almost equally dark (1.2:1). They are never placed side by side to mean different things, never used as text on each other, and never adjacent in charts.</dd></div>
         <div><dt>Controls</dt><dd>Buttons and focus rings need 3:1 against their surroundings: evergreen on sky is 15.1:1, lake on sky 7.7:1, and borders that mark a control use pencil 55% (3.3:1). Focus is a 2px evergreen outline, offset 3px. Touch targets are at least 44 by 44px.</dd></div>
         <div><dt>Quiet tints</dt><dd>Evergreen 10% and lake 12% panels are only 1.2:1 against sky, so on a dim screen they can vanish. They group content but never carry meaning alone: when a panel edge matters, it gets a pencil 55% border, and its text is full-strength pencil.</dd></div>
@@ -645,7 +645,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="pg__side"><h2 class="pg__t">Shape and controls</h2><p class="pg__lead">Gently rounded corners and no shadows. Controls 6px, cards and images 10px.</p></div>
     <div class="pg__main">
       <div class="els">
-        <div class="el"><div class="el__s"><a class="btn btn--accent" href="#elements">Send Hi on WhatsApp</a></div><div><h4>Accent button</h4><p class="cap">Jacaranda violet with bold evergreen text, 6px corners. The single most important action on a screen; at most one per screen.</p></div></div>
+        <div class="el"><div class="el__s"><a class="btn btn--accent" href="#elements">Send Hi on WhatsApp</a></div><div><h4>Accent button</h4><p class="cap">Acacia gold with evergreen text, 6px corners. The single most important action on a screen; at most one per screen.</p></div></div>
         <div class="el"><div class="el__s"><a class="btn btn--primary" href="#elements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Send Hi on WhatsApp</a></div><div><h4>Primary button</h4><p class="cap">Evergreen with a white label, 48px tall, sentence case. One per view.</p></div></div>
         <div class="el"><div class="el__s"><a class="btn btn--secondary" href="#elements">Watch the film</a><a class="btn btn--text" href="#elements">Read the FAQ</a></div><div><h4>Secondary and text buttons</h4><p class="cap">Lake blue outline for a second action, underlined lake-blue text for a third.</p></div></div>
         <div class="el el--dark"><div class="el__s"><a class="btn btn--onDark" href="#elements">Send Hi on WhatsApp</a></div><div><h4>On dark grounds</h4><p class="cap">Sky white button with an evergreen label.</p></div></div>
@@ -748,7 +748,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="pg__main">
 <div class="code">:root{
   <b>/* colour: four base colours and one accent */</b>
-  --evergreen:#0A261C;  --pencil:#2B2D2F;  --sky:#F4F8FB;  --lake:#24527A;  --jacaranda:#A493F5;
+  --evergreen:#0A261C;  --pencil:#2B2D2F;  --sky:#F4F8FB;  --lake:#24527A;  --acacia:#F2B33D;
   <b>/* strengths of the four */</b>
   --pencil-85:color-mix(in srgb,var(--pencil) 85%,var(--sky));
   --sky-85:color-mix(in srgb,var(--sky) 85%,var(--evergreen));
