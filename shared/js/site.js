@@ -173,22 +173,23 @@
      right; last, the notch's corners round. Steps overlap slightly so it reads as one planned motion. */
   /* once both buttons are in, one line traces them as an S: down the watch button's left side, along its bottom,
      up through the gap between the buttons, along the WhatsApp button's top and down its right side, in one stroke.
-     It holds a moment and fades, so no border stays behind. */
+     The line stays, and is redrawn to fit if the window is resized. */
   function traceButtons(box,b1,b2){
-    var o=5, rr=6+o, base=box.getBoundingClientRect(), NS='http://www.w3.org/2000/svg';
-    function r(el){var q=el.getBoundingClientRect();return{L:q.left-base.left-o,T:q.top-base.top-o,R:q.right-base.left+o,B:q.bottom-base.top+o}}
-    var a=r(b1), b=r(b2), A=' A'+rr+' '+rr+' 0 0 ';
-    var m=(a.R+b.L)/2;
-    var d='M'+a.L+' '+(a.T+rr)+' V'+(a.B-rr)+A+'0 '+(a.L+rr)+' '+a.B+' H'+(m-rr)+A+'0 '+m+' '+(a.B-rr)+
-          ' V'+(b.T+rr)+A+'1 '+(m+rr)+' '+b.T+' H'+(b.R-rr)+A+'1 '+b.R+' '+(b.T+rr)+' V'+(b.B-rr);
+    var o=5, rr=6+o, NS='http://www.w3.org/2000/svg', A=' A'+rr+' '+rr+' 0 0 ';
+    function shape(){
+      var base=box.getBoundingClientRect();
+      function r(el){var q=el.getBoundingClientRect();return{L:q.left-base.left-o,T:q.top-base.top-o,R:q.right-base.left+o,B:q.bottom-base.top+o}}
+      var a=r(b1), b=r(b2), m=(a.R+b.L)/2;
+      return 'M'+a.L+' '+(a.T+rr)+' V'+(a.B-rr)+A+'0 '+(a.L+rr)+' '+a.B+' H'+(m-rr)+A+'0 '+m+' '+(a.B-rr)+
+             ' V'+(b.T+rr)+A+'1 '+(m+rr)+' '+b.T+' H'+(b.R-rr)+A+'1 '+b.R+' '+(b.T+rr)+' V'+(b.B-rr);
+    }
     var svg=document.createElementNS(NS,'svg'), path=document.createElementNS(NS,'path');
     svg.setAttribute('class','hero__trace'); svg.setAttribute('aria-hidden','true');
-    path.setAttribute('d',d); svg.appendChild(path); box.appendChild(svg);
+    path.setAttribute('d',shape()); svg.appendChild(path); box.appendChild(svg);
     var len=path.getTotalLength();
-    gsap.set(path,{strokeDasharray:len,strokeDashoffset:len});
-    gsap.timeline({onComplete:function(){svg.remove()}})
-      .to(path,{strokeDashoffset:0,duration:1.6,ease:'power1.inOut'})
-      .to(svg,{opacity:0,duration:.6,ease:EASE},'+=1');
+    gsap.fromTo(path,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:1.6,ease:'power1.inOut',
+      onComplete:function(){gsap.set(path,{clearProps:'strokeDasharray,strokeDashoffset'})}});
+    addEventListener('resize',function(){path.setAttribute('d',shape())},{passive:true});
   }
   function showHero(){
     var tl=gsap.timeline({delay:.2,onComplete:function(){ScrollTrigger.refresh()}});
