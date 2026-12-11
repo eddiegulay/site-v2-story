@@ -163,106 +163,108 @@
 
   if(rm){html.classList.add('past-hero');return}
 
-  /* the headline fades in where it stands in the cutout, then the line under it */
-  var heroLines=$$('.hero__t .ln>span');
-  var cta=$('.hero__cta'), ctaBtns=cta?$$('.btn',cta):[], HERO={br:1,redraw:function(){}};
-  gsap.set(heroLines,{opacity:0});
-  if(cta) gsap.set(ctaBtns,{opacity:0});
-  /* the headline arrives; the frame's bottom right corner squares off; a notch grows leftward from it just wide
-     enough for the watch button, which fades in; the notch grows again as the WhatsApp button pushes in from the
-     right; last, the notch's corners round. Steps overlap slightly so it reads as one planned motion. */
-  /* once both buttons are in, one line traces them as an S: down the watch button's left side, along its bottom,
-     up through the gap between the buttons, along the WhatsApp button's top and down its right side, in one stroke.
-     The line stays, and is redrawn to fit if the window is resized. */
-  function traceButtons(box,b1,b2){
-    var o=5, rr=6+o, NS='http://www.w3.org/2000/svg', A=' A'+rr+' '+rr+' 0 0 ';
-    function shape(){
-      var base=box.getBoundingClientRect();
-      function r(el){var q=el.getBoundingClientRect();return{L:q.left-base.left-o,T:q.top-base.top-o,R:q.right-base.left+o,B:q.bottom-base.top+o}}
-      var a=r(b1), b=r(b2), m=(a.R+b.L)/2;
-      return 'M'+a.L+' '+(a.T+rr)+' V'+(a.B-rr)+A+'0 '+(a.L+rr)+' '+a.B+' H'+(m-rr)+A+'0 '+m+' '+(a.B-rr)+
-             ' V'+(b.T+rr)+A+'1 '+(m+rr)+' '+b.T+' H'+(b.R-rr)+A+'1 '+b.R+' '+(b.T+rr)+' V'+(b.B-rr);
-    }
-    var svg=document.createElementNS(NS,'svg'), path=document.createElementNS(NS,'path');
-    svg.setAttribute('class','hero__trace'); svg.setAttribute('aria-hidden','true');
-    path.setAttribute('d',shape()); svg.appendChild(path); box.appendChild(svg);
-    var len=path.getTotalLength();
-    gsap.fromTo(path,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:1.6,ease:'power1.inOut',
-      onComplete:function(){gsap.set(path,{clearProps:'strokeDasharray,strokeDashoffset'});watchScroll()}});
-    addEventListener('resize',function(){path.setAttribute('d',shape())},{passive:true});
-    /* scrolling away plays the arrival backwards: the line retracts, the WhatsApp button pushes out, the watch
-       button fades (the notch keeps its rounded corners), the notch closes into the corner and the frame corner rounds again. */
-    var notch=$('.hero__notch',box), ex=null;
-    function buildExit(){
-      var len=path.getTotalLength(), W=box.offsetWidth, sh=b2.offsetWidth+parseFloat(getComputedStyle(box).columnGap||12);
-      return gsap.timeline({paused:true,onReverseComplete:function(){
-          gsap.set(path,{clearProps:'strokeDasharray,strokeDashoffset'});gsap.set(notch,{clearProps:'width'});box.style.pointerEvents=''}})
-        .set(box,{pointerEvents:'none'})
-        .fromTo(path,{strokeDasharray:len,strokeDashoffset:0},{strokeDashoffset:len,duration:.5,ease:'power1.in'})
-        .to(b2,{x:24,opacity:0,duration:.45,ease:'power2.inOut'},'+=.05')
-        .to(notch,{width:W-sh,duration:.45,ease:'power2.inOut'},'<')
-        .to(b1,{x:sh,duration:.45,ease:'power2.inOut'},'<')
-        .to(b1,{opacity:0,duration:.25,ease:'power1.in'})
-        .to(notch,{width:0,duration:.4,ease:'power2.in'})
-        .to(HERO,{br:1,duration:.3,ease:'power2.inOut',onUpdate:function(){HERO.redraw()}});
-    }
-    /* the scroll drives it: each position in the first part of the hero's scroll maps to one moment of the exit */
-    function watchScroll(){
-      HERO.onP=function(p){
-        var t=Math.min(1,Math.max(0,(p-.01)/.29));
-        if(!ex){if(t===0) return; ex=buildExit()}
-        ex.progress(t);
-        if(t===0){gsap.set(path,{clearProps:'strokeDasharray,strokeDashoffset'});gsap.set(notch,{clearProps:'width'});box.style.pointerEvents='';ex.kill();ex=null}
-      };
-      HERO.redraw();
-    }
-  }
-  function showHero(){
-    var tl=gsap.timeline({delay:.2,onComplete:function(){ScrollTrigger.refresh()}});
-    tl.to(heroLines,{opacity:1,duration:.7,ease:EASE,stagger:.08});
-    if(cta&&ctaBtns.length===2){
-      var watch=ctaBtns[0], wa=ctaBtns[1];
-      var notch=$('.hero__notch',cta), W=cta.offsetWidth, shift=wa.offsetWidth+parseFloat(getComputedStyle(cta).columnGap||12);
-      gsap.set(watch,{x:shift});
-      gsap.set(wa,{x:24});
-      /* one thing moves at a time: corner squares, notch grows to fit the watch button, the button arrives,
-         the notch's corners round in (the pause), then the WhatsApp button pushes in */
-      tl.to(HERO,{br:0,duration:.45,ease:'power2.inOut',onUpdate:function(){HERO.redraw()}},'+=.15')
-        .fromTo(notch,{width:0},{width:W-shift,duration:.65,ease:EASE},'+=.1')
-        .to(watch,{opacity:1,duration:.45,ease:'power1.out'})
-        .to(cta,{'--r':'10px',duration:.55,ease:'power2.inOut'})
-        .to(notch,{width:W,duration:.75,ease:'power2.inOut'},'+=.15')
-        .to(watch,{x:0,duration:.75,ease:'power2.inOut'},'<')
-        .to(wa,{x:0,duration:.75,ease:'power2.inOut'},'<')
-        .to(wa,{opacity:1,duration:.45,ease:'power1.out'},'<.35')
-        .add(function(){cta.classList.add('in');gsap.set(notch,{clearProps:'width'})})
-        .add(function(){traceButtons(cta,watch,wa)},'+=.3');
-      addEventListener('scroll',function skip(){removeEventListener('scroll',skip);if(tl.isActive())tl.progress(1)},{passive:true});
-    }
-  }
-  (document.fonts&&document.fonts.load?document.fonts.load('600 1em "Lexend"'):Promise.resolve()).then(showHero,showHero);
-
-  /* ---------- hero: the headline sits on the video inside the sky frame; scrolling opens the frame to full bleed
-     while the headline fades, then the belief arrives over the dimmed video ---------- */
+  /* ---------- hero: one unit.
+     The video is clipped by one outline: the frame, its rounded corners and the notch cut into its bottom right
+     corner. Nothing is painted over the video, so the notch and the frame cannot drift apart.
+     Every moving part is a number in S; render() is the only thing that touches the page.
+     Two drivers write S: the load timeline (plays once) and the scroll position (scrubbed, both ways). ---------- */
   (function(){
-    var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), vid=$('.hero__video'), clip=$('video',vid), bel=$('.hero__belief'), cta=$('.hero__cta');
-    if(!sec||!stage||!head) return;
-    var G=null, pr={p:0};
-    HERO.redraw=function(){set(pr.p)};
+    var sec=$('.hero'), stage=$('.hero__stage'), vid=$('.hero__video'), clip=$('video',vid), head=$('.hero__head'),
+        bel=$('.hero__belief'), lines=$$('.hero__t .ln>span'), cta=$('.hero__cta');
+    if(!sec||!stage||!vid) return;
+    var watch=cta&&$('.hero__watch',cta), wa=cta&&$$('.btn',cta)[1], line=cta&&$('.hero__line path',cta);
+    var RAD=10, PAD=14;
+    /* load state: br = frame's bottom right corner (1 round, 0 square), grow = notch to watch width,
+       watch/waOp = opacities, nr = notch corners (0 square, 1 round), push = WhatsApp in, line = drawn */
+    var S={br:1,grow:0,watch:0,nr:0,push:0,wa:0,line:0};
+    var G=null, P=0, introDone=false, intro=null;
+
     function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))}
     function smooth(t){return t*t*(3-2*t)}
-    function measure(){var cs=getComputedStyle(stage);G={ft:parseFloat(cs.paddingTop),fs:parseFloat(cs.paddingLeft)}}
-    function set(p){
-      if(!G) return;
-      var k=smooth(seg(p,.02,.45)), f=G.fs*(1-k), t=G.ft*(1-k);
-      vid.style.clipPath='inset('+t.toFixed(1)+'px '+f.toFixed(1)+'px '+f.toFixed(1)+'px round '+(10*(1-k)).toFixed(1)+'px '+(10*(1-k)).toFixed(1)+'px '+(10*(1-k)*HERO.br).toFixed(1)+'px '+(10*(1-k)).toFixed(1)+'px)';
-      var h=seg(p,.04,.3); gsap.set(head,{opacity:1-h,y:-24*h});
-      if(clip) gsap.set(clip,{scale:1.12-.12*smooth(seg(p,0,.6))});
-      vid.style.setProperty('--dim',seg(p,.5,.62));
-      var b=seg(p,.56,.7); gsap.set(bel,{opacity:b,y:24*(1-b)}); if(HERO.onP) HERO.onP(p);
+    function f2(n){return Math.round(n*100)/100}
+
+    function measure(){
+      var cs=getComputedStyle(stage);
+      G={W:stage.clientWidth,H:stage.clientHeight,ft:parseFloat(cs.paddingTop),fs:parseFloat(cs.paddingLeft)};
+      if(cta&&watch&&wa){
+        var gap=wa.offsetLeft-(watch.offsetLeft+watch.offsetWidth);
+        G.full=cta.offsetWidth; G.shift=wa.offsetWidth+gap; G.first=G.full-G.shift; G.nh=cta.offsetHeight;
+        /* the S line: down the watch button's left, along its bottom, up the gap, along WhatsApp's top, down its right */
+        var o=5, rr=6+o, A=' A'+rr+' '+rr+' 0 0 ';
+        var aL=watch.offsetLeft-o, aT=watch.offsetTop-o, aR=watch.offsetLeft+watch.offsetWidth+o, aB=watch.offsetTop+watch.offsetHeight+o;
+        var bL=wa.offsetLeft-o, bT=wa.offsetTop-o, bR=wa.offsetLeft+wa.offsetWidth+o, bB=wa.offsetTop+wa.offsetHeight+o, m=(aR+bL)/2;
+        line.setAttribute('d','M'+aL+' '+(aT+rr)+' V'+(aB-rr)+A+'0 '+(aL+rr)+' '+aB+' H'+(m-rr)+A+'0 '+m+' '+(aB-rr)+
+          ' V'+(bT+rr)+A+'1 '+(m+rr)+' '+bT+' H'+(bR-rr)+A+'1 '+bR+' '+(bT+rr)+' V'+(bB-rr));
+        G.len=line.getTotalLength();
+        line.style.strokeDasharray=G.len;
+      }
     }
-    gsap.to(pr,{p:1,ease:'none',onUpdate:function(){set(pr.p)},scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.8,
-      onRefresh:function(){measure();set(pr.p)}}});
+
+    /* the exit, as a pure function of scroll: line retracts, WhatsApp pushes out, watch fades,
+       notch closes (keeping its round corners), then the frame corner rounds again */
+    function exitState(e){
+      return {line:1-seg(e,0,.25),push:1-seg(e,.27,.5),wa:1-seg(e,.27,.35),watch:1-seg(e,.5,.64),
+              grow:1-seg(e,.62,.86),nr:1,br:seg(e,.88,1)};
+    }
+
+    function outline(k,st){
+      var W=G.W,H=G.H,f=G.fs*(1-k),t=G.ft*(1-k),R=RAD*(1-k),x0=f,y0=t,x1=W-f,y1=H-f;
+      var nw=G.full?(G.first*st.grow+G.shift*st.push):0, nh=G.nh||0;
+      var d='M'+f2(x0+R)+' '+f2(y0)+' H'+f2(x1-R)+' A'+R+' '+R+' 0 0 1 '+f2(x1)+' '+f2(y0+R);
+      if(nw>.5){
+        var r=Math.min(RAD*st.nr*(1-k),nw/2,nh/2);
+        d+=' V'+f2(y1-nh-r)+' A'+f2(r)+' '+f2(r)+' 0 0 1 '+f2(x1-r)+' '+f2(y1-nh)+
+           ' H'+f2(x1-nw+r)+' A'+f2(r)+' '+f2(r)+' 0 0 0 '+f2(x1-nw)+' '+f2(y1-nh+r)+
+           ' V'+f2(y1-r)+' A'+f2(r)+' '+f2(r)+' 0 0 1 '+f2(x1-nw-r)+' '+f2(y1);
+      }else{
+        var rb=R*st.br;
+        d+=' V'+f2(y1-rb)+' A'+f2(rb)+' '+f2(rb)+' 0 0 1 '+f2(x1-rb)+' '+f2(y1);
+      }
+      return d+' H'+f2(x0+R)+' A'+R+' '+R+' 0 0 1 '+f2(x0)+' '+f2(y1-R)+' V'+f2(y0+R)+' A'+R+' '+R+' 0 0 1 '+f2(x0+R)+' '+f2(y0)+' Z';
+    }
+
+    function render(){
+      if(!G) return;
+      var p=P, k=smooth(seg(p,.02,.45)), e=seg(p,.01,.3);
+      var st=(introDone&&e>0)?exitState(e):S;
+      vid.style.clipPath="path('"+outline(k,st)+"')";
+      if(cta&&G.full){
+        var dx=G.fs*k;
+        cta.style.transform='translate('+f2(dx)+'px,'+f2(dx)+'px)';
+        watch.style.opacity=st.watch; watch.style.transform='translateX('+f2(G.shift*(1-st.push))+'px)';
+        wa.style.opacity=st.wa; wa.style.transform='translateX('+f2(24*(1-st.push))+'px)';
+        line.style.strokeDashoffset=f2(G.len*(1-st.line));
+        cta.style.pointerEvents=(st.push===1&&st.watch===1)?'auto':'none';
+      }
+      var h=seg(p,.04,.3); head.style.opacity=1-h; head.style.transform='translateY('+f2(-24*h)+'px)';
+      if(clip) clip.style.transform='scale('+(1.12-.12*smooth(seg(p,0,.6))).toFixed(4)+')';
+      vid.style.setProperty('--dim',seg(p,.5,.62));
+      var b=seg(p,.56,.7); bel.style.opacity=b; bel.style.transform='translateY('+f2(24*(1-b))+'px)';
+    }
+
+    /* driver 1: page load */
+    gsap.set(lines,{opacity:0});
+    function load(){
+      measure(); render();
+      intro=gsap.timeline({delay:.2,onUpdate:render,onComplete:function(){introDone=true;render()}});
+      intro.to(lines,{opacity:1,duration:.7,ease:EASE,stagger:.08});
+      if(cta&&G.full){
+        intro.to(S,{br:0,duration:.45,ease:'power2.inOut'},'+=.15')
+          .to(S,{grow:1,duration:.65,ease:EASE},'+=.1')
+          .to(S,{watch:1,duration:.45,ease:'power1.out'})
+          .to(S,{nr:1,duration:.55,ease:'power2.inOut'})
+          .to(S,{push:1,duration:.75,ease:'power2.inOut'},'+=.15')
+          .to(S,{wa:1,duration:.45,ease:'power1.out'},'<.35')
+          .to(S,{line:1,duration:1.6,ease:'power1.inOut'},'+=.3');
+      }
+    }
+    (document.fonts&&document.fonts.load?document.fonts.load('600 1em "Lexend"'):Promise.resolve()).then(load,load);
+
+    /* driver 2: scroll. Scrolling before the load sequence ends finishes it first, so the drivers never fight. */
+    var pr={p:0};
+    gsap.to(pr,{p:1,ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.8,
+      onRefresh:function(){measure();render()}},
+      onUpdate:function(){P=pr.p; if(P>.005&&intro&&!introDone) intro.progress(1); render()}});
   })();
 
   /* arrivals: rise 24px and fade in, once */
