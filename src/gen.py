@@ -291,7 +291,7 @@ footer=f'''
 chrome=f'''
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{MARK}</svg>
 <div class="grain" aria-hidden="true"></div>
-<div class="loader" aria-hidden="true"><svg class="loader__mark"><use href="#twiga-mark"/></svg></div>
+<div class="loader" aria-hidden="true"></div>
 <header class="top">
   <div class="top__bar">
     <nav class="top__side top__side--l" aria-label="Twiga community"><a href="https://ai.or.tz/" target="_blank" rel="noopener">Tanzania AI Community</a></nav>
@@ -366,7 +366,7 @@ page=f'''<!doctype html>
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
-<script>document.documentElement.className+=' js';if(/[?&]review=1/.test(location.search))document.documentElement.className+=' review';</script>
+<script>(function(d){{d.className+=' js';if(/[?&]review=1/.test(location.search))d.className+=' review';try{{if(sessionStorage.getItem('tw-intro')||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('tw-intro','1')}}catch(e){{return}}d.className+=' intro';setTimeout(function(){{if(d.classList.contains('intro')){{d.classList.remove('intro','intro-l');d.classList.add('loaded')}}}},4000)}})(document.documentElement);</script>
 </head>
 <body>
 {chrome}
