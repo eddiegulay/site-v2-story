@@ -179,17 +179,15 @@ html.js.past-hero .rail{opacity:1}
 .hero__video video{width:100%;height:100%;object-fit:cover}
 .hero__video::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--dim,0);background:linear-gradient(180deg,rgba(10,38,28,0) 36%,rgba(10,38,28,.8)),linear-gradient(90deg,rgba(10,38,28,.4),rgba(10,38,28,0) 62%)}
 .hero__video::after{content:"";position:absolute;inset:0;background:rgba(10,38,28,.4);opacity:var(--dim,0)}
-.hero__head{position:absolute;left:0;bottom:0;background:var(--sky);padding:5.5vh 56px calc(var(--fs) + 6vh) var(--pad)}
+.hero__head{position:absolute;z-index:2;left:calc(var(--fs) + 4vw);top:calc(var(--ft) + 10vh)}
+.hero__shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,38,28,.72),rgba(10,38,28,0) 55%)}
 .hero__mark{position:absolute;left:0;right:0;top:56%;bottom:0;pointer-events:none}
-html.js:not(.rm) .hero__head{z-index:0;background:none}
-html.js:not(.rm) .hero__t .ln>span,html.js:not(.rm) .hero__sub{transition:clip-path .16s linear}
 html.js:not(.rm) .hero__video{z-index:1}
 html.js:not(.rm) .hero__belief{z-index:2}
 .hero__belief{position:absolute;left:var(--pad);bottom:13vh;max-width:640px;color:var(--sky)}
 .hero__belief .label{color:var(--sky-85)}
 .hero__bp{margin-top:var(--s4);color:var(--sky-85);max-width:31em}
-.hero__t{font:600 min(10vh,7vw)/.98 var(--font);letter-spacing:-.035em;color:var(--pencil);margin-left:-.04em}
-.hero__t .ln:last-child{color:var(--evergreen)}
+.hero__t{font:600 min(10vh,7vw)/.98 var(--font);letter-spacing:-.035em;color:var(--sky);margin-left:-.04em}
 .ln{display:block;overflow:hidden;padding:.02em .06em .12em;margin-bottom:-.1em}
 .ln>span{display:block}
 .hero__sub{max-width:24em;margin-top:3.6vh;font:400 clamp(17px,1.4vw,20px)/1.5 var(--font);color:var(--pencil)}
@@ -337,7 +335,6 @@ html.js:not(.rm) .quote__t .ln>span{opacity:0;transform:translateY(24px)}
 html:not(.js) .hero,html.rm .hero{height:auto}
 html:not(.js) .hero__stage,html.rm .hero__stage{position:relative;height:auto;overflow:visible;padding:0}
 html:not(.js) .hero__video,html.rm .hero__video{position:relative;inset:auto;height:100vh;height:100svh;clip-path:inset(var(--ft) var(--fs) var(--fs) round var(--r-card))}
-html:not(.js) .hero__head,html.rm .hero__head{bottom:auto;top:100vh;top:100svh;transform:translateY(-100%);border-top-right-radius:var(--r-card)}
 html:not(.js) .hero__belief,html.rm .hero__belief{position:relative;left:auto;bottom:auto;margin:var(--s9) auto var(--s8);padding:0 var(--pad);color:var(--pencil)}
 html:not(.js) .hero__belief .label,html.rm .hero__belief .label{color:var(--pencil-85)}
 html:not(.js) .hero__bt,html.rm .hero__bt{color:var(--evergreen)}
@@ -361,7 +358,7 @@ html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
   .gaps__p,.film__p,.row__p,.foot__lead,.hero__bp,.pair__p{font-size:18px}
   .hero__stage{--ft:72px}
   .hero__t{font-size:min(9vh,11.5vw)}
-  .hero__head{padding:4vh 24px calc(var(--fs) + 4vh) var(--pad)}
+  .hero__head{left:calc(var(--fs) + 20px);right:calc(var(--fs) + 20px)}
   .hero__belief{right:var(--pad)}
   .facts__l{grid-template-columns:1fr}
   .row__photo{aspect-ratio:4/5}

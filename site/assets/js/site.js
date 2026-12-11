@@ -171,59 +171,20 @@
   }
   (document.fonts&&document.fonts.load?document.fonts.load('600 1em "Lexend"'):Promise.resolve()).then(showHero,showHero);
 
-  /* ---------- hero: one frame shape, cutout included, squeezes open to full bleed ----------
-     The video is clipped to one polygon: the sky border plus a notch at the bottom left, cut into one band per line
-     of the headline. Scrolling down, the bands close right to left from the bottom, so the video wipes the words away
-     line by line while the border closes; scrolling up plays it back, top line first. Each line is trimmed at the
-     last whole letter left of the edge, so letters leave and return one at a time and never show cut in half. */
+  /* ---------- hero: the headline sits on the video inside the sky frame; scrolling opens the frame to full bleed
+     while the headline fades, then the belief arrives over the dimmed video ---------- */
   (function(){
     var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), vid=$('.hero__video'), clip=$('video',vid), bel=$('.hero__belief');
     if(!sec||!stage||!head) return;
-    var parts=$$('.hero__t .ln',head).concat($$('.hero__sub',head)), G=null, pr={p:0};
-    var texts=parts.map(function(el){return el.classList.contains('ln')?el.firstElementChild:el});
+    var G=null, pr={p:0};
     function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))}
     function smooth(t){return t*t*(3-2*t)}
-    function px(x,y){return x.toFixed(1)+'px '+y.toFixed(1)+'px'}
-    function letters(el){
-      var re=el.getBoundingClientRect(), rs=stage.getBoundingClientRect(), fz=parseFloat(getComputedStyle(el).fontSize), lines=[], rg=document.createRange();
-      var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), nd;
-      while((nd=tw.nextNode())) for(var i=0;i<nd.length;i++){
-        if(/\s/.test(nd.data[i])) continue;
-        rg.setStart(nd,i); rg.setEnd(nd,i+1); var r=rg.getBoundingClientRect(); if(!r.width) continue;
-        var ln=null; for(var j=0;j<lines.length;j++) if(Math.abs(lines[j].t-(r.top-re.top))<fz*.5){ln=lines[j];break}
-        if(!ln){ln={t:r.top-re.top,b:r.bottom-re.top,ends:[]};lines.push(ln)}
-        ln.b=Math.max(ln.b,r.bottom-re.top); ln.ends.push(r.right-re.left);
-      }
-      lines.sort(function(a,b){return a.t-b.t});
-      return {x:re.left-rs.left,w:re.width,h:re.height,over:fz*.45,lines:lines};
-    }
-    function measure(){
-      var rs=stage.getBoundingClientRect(), rh=head.getBoundingClientRect(), cs=getComputedStyle(stage);
-      var box=parts.map(function(el){var r=el.getBoundingClientRect();return {t:r.top-rs.top,b:r.bottom-rs.top}});
-      var cuts=[rh.top-rs.top];
-      for(var i=1;i<box.length;i++) cuts.push((box[i-1].b+box[i].t)/2);
-      G={w:rs.width,h:rs.height,ft:parseFloat(cs.paddingTop),fs:parseFloat(cs.paddingLeft),r:rh.right-rs.left,cuts:cuts,letters:texts.map(letters)};
-    }
-    function trim(el,m,edge){
-      var x=edge-m.x, o=m.over, ys=[-o], pts=[], i;
-      for(i=1;i<m.lines.length;i++) ys.push((m.lines[i-1].b+m.lines[i].t)/2);
-      ys.push(m.h+o);
-      for(i=0;i<m.lines.length;i++){
-        var e=m.lines[i].ends, cut=0, all=true;
-        for(var j=0;j<e.length;j++){ if(e[j]<=x) cut=Math.max(cut,e[j]); else all=false }
-        cut=all?m.w+o:cut+1;
-        pts.push(px(cut,ys[i]),px(cut,ys[i+1]));
-      }
-      el.style.clipPath='polygon('+px(-o,-o)+','+pts.join(',')+','+px(-o,m.h+o)+')';
-    }
+    function measure(){var cs=getComputedStyle(stage);G={ft:parseFloat(cs.paddingTop),fs:parseFloat(cs.paddingLeft)}}
     function set(p){
       if(!G) return;
-      var n=G.cuts.length, k=smooth(seg(p,.02,.45)), L=G.fs*(1-k), T=G.ft*(1-k), R=G.w-L, B=G.h-G.fs*(1-k);
-      var xs=G.cuts.map(function(c,i){var j=n-1-i, r=smooth(seg(p,.03+j*.06,.15+j*.06)); return L+(G.r-G.fs)*(1-r)});
-      var pts=[px(L,T),px(R,T),px(R,B),px(xs[n-1],B)];
-      for(var i=n-1;i>=0;i--){var top=Math.min(G.cuts[i],B); pts.push(px(xs[i],top)); pts.push(px(i?xs[i-1]:L,top))}
-      vid.style.clipPath='polygon('+pts.join(',')+')';
-      texts.forEach(function(el,i){ if(p<=0) el.style.clipPath=''; else trim(el,G.letters[i],xs[i]) });
+      var k=smooth(seg(p,.02,.45)), f=G.fs*(1-k), t=G.ft*(1-k);
+      vid.style.clipPath='inset('+t.toFixed(1)+'px '+f.toFixed(1)+'px '+f.toFixed(1)+'px round '+(10*(1-k)).toFixed(1)+'px)';
+      var h=seg(p,.04,.3); gsap.set(head,{opacity:1-h,y:-24*h});
       if(clip) gsap.set(clip,{scale:1.12-.12*smooth(seg(p,0,.6))});
       vid.style.setProperty('--dim',seg(p,.5,.62));
       var b=seg(p,.56,.7); gsap.set(bel,{opacity:b,y:24*(1-b)});

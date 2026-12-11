@@ -187,7 +187,7 @@ def hero(t):
     return f'''
 <section class="hero" id="top" data-ch="0">
   <div class="hero__stage">
-    <div class="hero__video"><video muted loop playsinline preload="none" poster="assets/media/hero-teach-poster.jpg" aria-label="{t['hero_alt']}"><source media="(max-width:760px)" data-src="assets/media/hero-teach-720.mp4" type="video/mp4"><source data-src="assets/media/hero-teach-1280.mp4" type="video/mp4"></video></div>
+    <div class="hero__video"><video muted loop playsinline preload="none" poster="assets/media/hero-teach-poster.jpg" aria-label="{t['hero_alt']}"><source media="(max-width:760px)" data-src="assets/media/hero-teach-720.mp4" type="video/mp4"><source data-src="assets/media/hero-teach-1280.mp4" type="video/mp4"></video><i class="hero__shade" aria-hidden="true"></i></div>
     <div class="hero__head">
       <h1 class="hero__t" aria-label="{t['hero_aria']}">{lines(t['hero_t'])}</h1>
     </div>
