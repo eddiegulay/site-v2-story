@@ -7,10 +7,13 @@
   var mobile=window.matchMedia('(max-width:760px)').matches;
 
   /* ---------- chrome that works without gsap ---------- */
-  var menuBtn=$('.top__menu'), menu=$('#menu'), menuVeil=document.createElement('div'); menuVeil.className='menu-veil'; document.body.appendChild(menuVeil);
-  function setMenu(o){menu.classList.toggle('open',o);menuVeil.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'Close':'Menu'}
-  menuBtn.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
-  menuVeil.addEventListener('click',function(){setMenu(false)});
+  var topBar=$('.top__bar'), brand=$('.top__brand');
+  function setMenu(o){topBar.classList.toggle('open',o)}
+  /* touch has no hover: the first tap on the mark opens the links, the next one goes to the top */
+  brand.addEventListener('click',function(e){if(!window.matchMedia('(hover:none)').matches)return; if(!topBar.classList.contains('open')){e.preventDefault();setMenu(true)}else setMenu(false)});
+  document.addEventListener('click',function(e){if(!topBar.contains(e.target))setMenu(false)});
+  /* once the loader lifts the links show by themselves: in after 2s, out after 10s more (desktop only, where they sit beside the mark) */
+  function peekLinks(){if(window.matchMedia('(hover:hover) and (min-width:761px)').matches){setTimeout(function(){topBar.classList.add('peek');setTimeout(function(){topBar.classList.remove('peek')},10000)},2000)}}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){setMenu(false)}});
 
   /* videos: load and play only when visible */
@@ -128,7 +131,7 @@
     hosts.forEach(function(h){var g=document.createElement('i');g.className='vgrain';g.setAttribute('aria-hidden','true');h.appendChild(g)});
   })();
 
-  if(!window.gsap||!window.ScrollTrigger){html.classList.add('rm','loaded','past-hero');return}
+  if(!window.gsap||!window.ScrollTrigger){html.classList.add('rm','loaded','past-hero');peekLinks();return}
   gsap.registerPlugin(ScrollTrigger);
   if(window.CustomEase){CustomEase.create('tw','0.22,1,0.36,1')}
   var E=window.CustomEase?'tw':'power3.out';
@@ -149,7 +152,7 @@
   /* ---------- loader + hero intro ---------- */
   var heroLines=$$('.hero__t .ln>span'), heroPeek={v:0,f:null}, heroPeep={v:0,f:null};
   function intro(){
-    html.classList.add('loaded');
+    html.classList.add('loaded'); peekLinks();
     if(rm) return;
     setTimeout(loadHero,900);
     /* the headline fades in where it stands (no slide); the clip inside the O appears only once it has settled */
