@@ -195,6 +195,7 @@ html:not(.js) .hero__cta,html.rm .hero__cta{position:static;justify-content:flex
 .hero__mark{position:absolute;left:0;right:0;top:56%;bottom:0;pointer-events:none}
 html.js:not(.rm) .hero__video{z-index:1}
 html.js:not(.rm) .hero__belief{z-index:2}
+.hero__bq .hero__bt{text-indent:-.42em}
 .hero__belief{position:absolute;left:var(--pad);bottom:13vh;max-width:880px;color:var(--sky)}
 .hero__t{font:600 min(10vh,7vw)/.98 var(--font);letter-spacing:-.035em;color:var(--sky);margin-left:-.04em}
 .ln{display:block;overflow:hidden;padding:.02em .06em .12em;margin-bottom:-.1em}

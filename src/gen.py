@@ -196,7 +196,7 @@ def hero(t):
     </div>
     <div class="hero__cta"><svg class="hero__line" aria-hidden="true"><path/></svg><a class="btn btn--primary hero__watch" href="#ch04"><span class="hero__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span><span class="hero__wl">{t['watch']}</span></a><a class="btn btn--secondary" href="{WA}" {EXT}>{t['send_hi']}</a></div>
     <div class="hero__belief">
-      <h2 class="hero__bt">{t['belief_t']}</h2>
+      <blockquote class="hero__bq"><p class="hero__bt">&ldquo;{t['belief_t']}&rdquo;</p></blockquote>
     </div>
   </div>
   <div class="hero__mark" id="ch01" data-ch="1" data-tone="dark"></div>
