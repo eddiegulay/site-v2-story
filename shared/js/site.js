@@ -168,7 +168,6 @@
   gsap.set(heroLines,{opacity:0});
   function showHero(){
     gsap.to(heroLines,{opacity:1,duration:.7,ease:EASE,stagger:.08,delay:.2,onComplete:function(){ScrollTrigger.refresh()}});
-    gsap.to('.hero__sub',{opacity:1,duration:.7,ease:EASE,delay:.6});
   }
   (document.fonts&&document.fonts.load?document.fonts.load('600 1em "Lexend"'):Promise.resolve()).then(showHero,showHero);
 

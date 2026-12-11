@@ -40,7 +40,7 @@ T={
   chapters=['The belief','The gaps','What Twiga is','The film','Join'],
   community='Tanzania AI Community', join_wa='Join on WhatsApp', top='Back to top',
   brand_aria='Twiga, back to top', rail_aria='Chapter progress', chapter='Chapter',
-  hero_t=['Every teacher','deserves a','companion'], hero_aria='Every teacher deserves a companion',
+  hero_t=['A teaching','companion for','every teacher'], hero_aria='A teaching companion for every teacher',
   hero_sub='Twiga is a teaching companion for Tanzania&rsquo;s secondary school teachers, on WhatsApp.',
   hero_alt='A teacher teaching and talking with students in a Tanzanian secondary classroom',
   belief_k='What we believe', belief_t='Teachers shape everything that comes after them.',
@@ -91,7 +91,7 @@ T={
   chapters=['Imani','Mapengo','Twiga ni nini','Filamu','Jiunge'],
   community='Tanzania AI Community', join_wa='Jiunge kwenye WhatsApp', top='Rudi juu',
   brand_aria='Twiga, rudi juu', rail_aria='Sura', chapter='Sura',
-  hero_t=['Kila mwalimu','anastahili','msaidizi'], hero_aria='Kila mwalimu anastahili msaidizi',
+  hero_t=['Msaidizi wa','ufundishaji kwa','kila mwalimu'], hero_aria='Msaidizi wa ufundishaji kwa kila mwalimu',
   hero_sub='Twiga ni msaidizi wa ufundishaji kwa walimu wa shule za sekondari Tanzania, kwenye WhatsApp. Ni bure.',
   hero_alt='Mwalimu akifundisha na kuzungumza na wanafunzi darasani',
   belief_k='Tunachoamini', belief_t='Walimu wanaunda kila kinachokuja baada yao.',
@@ -190,7 +190,6 @@ def hero(t):
     <div class="hero__video"><video muted loop playsinline preload="none" poster="assets/media/hero-teach-poster.jpg" aria-label="{t['hero_alt']}"><source media="(max-width:760px)" data-src="assets/media/hero-teach-720.mp4" type="video/mp4"><source data-src="assets/media/hero-teach-1280.mp4" type="video/mp4"></video></div>
     <div class="hero__head">
       <h1 class="hero__t" aria-label="{t['hero_aria']}">{lines(t['hero_t'])}</h1>
-      <p class="hero__sub">{t['hero_sub']}</p>
     </div>
     <div class="hero__belief">
       {label(t['belief_k'])}
