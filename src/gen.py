@@ -42,6 +42,7 @@ T={
   brand_aria='Twiga, back to top', rail_aria='Chapter progress', chapter='Chapter',
   hero_t=['A teaching','companion for','every teacher'], hero_aria='A teaching companion for every teacher',
   hero_sub='Twiga is a teaching companion for Tanzania&rsquo;s secondary school teachers, on WhatsApp.',
+  watch='Watch what Twiga is',
   hero_alt='A teacher teaching and talking with students in a Tanzanian secondary classroom',
   belief_k='What we believe', belief_t='Teachers shape everything that comes after them.',
   belief_p='Twiga starts from a simple belief. A skilled teacher, given the right support at the right moment, can do extraordinary things for a classroom. So we built a companion that stays beside Tanzania&rsquo;s teachers.',
@@ -93,6 +94,7 @@ T={
   brand_aria='Twiga, rudi juu', rail_aria='Sura', chapter='Sura',
   hero_t=['Msaidizi wa','ufundishaji kwa','kila mwalimu'], hero_aria='Msaidizi wa ufundishaji kwa kila mwalimu',
   hero_sub='Twiga ni msaidizi wa ufundishaji kwa walimu wa shule za sekondari Tanzania, kwenye WhatsApp. Ni bure.',
+  watch='Tazama filamu',
   hero_alt='Mwalimu akifundisha na kuzungumza na wanafunzi darasani',
   belief_k='Tunachoamini', belief_t='Walimu wanaunda kila kinachokuja baada yao.',
   belief_p='Twiga anaanzia kwenye imani rahisi. Mwalimu mahiri, akipata msaada sahihi kwa wakati sahihi, anaweza kufanya mambo makubwa kwa darasa. Kwa hiyo tulijenga msaidizi anayekaa kando ya walimu wa Tanzania.',
@@ -191,6 +193,7 @@ def hero(t):
     <div class="hero__head">
       <h1 class="hero__t" aria-label="{t['hero_aria']}">{lines(t['hero_t'])}</h1>
     </div>
+    <div class="hero__cta"><a class="btn btn--onDark" href="#ch04"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>{t['watch']}</a><a class="btn btn--accent" href="{WA}" {EXT}>{t['send_hi']}</a></div>
     <div class="hero__belief">
       {label(t['belief_k'])}
       <h2 class="hero__bt">{t['belief_t']}</h2>

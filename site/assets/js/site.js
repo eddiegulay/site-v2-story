@@ -174,7 +174,7 @@
   /* ---------- hero: the headline sits on the video inside the sky frame; scrolling opens the frame to full bleed
      while the headline fades, then the belief arrives over the dimmed video ---------- */
   (function(){
-    var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), vid=$('.hero__video'), clip=$('video',vid), bel=$('.hero__belief');
+    var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), vid=$('.hero__video'), clip=$('video',vid), bel=$('.hero__belief'), cta=$('.hero__cta');
     if(!sec||!stage||!head) return;
     var G=null, pr={p:0};
     function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))}
@@ -184,7 +184,7 @@
       if(!G) return;
       var k=smooth(seg(p,.02,.45)), f=G.fs*(1-k), t=G.ft*(1-k);
       vid.style.clipPath='inset('+t.toFixed(1)+'px '+f.toFixed(1)+'px '+f.toFixed(1)+'px round '+(10*(1-k)).toFixed(1)+'px)';
-      var h=seg(p,.04,.3); gsap.set(head,{opacity:1-h,y:-24*h});
+      var h=seg(p,.04,.3); gsap.set([head,cta],{opacity:1-h,y:-24*h}); if(cta) cta.style.visibility=h>=1?'hidden':'';
       if(clip) gsap.set(clip,{scale:1.12-.12*smooth(seg(p,0,.6))});
       vid.style.setProperty('--dim',seg(p,.5,.62));
       var b=seg(p,.56,.7); gsap.set(bel,{opacity:b,y:24*(1-b)});
