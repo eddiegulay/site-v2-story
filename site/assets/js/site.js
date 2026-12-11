@@ -183,7 +183,7 @@
       tl.to(HERO,{br:0,duration:.25,ease:'power1.inOut',onUpdate:function(){HERO.redraw()}},'-=.15')
         .to(cta,{clipPath:'inset(0px 0px 0px '+shift+'px)',duration:.5,ease:EASE})
         .to(watch,{opacity:1,duration:.3,ease:EASE},'-=.15')
-        .to(cta,{clipPath:'inset(0px 0px 0px 0px)',duration:.5,ease:'power2.inOut'},'+=.05')
+        .to(cta,{clipPath:'inset(0px 0px 0px 0px)',duration:.5,ease:'power2.inOut'},'-=.1')
         .to(watch,{x:0,duration:.5,ease:'power2.inOut'},'<')
         .to(wa,{x:0,opacity:1,duration:.5,ease:'power2.inOut'},'<')
         .add(function(){gsap.set(cta,{clearProps:'clipPath'});cta.style.setProperty('--r','0px');cta.classList.add('in')})
