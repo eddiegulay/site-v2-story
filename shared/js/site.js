@@ -176,20 +176,20 @@
     tl.to(heroLines,{opacity:1,duration:.7,ease:EASE,stagger:.08});
     if(cta&&ctaBtns.length===2){
       var watch=ctaBtns[0], wa=ctaBtns[1];
-      var W=cta.offsetWidth, shift=wa.offsetWidth+parseFloat(getComputedStyle(cta).columnGap||12);
-      gsap.set(cta,{clipPath:'inset(0px 0px 0px '+W+'px)'});
+      var notch=$('.hero__notch',cta), W=cta.offsetWidth, shift=wa.offsetWidth+parseFloat(getComputedStyle(cta).columnGap||12);
       gsap.set(watch,{x:shift});
       gsap.set(wa,{x:24});
-      /* one thing moves at a time, with a short hold between steps */
+      /* one thing moves at a time: corner squares, notch grows to fit the watch button, the button arrives,
+         the notch's corners round in (the pause), then the WhatsApp button pushes in */
       tl.to(HERO,{br:0,duration:.45,ease:'power2.inOut',onUpdate:function(){HERO.redraw()}},'+=.15')
-        .to(cta,{clipPath:'inset(0px 0px 0px '+shift+'px)',duration:.65,ease:EASE},'+=.1')
+        .fromTo(notch,{width:0},{width:W-shift,duration:.65,ease:EASE},'+=.1')
         .to(watch,{opacity:1,duration:.45,ease:'power1.out'})
-        .to(cta,{clipPath:'inset(0px 0px 0px 0px)',duration:.75,ease:'power2.inOut'},'+=.35')
+        .to(cta,{'--r':'10px',duration:.55,ease:'power2.inOut'})
+        .to(notch,{width:W,duration:.75,ease:'power2.inOut'},'+=.15')
         .to(watch,{x:0,duration:.75,ease:'power2.inOut'},'<')
         .to(wa,{x:0,duration:.75,ease:'power2.inOut'},'<')
         .to(wa,{opacity:1,duration:.45,ease:'power1.out'},'<.35')
-        .add(function(){gsap.set(cta,{clearProps:'clipPath'});cta.style.setProperty('--r','0px');cta.classList.add('in')},'+=.25')
-        .to(cta,{'--r':'10px',duration:.55,ease:'power2.inOut'});
+        .add(function(){cta.classList.add('in');gsap.set(notch,{clearProps:'width'})});
       addEventListener('scroll',function skip(){removeEventListener('scroll',skip);if(tl.isActive())tl.progress(1)},{passive:true});
     }
   }
