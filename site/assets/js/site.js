@@ -6,12 +6,36 @@
   var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
   var mobile=window.matchMedia('(max-width:760px)').matches;
 
-  /* ---------- chrome that works without gsap ---------- */
-  var menuBtn=$('.top__menu'), menu=$('#menu'), menuVeil=document.createElement('div'); menuVeil.className='menu-veil'; document.body.appendChild(menuVeil);
-  function setMenu(o){menu.classList.toggle('open',o);menuVeil.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'Close':'Menu'}
-  menuBtn.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
-  menuVeil.addEventListener('click',function(){setMenu(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setMenu(false)}});
+  /* ---------- header: links either side of the mark, on hover, on tap (touch) or as a timed peek ---------- */
+  var topBar=$('.top__bar'), mark=$('.top__mark');
+  function openLinks(o){topBar.classList.toggle('open',o)}
+  function peekLinks(wait){
+    if(!window.matchMedia('(hover:hover) and (min-width:761px)').matches) return;
+    setTimeout(function(){topBar.classList.add('peek');setTimeout(function(){topBar.classList.remove('peek')},10000)},wait);
+  }
+  $('.top__brand').addEventListener('click',function(e){
+    if(!window.matchMedia('(hover:none)').matches) return;
+    if(topBar.classList.contains('open')) return openLinks(false);
+    e.preventDefault(); openLinks(true);
+  });
+  document.addEventListener('click',function(e){if(!topBar.contains(e.target))openLinks(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')openLinks(false)});
+
+  /* ---------- opening: on a session's first load (flagged in the head) the mark travels from the centre to the header.
+     Arriving mid-page, a hidden tab, or anything the reader does ends it at once in the final state. ---------- */
+  var firstLoad=html.classList.contains('intro'), opening=firstLoad, openingTl=null;
+  var STOPS=['wheel','touchstart','keydown','pointerdown','scroll','resize'];
+  function watchStops(on){
+    STOPS.forEach(function(t){(on?addEventListener:removeEventListener)(t,endOpening,{passive:true})});
+    document[on?'addEventListener':'removeEventListener']('visibilitychange',endOpening);
+  }
+  function endOpening(){
+    if(!opening) return; opening=false; watchStops(false);
+    if(openingTl) openingTl.progress(1);
+    html.classList.remove('intro','intro-l'); mark.style.transform='';
+    peekLinks(0);
+  }
+  if(opening){ if(scrollY>0||document.hidden) endOpening(); else watchStops(true); }
 
   /* videos: load and play only when visible */
   var vids=$$('video[data-src]');
@@ -128,41 +152,44 @@
     hosts.forEach(function(h){var g=document.createElement('i');g.className='vgrain';g.setAttribute('aria-hidden','true');h.appendChild(g)});
   })();
 
-  if(!window.gsap||!window.ScrollTrigger){html.classList.add('rm','loaded','past-hero');return}
+  if(!window.gsap||!window.ScrollTrigger){html.classList.add('rm','loaded','past-hero');if(firstLoad)endOpening();else peekLinks(2000);return}
   gsap.registerPlugin(ScrollTrigger);
   if(window.CustomEase){CustomEase.create('tw','0.22,1,0.36,1')}
   var E=window.CustomEase?'tw':'power3.out';
 
   window.TW={lenis:null};
   function go(t){var el=typeof t==='string'?$(t):t; if(!el)return; el.scrollIntoView({behavior:rm?'auto':'smooth'})}
-  $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href'); if(h.length<2)return; var t=$(h); if(!t)return; e.preventDefault(); setMenu(false); go(t)})});
+  $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href'); if(h.length<2)return; var t=$(h); if(!t)return; e.preventDefault(); openLinks(false); go(t)})});
 
-  /* chapter counter, rail and menu highlight */
+  /* chapter counter and rail highlight */
   function chapters(){
-    var rail=$$('.rail>a'), mlinks=$$('.menu a'), plinks=$$('.rail__pop a');
+    var rail=$$('.rail>a'), plinks=$$('.rail__pop a');
     function setCh(n){n=Math.max(1,n);
-      [rail,mlinks,plinks].forEach(function(l){l.forEach(function(a,i){a.classList.toggle('on',i===n-1)})})}
+      [rail,plinks].forEach(function(l){l.forEach(function(a,i){a.classList.toggle('on',i===n-1)})})}
     $$('[data-ch]').forEach(function(s){ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:function(st){if(st.isActive)setCh(+s.dataset.ch)}})});
     setCh(1);
   }
 
-  /* ---------- loader + hero intro ---------- */
+  /* ---------- page start: the cover lifts once the headline fonts are in; on a first load the mark travels home as it lifts ---------- */
   var heroLines=$$('.hero__t .ln>span'), heroPeek={v:0,f:null}, heroPeep={v:0,f:null};
-  function intro(){
+  function begin(){
+    var travel=opening, T=travel?{lines:.6,sub:1.4,peek:1.4,video:1200}:{lines:.35,sub:1.1,peek:1.2,video:900};
     html.classList.add('loaded');
+    if(travel) openingTl=gsap.timeline({onComplete:endOpening}).to(mark,{y:0,scale:1,duration:.9,ease:E}).call(function(){html.classList.add('intro-l')},null,.75);
+    else if(!firstLoad) peekLinks(2000);
     if(rm) return;
-    setTimeout(loadHero,900);
+    setTimeout(loadHero,T.video);
     /* the headline fades in where it stands (no slide); the clip inside the O appears only once it has settled */
-    gsap.to(heroLines,{opacity:1,duration:.9,ease:'power1.out',stagger:.08,delay:.35,onComplete:function(){
+    gsap.to(heroLines,{opacity:1,duration:.9,ease:'power1.out',stagger:.08,delay:T.lines,onComplete:function(){
       ScrollTrigger.refresh();
       gsap.to(heroPeep,{v:1,duration:.7,ease:'power1.out',onUpdate:function(){if(heroPeep.f)heroPeep.f()}});
     }});
-    gsap.to('.hero__q,.hero__sub',{opacity:1,duration:1,delay:1.1});
-    gsap.to(heroPeek,{v:1,duration:1.4,ease:E,delay:1.2,onUpdate:function(){if(heroPeek.f)heroPeek.f()}});
+    gsap.to('.hero__q,.hero__sub',{opacity:1,duration:1,delay:T.sub});
+    gsap.to(heroPeek,{v:1,duration:1.4,ease:E,delay:T.peek,onUpdate:function(){if(heroPeek.f)heroPeek.f()}});
   }
   if(!rm){gsap.set(heroLines,{opacity:0})}
-  gsap.to('.loader__mark',{opacity:1,duration:.6,ease:'power1.out'});
-  var started=false; function start(){if(started)return;started=true;setTimeout(intro,rm?0:250)}
+  /* the centred mark holds for at least 0.9s on a first load so it registers before it moves */
+  var started=false; function start(){if(started)return;started=true;setTimeout(begin,rm?0:opening?Math.max(250,900-performance.now()):250)}
   var heroFonts=['500 1em "Figtree"','400 1em "Fraunces"'];
   (document.fonts&&document.fonts.load?Promise.all(heroFonts.map(function(f){return document.fonts.load(f)})):Promise.resolve()).then(start,start); setTimeout(start,1400);
 

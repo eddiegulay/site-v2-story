@@ -51,29 +51,43 @@ html.rm .vgrain{animation:none}
 .lbl{display:flex;gap:14px;align-items:baseline;font:500 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--fg);margin-bottom:18px}
 .lbl__n{letter-spacing:.04em}
 
-/* loader */
+/* ---------- header: the mark at the centre, two short lines beside it, links either side ---------- */
+/* links show on hover (pointer devices), on tap of the mark (touch: .open), or for a while after the page starts (.peek) */
 .loader{display:none}
-html.js .loader{display:grid;place-items:center;position:fixed;inset:0;z-index:200;background:var(--cream)}
-.loader__mark{width:64px;height:64px;color:var(--ink);opacity:0}
+html.js .loader{display:block;position:fixed;inset:0;z-index:79;background:var(--cream)}
 html.js.loaded .loader{opacity:0;visibility:hidden;transition:opacity .8s var(--ease) .1s,visibility 0s .9s}
-
-/* top */
 .top{position:fixed;top:0;left:0;right:0;z-index:80;height:84px;pointer-events:none}
-.top__brand{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;pointer-events:auto;color:var(--fg);transition:color .7s var(--ease),opacity .5s}
-.top__mark{width:44px;height:44px}
-.top__brand span{font:600 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase}
-.top__menu{position:absolute;right:var(--pad);top:18px;height:34px;padding:0 16px;font-size:11px;pointer-events:auto;color:var(--fg);transition:color .7s var(--ease)}
-.menu{position:absolute;right:var(--pad);top:60px;width:340px;background:var(--cream);color:var(--ink);border:1px solid var(--ink);pointer-events:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .35s var(--ease),transform .45s var(--ease),visibility 0s .45s}
-.menu.open{visibility:visible;opacity:1;transform:none;transition:opacity .35s var(--ease),transform .45s var(--ease)}
-.menu ol{padding:6px 0}
-.menu li a{display:flex;gap:14px;padding:13px 20px;font:400 18px/1.15 var(--serif);text-decoration:none;border-bottom:1px solid rgba(19,25,21,.14)}
-.menu li a span{font:500 11px/1.9 var(--sans);letter-spacing:.06em;color:var(--mute)}
-.menu li a:hover,.menu li a.on{background:var(--cream-2)}
-.menu li a.on span{color:var(--red)}
-.menu__foot{display:flex;gap:18px;padding:14px 20px;font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
-.menu__foot a{text-decoration:none}
-.menu-veil{position:fixed;inset:0;z-index:79;background:rgba(251,248,242,.55);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
-.menu-veil.open{opacity:1;visibility:visible;transition:opacity .4s}
+.top__bar{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(760px,100vw);display:grid;grid-template-columns:1fr auto 1fr;align-items:start;column-gap:68px;padding-top:12px;pointer-events:auto;color:var(--fg);transition:color .7s var(--ease),opacity .5s}
+.top__brand{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:inherit}
+.top__mark{width:44px;height:44px;transition:transform .6s var(--ease)}
+.top__brand span{font:600 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;margin-right:-.3em;transition:opacity .5s var(--ease)}
+.top__brand::before,.top__brand::after{content:"";position:absolute;top:21.5px;width:26px;height:1px;background:currentColor;opacity:.55;transition:width .55s var(--ease),opacity .45s var(--ease)}
+.top__brand::before{right:calc(100% + 16px)}
+.top__brand::after{left:calc(100% + 16px)}
+.top__side{display:flex;align-items:center;gap:26px;height:44px;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),transform .55s var(--ease),visibility 0s .55s}
+.top__side--l{justify-content:flex-end;transform:translateX(18px)}
+.top__side--r{justify-content:flex-start;transform:translateX(-18px)}
+.top__side a{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
+.top__side a:hover,.top__side a:focus-visible{background-size:100% 1px}
+.top__bar.open .top__side,.top__bar.peek .top__side,.top__bar:focus-within .top__side{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .55s var(--ease)}
+.top__bar.open .top__mark,.top__bar.peek .top__mark,.top__bar:focus-within .top__mark{transform:scale(1.08)}
+.top__bar.open .top__brand::before,.top__bar.open .top__brand::after,.top__bar.peek .top__brand::before,.top__bar.peek .top__brand::after,.top__bar:focus-within .top__brand::before,.top__bar:focus-within .top__brand::after{width:14px;opacity:.9}
+@media (hover:hover){
+  .top__bar:hover .top__side{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .55s var(--ease)}
+  .top__bar:hover .top__mark{transform:scale(1.08)}
+  .top__bar:hover .top__brand::before,.top__bar:hover .top__brand::after{width:14px;opacity:.9}
+}
+html.brand-off .top__bar{opacity:0;pointer-events:none}
+
+/* ---------- opening (first load of a session, flagged in the head): the mark starts larger at the centre and travels home ---------- */
+/* 34px is the mark's resting centre (12px padding + half of 44px); 1.4545 is 64px over 44px */
+html.intro .top__bar{pointer-events:none}
+html.intro .top__mark{transform:translateY(calc(50vh - 34px)) scale(1.4545);transition:none;animation:markIn .6s ease-out both}
+@supports (height:1dvh){html.intro .top__mark{transform:translateY(calc(50dvh - 34px)) scale(1.4545)}}
+@keyframes markIn{from{opacity:0}}
+html.intro:not(.intro-l) .top__brand span{opacity:0}
+html.intro .top__brand::before,html.intro .top__brand::after{width:0;opacity:0}
+html.intro .top__side{opacity:0;visibility:hidden}
 
 /* rail */
 .rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:2px}
@@ -393,8 +407,13 @@ html:not(.js) .film,html.rm .film{background:var(--ink);color:var(--cream);--fg:
 }
 @media (max-width:760px){
   body{font-size:16px}
-  .top__menu{right:16px}
-  .menu{right:12px;left:12px;width:auto}
+  .top__bar{grid-template-columns:1fr;justify-items:center}
+  .top__brand{grid-row:1}
+  .top__side{grid-column:1;flex-direction:column;align-items:stretch;gap:0;height:auto;min-width:240px;padding:0 22px;background:var(--cream);color:var(--ink);text-align:center}
+  .top__side--l{grid-row:2;transform:translateY(-6px)}
+  .top__side--r{grid-row:3;transform:translateY(-6px)}
+  .top__side a{padding:15px 0;border-bottom:1px solid rgba(19,25,21,.14);background:none}
+  .top__side--r a:last-child{border-bottom:0}
   .wapill{bottom:14px;height:42px;font-size:10.5px;letter-spacing:.06em}
   .wapill__n{padding:0 10px;white-space:nowrap}
   .wapill__cta{padding:0 14px;white-space:nowrap}
@@ -436,7 +455,7 @@ html:not(.js) .film,html.rm .film{background:var(--ink);color:var(--cream);--fg:
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.days__panel.on{animation:none!important}}
 
-html.brand-off .top__brand{opacity:0;pointer-events:none}
+
 
 /* ---------- v5: photo-led problems, doorway, small additions ---------- */
 /* the answer: plain text led by a quiet arrow, no label, no bar */
