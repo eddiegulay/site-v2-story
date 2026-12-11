@@ -165,9 +165,17 @@
 
   /* the headline fades in where it stands in the cutout, then the line under it */
   var heroLines=$$('.hero__t .ln>span');
+  var cta=$('.hero__cta'), ctaBtns=cta?$$('.btn',cta):[];
   gsap.set(heroLines,{opacity:0});
+  if(cta){gsap.set(cta,{clipPath:'inset(100% 0% 0% 100% round 10px)'});gsap.set(ctaBtns,{opacity:0,y:12})}
+  /* the headline arrives, then the corner notch grows out of the frame's corner, then its buttons rise in */
   function showHero(){
-    gsap.to(heroLines,{opacity:1,duration:.7,ease:EASE,stagger:.08,delay:.2,onComplete:function(){ScrollTrigger.refresh()}});
+    var tl=gsap.timeline({delay:.2,onComplete:function(){ScrollTrigger.refresh()}});
+    tl.to(heroLines,{opacity:1,duration:.7,ease:EASE,stagger:.08});
+    if(cta){
+      tl.to(cta,{clipPath:'inset(0% 0% 0% 0% round 10px)',duration:.7,ease:EASE,onComplete:function(){gsap.set(cta,{clearProps:'clipPath'});cta.classList.add('in')}},'-=.2')
+        .to(ctaBtns,{opacity:1,y:0,duration:.4,ease:EASE,stagger:.08},'-=.25');
+    }
   }
   (document.fonts&&document.fonts.load?document.fonts.load('600 1em "Lexend"'):Promise.resolve()).then(showHero,showHero);
 
