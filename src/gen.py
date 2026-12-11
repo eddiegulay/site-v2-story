@@ -10,7 +10,6 @@ GH='https://github.com/Tanzania-AI-Community/twiga'
 SITE='https://twiga.ai.or.tz'
 MARK=read(H+'/../shared/logos/mark-symbol.svgfrag')
 LASTMOD='2026-12-03'
-ON=' class="on"'
 
 def pic(n, cls='', alt='', eager=False):
     w,h=S[n]; ld='eager' if eager else 'lazy'
@@ -45,14 +44,11 @@ hero=f'''
 <section class="hero" id="top" data-ch="0">
   <div class="hero__stage">
     <div class="hero__video"><video muted loop playsinline preload="none" poster="assets/media/hero-teach-poster.jpg" aria-label="A teacher teaching and talking with students in a Tanzanian secondary classroom"><source media="(max-width:760px)" data-src="assets/media/hero-teach-720.mp4" type="video/mp4"><source data-src="assets/media/hero-teach-1280.mp4" type="video/mp4"></video></div>
-    <div class="hero__peep" aria-hidden="true">{"".join(f'<img src="assets/media/o-{n}.jpg" width="240" height="320" alt=""{ON if i==0 else ""} decoding="async">' for i,n in enumerate([6,1,3,5,4,2]))}</div>
-    <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__head">
-      <p class="hero__q">What does a teacher need beside them?</p>
       <h1 class="hero__t" aria-label="Every teacher deserves a companion">
         <span class="ln"><span>Every <em>teacher</em></span></span>
         <span class="ln"><span>deserves a</span></span>
-        <span class="ln"><span>c<span class="hero__o">o</span>mpanion</span></span>
+        <span class="ln"><span>companion</span></span>
       </h1>
       <p class="hero__sub">Twiga is a teaching companion for Tanzania&rsquo;s secondary school teachers, on WhatsApp.</p>
     </div>
@@ -461,11 +457,12 @@ sw_page=f'''<!doctype html>
 </header>
 <main>
 <section class="sw__hero">
-  <p class="hero__q">Mwalimu anahitaji nini kando yake?</p>
+  <div class="sw__hero-vid"><video muted loop playsinline autoplay preload="metadata" poster="../assets/media/hero-teach-poster.jpg" aria-label="Mwalimu akifundisha na kuzungumza na wanafunzi darasani"><source media="(max-width:760px)" src="../assets/media/hero-teach-720.mp4" type="video/mp4"><source src="../assets/media/hero-teach-1280.mp4" type="video/mp4"></video></div>
+  <div class="sw__cut">
   <h1 class="hero__t"><span class="ln"><span>Kila <em>mwalimu</em></span></span><span class="ln"><span>anastahili</span></span><span class="ln"><span>msaidizi</span></span></h1>
   <p class="hero__sub">Twiga ni msaidizi wa ufundishaji kwa walimu wa shule za sekondari Tanzania, kwenye WhatsApp. Ni bure.</p>
   <p>{wa_pill('Tuma Hi kwenye WhatsApp')}</p>
-  <div class="sw__hero-vid"><video muted loop playsinline autoplay preload="metadata" poster="../assets/media/hero-teach-poster.jpg" aria-label="Mwalimu akifundisha na kuzungumza na wanafunzi darasani"><source media="(max-width:760px)" src="../assets/media/hero-teach-720.mp4" type="video/mp4"><source src="../assets/media/hero-teach-1280.mp4" type="video/mp4"></video></div>
+  </div>
 </section>
 {sw_gaps}{sw_rows}{sw_proof}{sw_twiga}{tvoices("sw")}{sw_film}{sw_voice}
 {credits(['Washirika','Kwa msaada wa','Twiga anajengwa na'],'../',head='Tunafanya kazi na taasisi ya mtaala ya Tanzania, <em>tukiungwa mkono na Meta.</em>',ch=4)}
