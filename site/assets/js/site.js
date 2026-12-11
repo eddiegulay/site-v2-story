@@ -190,10 +190,9 @@
     gsap.fromTo(path,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:1.6,ease:'power1.inOut',
       onComplete:function(){gsap.set(path,{clearProps:'strokeDasharray,strokeDashoffset'});watchScroll()}});
     addEventListener('resize',function(){path.setAttribute('d',shape())},{passive:true});
-    /* leaving the top plays the arrival backwards: the line retracts, the WhatsApp button pushes out, the corners
-       square, the watch button fades, the notch closes into the corner and the frame corner rounds again.
-       Coming back to the top plays it forward. */
-    var notch=$('.hero__notch',box), ex=null, out=false;
+    /* scrolling away plays the arrival backwards: the line retracts, the WhatsApp button pushes out, the watch
+       button fades (the notch keeps its rounded corners), the notch closes into the corner and the frame corner rounds again. */
+    var notch=$('.hero__notch',box), ex=null;
     function buildExit(){
       var len=path.getTotalLength(), W=box.offsetWidth, sh=b2.offsetWidth+parseFloat(getComputedStyle(box).columnGap||12);
       return gsap.timeline({paused:true,onReverseComplete:function(){
@@ -203,17 +202,20 @@
         .to(b2,{x:24,opacity:0,duration:.45,ease:'power2.inOut'},'+=.05')
         .to(notch,{width:W-sh,duration:.45,ease:'power2.inOut'},'<')
         .to(b1,{x:sh,duration:.45,ease:'power2.inOut'},'<')
-        .to(box,{'--r':'0px',duration:.25,ease:'power2.inOut'})
         .to(b1,{opacity:0,duration:.25,ease:'power1.in'})
         .to(notch,{width:0,duration:.4,ease:'power2.in'})
         .to(HERO,{br:1,duration:.3,ease:'power2.inOut',onUpdate:function(){HERO.redraw()}});
     }
-    function check(){
-      var away=scrollY>innerHeight*.03;
-      if(away&&!out){out=true;if(!ex||ex.progress()===0)ex=buildExit();ex.play()}
-      else if(!away&&out){out=false;ex.reverse()}
+    /* the scroll drives it: each position in the first part of the hero's scroll maps to one moment of the exit */
+    function watchScroll(){
+      HERO.onP=function(p){
+        var t=Math.min(1,Math.max(0,(p-.01)/.29));
+        if(!ex){if(t===0) return; ex=buildExit()}
+        ex.progress(t);
+        if(t===0){gsap.set(path,{clearProps:'strokeDasharray,strokeDashoffset'});gsap.set(notch,{clearProps:'width'});box.style.pointerEvents='';ex.kill();ex=null}
+      };
+      HERO.redraw();
     }
-    function watchScroll(){addEventListener('scroll',check,{passive:true});check()}
   }
   function showHero(){
     var tl=gsap.timeline({delay:.2,onComplete:function(){ScrollTrigger.refresh()}});
@@ -257,7 +259,7 @@
       var h=seg(p,.04,.3); gsap.set(head,{opacity:1-h,y:-24*h});
       if(clip) gsap.set(clip,{scale:1.12-.12*smooth(seg(p,0,.6))});
       vid.style.setProperty('--dim',seg(p,.5,.62));
-      var b=seg(p,.56,.7); gsap.set(bel,{opacity:b,y:24*(1-b)});
+      var b=seg(p,.56,.7); gsap.set(bel,{opacity:b,y:24*(1-b)}); if(HERO.onP) HERO.onP(p);
     }
     gsap.to(pr,{p:1,ease:'none',onUpdate:function(){set(pr.p)},scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.8,
       onRefresh:function(){measure();set(pr.p)}}});
