@@ -171,6 +171,25 @@
   /* the headline arrives; the frame's bottom right corner squares off; a notch grows leftward from it just wide
      enough for the watch button, which fades in; the notch grows again as the WhatsApp button pushes in from the
      right; last, the notch's corners round. Steps overlap slightly so it reads as one planned motion. */
+  /* once both buttons are in, one line traces them as an S: down the watch button's left side, along its bottom,
+     up through the gap between the buttons, along the WhatsApp button's top and down its right side, in one stroke.
+     It holds a moment and fades, so no border stays behind. */
+  function traceButtons(box,b1,b2){
+    var o=5, rr=6+o, base=box.getBoundingClientRect(), NS='http://www.w3.org/2000/svg';
+    function r(el){var q=el.getBoundingClientRect();return{L:q.left-base.left-o,T:q.top-base.top-o,R:q.right-base.left+o,B:q.bottom-base.top+o}}
+    var a=r(b1), b=r(b2), A=' A'+rr+' '+rr+' 0 0 ';
+    var m=(a.R+b.L)/2;
+    var d='M'+a.L+' '+(a.T+rr)+' V'+(a.B-rr)+A+'0 '+(a.L+rr)+' '+a.B+' H'+(m-rr)+A+'0 '+m+' '+(a.B-rr)+
+          ' V'+(b.T+rr)+A+'1 '+(m+rr)+' '+b.T+' H'+(b.R-rr)+A+'1 '+b.R+' '+(b.T+rr)+' V'+(b.B-rr);
+    var svg=document.createElementNS(NS,'svg'), path=document.createElementNS(NS,'path');
+    svg.setAttribute('class','hero__trace'); svg.setAttribute('aria-hidden','true');
+    path.setAttribute('d',d); svg.appendChild(path); box.appendChild(svg);
+    var len=path.getTotalLength();
+    gsap.set(path,{strokeDasharray:len,strokeDashoffset:len});
+    gsap.timeline({onComplete:function(){svg.remove()}})
+      .to(path,{strokeDashoffset:0,duration:1.6,ease:'power1.inOut'})
+      .to(svg,{opacity:0,duration:.6,ease:EASE},'+=1');
+  }
   function showHero(){
     var tl=gsap.timeline({delay:.2,onComplete:function(){ScrollTrigger.refresh()}});
     tl.to(heroLines,{opacity:1,duration:.7,ease:EASE,stagger:.08});
@@ -189,7 +208,8 @@
         .to(watch,{x:0,duration:.75,ease:'power2.inOut'},'<')
         .to(wa,{x:0,duration:.75,ease:'power2.inOut'},'<')
         .to(wa,{opacity:1,duration:.45,ease:'power1.out'},'<.35')
-        .add(function(){cta.classList.add('in');gsap.set(notch,{clearProps:'width'})});
+        .add(function(){cta.classList.add('in');gsap.set(notch,{clearProps:'width'})})
+        .add(function(){traceButtons(cta,watch,wa)},'+=.3');
       addEventListener('scroll',function skip(){removeEventListener('scroll',skip);if(tl.isActive())tl.progress(1)},{passive:true});
     }
   }
