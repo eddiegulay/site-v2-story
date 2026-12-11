@@ -10,15 +10,16 @@
 <style>
 
 :root{
-  --evergreen:#123B2C;--pencil:#2B2D2F;--sky:#F4F8FB;--lake:#2C5F8A;
+  --evergreen:#123B2C;--pencil:#2B2D2F;--sky:#F4F8FB;--lake:#24527A;
   /* everything else is one of the four at a set strength */
-  --graphite:color-mix(in srgb,var(--pencil) 75%,var(--sky));
-  --on-dark:color-mix(in srgb,var(--sky) 75%,var(--evergreen));
+  --graphite:color-mix(in srgb,var(--pencil) 85%,var(--sky));
+  --on-dark:color-mix(in srgb,var(--sky) 85%,var(--evergreen));
   --evergreen-tint:color-mix(in srgb,var(--evergreen) 10%,var(--sky));
   --lake-tint:color-mix(in srgb,var(--lake) 12%,var(--sky));
   --white:color-mix(in srgb,var(--evergreen) 4%,var(--sky));
   --evergreen-deep:var(--evergreen);--error:var(--pencil);
-  --line:color-mix(in srgb,var(--pencil) 14%,transparent);--line-dark:color-mix(in srgb,var(--sky) 20%,transparent);
+  --line:color-mix(in srgb,var(--pencil) 14%,transparent);
+  --line-strong:color-mix(in srgb,var(--pencil) 55%,transparent);--line-dark:color-mix(in srgb,var(--sky) 20%,transparent);
   --font:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
   --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px;--s9:128px;
   --r-control:6px;--r-card:10px;
@@ -75,14 +76,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--graphite);padding:0 var(--s3) var(--s2) 0;border-bottom:1px solid var(--pencil)}
 .tbl td{padding:12px var(--s3) 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.chip{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:8px;box-shadow:inset 0 0 0 1px var(--line)}
-.pass{color:var(--lake);font-weight:600}.large{color:var(--lake);font-weight:600}.fail{color:var(--pencil);font-weight:600;text-decoration:line-through}
+.chip{display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:-3px;margin-right:8px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pencil) 55%,transparent)}
+.pass,.fail{font-weight:600;color:var(--pencil)}.pass::before,.fail::before{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:8px;border-radius:50%;font-size:11px;vertical-align:1px}.pass::before{content:"\2713";background:var(--evergreen);color:var(--sky)}.fail::before{content:"\2715";box-shadow:inset 0 0 0 1.5px var(--pencil)}.lvl{font-weight:600}
 
 .dd{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-top:var(--s6)}
-.dd>div{background:var(--white);border-radius:var(--r-card);padding:var(--s4)}
+.dd>div{border:1px solid color-mix(in srgb,var(--pencil) 55%,transparent);border-radius:var(--r-card);padding:var(--s4)}
 .dd h4{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:var(--s2)}
-.dd h4::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lake)}
-.dd .no h4::before{background:var(--error)}
+.dd h4::before{content:"\2713";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--evergreen);color:var(--sky);font-size:12px}
+.dd .no h4::before{content:"\2715";background:none;color:var(--pencil);box-shadow:inset 0 0 0 1.5px var(--pencil)}
 .dd li{font-size:15px;line-height:1.5;padding:8px 0;border-top:1px solid var(--line)}
 
 .cover{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:var(--s6) var(--s7);background:var(--evergreen);color:var(--sky)}
@@ -416,7 +417,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div><dt>Evergreen</dt><dd>#123B2C · RGB 18 59 44<br>Primary. Logo, buttons, headings, dark sections.</dd></div>
         <div><dt>Pencil black</dt><dd>#2B2D2F · RGB 43 45 47<br>All text and icons.</dd></div>
         <div><dt>Sky white</dt><dd>#F4F8FB · RGB 244 248 251<br>Base. Page grounds and open space.</dd></div>
-        <div><dt>Lake blue</dt><dd>#2C5F8A · RGB 44 95 138<br>Secondary. Links, information, data.</dd></div>
+        <div><dt>Lake blue</dt><dd>#24527A · RGB 36 82 122<br>Secondary. Links, information, data.</dd></div>
       </dl>
       <h3 class="h3">Proportion</h3>
       <p class="p">Calm comes from proportion. Sky white fills most of a view, evergreen gives it structure, lake blue appears only where there is something to follow or learn.</p>
@@ -438,11 +439,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="tblwrap"><table class="tbl">
         <thead><tr><th>Use</th><th>Made from</th><th>Strength</th><th></th></tr></thead>
         <tbody>
-          <tr><td>Secondary text, captions</td><td>Pencil black on sky</td><td>75%</td><td><span class="chip" style="background:var(--graphite);width:48px"></span></td></tr>
-          <tr><td>Secondary text on dark</td><td>Sky white on evergreen</td><td>75%</td><td><span class="chip" style="background:var(--on-dark);width:48px"></span></td></tr>
+          <tr><td>Secondary text, captions</td><td>Pencil black on sky</td><td>85%</td><td><span class="chip" style="background:var(--graphite);width:48px"></span></td></tr>
+          <tr><td>Secondary text on dark</td><td>Sky white on evergreen</td><td>85%</td><td><span class="chip" style="background:var(--on-dark);width:48px"></span></td></tr>
           <tr><td>Quiet panels, hover, cards</td><td>Evergreen on sky</td><td>4 to 10%</td><td><span class="chip" style="background:var(--evergreen-tint);width:48px"></span></td></tr>
           <tr><td>Information panels, highlights</td><td>Lake blue on sky</td><td>12%</td><td><span class="chip" style="background:var(--lake-tint);width:48px"></span></td></tr>
-          <tr><td>Lines and dividers</td><td>Pencil black</td><td>14%</td><td><span class="chip" style="background:var(--line);width:48px"></span></td></tr>
+          <tr><td>Decorative dividers</td><td>Pencil black</td><td>14%</td><td><span class="chip" style="background:var(--line);width:48px"></span></td></tr>
+          <tr><td>Borders that matter: inputs, cards, chips</td><td>Pencil black</td><td>55%</td><td><span class="chip" style="background:color-mix(in srgb,var(--pencil) 55%,var(--sky));width:48px"></span></td></tr>
         </tbody>
       </table></div>
       <p class="cap" style="margin-top:var(--s3)">No pure white, no extra greys, no warning colours. Errors are written in pencil with an icon and a clear sentence.</p>
@@ -462,8 +464,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <h3 class="h3">Built for everyone</h3>
       <p class="p">Red-green colour blindness affects about 1 in 12 men. Blue is unaffected by it, so evergreen and lake blue stay distinct even though they are similarly dark. Evergreen and pencil are almost equally dark (1.1:1), so they never carry different meanings side by side: pencil is always text, evergreen is always surface or brand. A status always has a word or an icon, never colour alone.</p>
       <div class="cb" style="margin-top:var(--s3)">
-        <figure><span class="lbl">Typical vision</span><div class="row"><div style="background:#123B2C"></div><div style="background:#2C5F8A"></div><div style="background:#2B2D2F"></div><div style="background:#F4F8FB"></div></div></figure>
-        <figure><span class="lbl">Simulated deuteranopia</span><div class="row"><div style="background:#34322D"></div><div style="background:#3F5789"></div><div style="background:#2C2D2F"></div><div style="background:#F6F7FB"></div></div></figure>
+        <figure><span class="lbl">Typical vision</span><div class="row"><div style="background:#123B2C"></div><div style="background:#24527A"></div><div style="background:#2B2D2F"></div><div style="background:#F4F8FB"></div></div></figure>
+        <figure><span class="lbl">Simulated deuteranopia</span><div class="row"><div style="background:#34322D"></div><div style="background:#344B79"></div><div style="background:#2C2D2F"></div><div style="background:#F6F7FB"></div></div></figure>
       </div>
     </div>
   </div>
@@ -471,28 +473,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="pg">
   <div class="pg__head"><span>03 Colour</span><span>Contrast and usage</span><span>11</span></div>
   <div class="pg__body">
-    <div class="pg__side"><h2 class="pg__t">Contrast</h2><p class="pg__lead">Every text pairing meets WCAG 2.2 AA (4.5:1) at any size.</p></div>
+    <div class="pg__side"><h2 class="pg__t">Contrast</h2><p class="pg__lead">Measured two ways. WCAG 2.2 ratio: 4.5:1 is AA, 7:1 is AAA. APCA (Lc), the perceptual method drafted for WCAG 3: 75 or more for body text, 90 preferred. Running text is AAA everywhere.</p></div>
     <div class="pg__main">
       <div class="tblwrap"><table class="tbl">
-        <thead><tr><th>Text</th><th>Ground</th><th>Ratio</th><th>Use</th></tr></thead>
+        <thead><tr><th>Text</th><th>Ground</th><th>Ratio</th><th>WCAG</th><th>APCA Lc</th><th>Use</th></tr></thead>
         <tbody>
-          <tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>12.9:1</td><td><span class="pass">Any text</span></td></tr>
-          <tr><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>11.7:1</td><td><span class="pass">Any text</span>, headings</td></tr>
-          <tr><td><span class="chip" style="background:#5C6064"></span>Pencil 75%</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>5.9:1</td><td><span class="pass">Any text</span>, secondary</td></tr>
-          <tr><td><span class="chip" style="background:#2C5F8A"></span>Lake</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>6.3:1</td><td><span class="pass">Any text</span>, links</td></tr>
-          <tr><td><span class="chip" style="background:#2C5F8A"></span>Lake</td><td><span class="chip" style="background:#DCE8F2"></span>Lake 12%</td><td>5.4:1</td><td><span class="pass">Any text</span>, info panels</td></tr>
-          <tr><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>11.7:1</td><td><span class="pass">Any text</span>, buttons</td></tr>
-          <tr><td><span class="chip" style="background:#BFD3C8"></span>Sky 75%</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>7.9:1</td><td><span class="pass">Any text</span>, secondary on dark</td></tr>
-          <tr><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td><span class="chip" style="background:#2C5F8A"></span>Lake</td><td>6.3:1</td><td><span class="pass">Any text</span></td></tr>
-          <tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#E3ECE7"></span>Evergreen 10%</td><td>11.5:1</td><td><span class="pass">Any text</span></td></tr>
-          
-          <tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>1.1:1</td><td><span class="fail">Never</span></td></tr>
-          <tr><td><span class="chip" style="background:#2C5F8A"></span>Lake</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>1.8:1</td><td><span class="fail">Never</span>; use sky on dark</td></tr>
+          <tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>12.9:1</td><td class="lvl">AAA</td><td>96</td><td><span class="pass">Any text</span></td></tr>
+<tr><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>11.7:1</td><td class="lvl">AAA</td><td>94</td><td><span class="pass">Any text, headings</span></td></tr>
+<tr><td><span class="chip" style="background:#494B4E"></span>Pencil 85%</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>8.2:1</td><td class="lvl">AAA</td><td>85</td><td><span class="pass">Secondary text</span></td></tr>
+<tr><td><span class="chip" style="background:#24527A"></span>Lake</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>7.7:1</td><td class="lvl">AAA</td><td>84</td><td><span class="pass">Links, sources, data labels</span></td></tr>
+<tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#DBE4EC"></span>Lake 12%</td><td>10.7:1</td><td class="lvl">AAA</td><td>84</td><td><span class="pass">Text in info panels</span></td></tr>
+<tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#DDE5E6"></span>Evergreen 10%</td><td>10.8:1</td><td class="lvl">AAA</td><td>84</td><td><span class="pass">Text in quiet panels</span></td></tr>
+<tr><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>11.7:1</td><td class="lvl">AAA</td><td>97</td><td><span class="pass">Any text, buttons</span></td></tr>
+<tr><td><span class="chip" style="background:#D2DCDC"></span>Sky 85%</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>8.9:1</td><td class="lvl">AAA</td><td>78</td><td><span class="pass">Secondary text on dark</span></td></tr>
+<tr><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td><span class="chip" style="background:#24527A"></span>Lake</td><td>7.7:1</td><td class="lvl">AAA</td><td>88</td><td><span class="pass">Text on lake fills</span></td></tr>
+<tr><td><span class="chip" style="background:#24527A"></span>Lake</td><td><span class="chip" style="background:#DBE4EC"></span>Lake 12%</td><td>6.4:1</td><td class="lvl">AA</td><td>71</td><td><span class="pass">Bold or 18px+ only</span></td></tr>
+<tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>1.1:1</td><td class="lvl">Fail</td><td>8</td><td><span class="fail">Never</span></td></tr>
+<tr><td><span class="chip" style="background:#24527A"></span>Lake</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>1.5:1</td><td class="lvl">Fail</td><td>8</td><td><span class="fail">Never: use sky on dark</span></td></tr>
         </tbody>
       </table></div>
       <div class="dd">
-        <div><h4>Do</h4><ul><li>Use evergreen for structure: headings, primary buttons, dark sections</li><li>Use lake blue for links, sources, information and data</li><li>Use sky white (100% or 75%) for text on evergreen</li><li>Pair every status colour with a word or icon</li></ul></div>
-        <div class="no"><h4>Do not</h4><ul><li>Set pencil or lake text on evergreen</li><li>Use lake blue for primary buttons or large fills</li><li>Add hues outside the palette (orange, yellow, purple)</li><li>Invent a new shade: use a strength of the four</li></ul></div>
+        <div><h4>Do</h4><ul><li>Use evergreen for structure: headings, primary buttons, dark sections</li><li>Use lake blue for links, sources, information and data</li><li>Use sky white (100% or 85%) for text on evergreen</li><li>Put full-strength pencil on every tinted panel</li><li>Pair every status with a word or icon</li></ul></div>
+        <div class="no"><h4>Do not</h4><ul><li>Set pencil or lake text on evergreen</li><li>Use lighter secondary text than pencil 85%</li><li>Use a tint alone to mark a boundary: add a pencil 55% line</li><li>Use lake blue for primary buttons or large fills</li><li>Add hues outside the palette (orange, yellow, purple)</li><li>Invent a new shade: use a strength of the four</li></ul></div>
       </div>
     </div>
   </div>
@@ -504,12 +506,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="pg__side"><h2 class="pg__t">Accessibility and visibility</h2><p class="pg__lead">The palette is chosen so every reader can use it: on a cheap phone in sunlight, with low vision, or with colour blindness.</p></div>
     <div class="pg__main">
       <dl class="spec">
-        <div><dt>Text contrast</dt><dd>Every text pairing in this guide is 5.4:1 or higher; most are above 11:1. WCAG AA asks for 4.5:1 and AAA for 7:1, so body text in pencil, evergreen or sky meets AAA.</dd></div>
+        <div><dt>Text contrast</dt><dd>All running text meets WCAG AAA (7:1 or more) and APCA Lc 75 or more. The one AA pairing, lake on lake 12%, is kept for bold or large text only.</dd></div>
         <div><dt>Sunlight and glare</dt><dd>Teachers read outdoors and on dim, low-cost screens. High-contrast dark-on-light text survives screen glare; sky white avoids the harsh glare of pure white indoors.</dd></div>
         <div><dt>Colour blindness</dt><dd>Evergreen and lake blue stay distinct for red-green colour blindness because blue is unaffected. We still never use colour alone: links are underlined, statuses have words or icons.</dd></div>
         <div><dt>Similar darks</dt><dd>Evergreen and pencil black are almost equally dark (1.1:1). They are never placed side by side to mean different things, never used as text on each other, and never adjacent in charts.</dd></div>
-        <div><dt>Controls</dt><dd>Buttons and focus rings need 3:1 against their surroundings: evergreen on sky is 11.7:1, lake on sky 6.3:1. Focus is a 2px evergreen outline, offset 3px. Touch targets are at least 44 by 44px.</dd></div>
-        <div><dt>Quiet tints</dt><dd>Evergreen 10% and lake 12% panels are only 1.1 to 1.2:1 against sky. They group content but never carry meaning on their own; their text is always pencil or lake at full strength.</dd></div>
+        <div><dt>Controls</dt><dd>Buttons and focus rings need 3:1 against their surroundings: evergreen on sky is 11.7:1, lake on sky 7.7:1, and borders that mark a control use pencil 55% (3.3:1). Focus is a 2px evergreen outline, offset 3px. Touch targets are at least 44 by 44px.</dd></div>
+        <div><dt>Quiet tints</dt><dd>Evergreen 10% and lake 12% panels are only 1.2:1 against sky, so on a dim screen they can vanish. They group content but never carry meaning alone: when a panel edge matters, it gets a pencil 55% border, and its text is full-strength pencil.</dd></div>
         <div><dt>Type</dt><dd>Lexend was designed for reading ease. Body text is at least 16px, line height 1.6, lines 45 to 75 characters, left-aligned, no paragraphs in capitals.</dd></div>
       </dl>
     </div>
@@ -736,13 +738,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="pg__main">
 <div class="code">:root{
   <b>/* colour: the only four */</b>
-  --evergreen:#123B2C;  --pencil:#2B2D2F;  --sky:#F4F8FB;  --lake:#2C5F8A;
+  --evergreen:#123B2C;  --pencil:#2B2D2F;  --sky:#F4F8FB;  --lake:#24527A;
   <b>/* strengths of the four */</b>
-  --pencil-75:color-mix(in srgb,var(--pencil) 75%,var(--sky));
-  --sky-75:color-mix(in srgb,var(--sky) 75%,var(--evergreen));
+  --pencil-85:color-mix(in srgb,var(--pencil) 85%,var(--sky));
+  --sky-85:color-mix(in srgb,var(--sky) 85%,var(--evergreen));
   --evergreen-10:color-mix(in srgb,var(--evergreen) 10%,var(--sky));
   --lake-12:color-mix(in srgb,var(--lake) 12%,var(--sky));
   --line:color-mix(in srgb,var(--pencil) 14%,transparent);
+  --line-strong:color-mix(in srgb,var(--pencil) 55%,transparent);
   <b>/* type */</b>
   --font:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
   --t-display:600 clamp(48px,6vw,88px)/1 var(--font);

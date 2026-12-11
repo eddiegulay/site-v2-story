@@ -13,8 +13,8 @@ From the repo root: `python3 -m http.server 8772 --bind 127.0.0.1`, then open ht
 |---|---|
 | Scope | Website, partner deck, documents. Out: social media, partner lock-ups, print. |
 | Framing | First version. No "retired" or "what changed" content. |
-| Colour | Four colours only: Evergreen `#123B2C` (primary), Pencil black `#2B2D2F` (text), Sky white `#F4F8FB` (ground), Lake blue `#2C5F8A` (secondary: links, info, data). |
-| Extra tones | None. Quieter needs use one of the four at a set strength: pencil 75% (secondary text), sky 75% on evergreen, evergreen 4 to 10% (panels), lake 12% (info), pencil 14% (lines). No pure white, no error red. |
+| Colour | Four colours only: Evergreen `#123B2C` (primary), Pencil black `#2B2D2F` (text), Sky white `#F4F8FB` (ground), Lake blue `#24527A` (secondary: links, info, data). |
+| Extra tones | None. Quieter needs use one of the four at a set strength: pencil 85% (secondary text), sky 85% on evergreen, evergreen 4 to 10% (panels), lake 12% (info), pencil 14% (decorative lines), pencil 55% (borders that matter). No pure white, no error red. |
 | Proportion | Sky about 65%, evergreen about 25%, lake 5 to 10%, pencil is the text. |
 | Rejected | Cream + clay orange + yellow (too close to Claude/Anthropic: `#FAF9F5`, `#D97757`, `#141413`). Sunset orange accent. Forest/sunset/cloud. |
 | Type | One family: Lexend, weights 400, 500, 600. Nine-step scale (Display to Label). |
@@ -34,3 +34,11 @@ From the repo root: `python3 -m http.server 8772 --bind 127.0.0.1`, then open ht
 - Add Lexend as a local font file in `shared/fonts/` (needs a download).
 - Point `docs/WORKFLOW.md` section 3 at the guide.
 - `feature/hero-window` (hero frame, cutout, typewriter) is still unmerged and separate from this branch.
+
+## Accessibility pass (2026-12-11)
+The first contrast table passed WCAG AA but was weak in practice: secondary text at 5.9:1, lake at 6.3:1, lake on its tint at APCA Lc 67, panels and swatches nearly invisible (1.2:1), and pass/fail shown by colour and strikethrough. Fixes:
+- Lake deepened from `#2C5F8A` to `#24527A`: 7.7:1 on sky (AAA), still distinct from evergreen under deuteranopia.
+- Secondary text strengths raised from 75% to 85%: pencil 8.2:1, sky on evergreen 8.9:1 (both AAA).
+- Text on any tinted panel is full-strength pencil (10.7:1 or more). Lake on lake 12% is AA only, so bold or 18px+ only.
+- Borders that mark a control or a meaningful edge use pencil 55% (3.3:1, WCAG 1.4.11). The 14% line is decorative only.
+- The contrast table shows WCAG ratio, level and APCA Lc; pass/fail and do/don't use a check or cross icon plus words, not colour.
