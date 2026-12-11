@@ -220,12 +220,12 @@
      has loaded, the headline fonts are in and the hero clip can play, then travels home as the cover lifts.
      Other loads: the cover lifts once the fonts are in (at most 1.4s). */
   var heroLines=$$('.hero__t .ln>span');
-  /* the headline fades in where it stands over the video (no slide), then the question and the line under it */
+  /* the headline fades in where it stands in the cutout (no slide), then the line under it */
   var contentShown=false;
   showContent=function(){
     if(contentShown||rm) return; contentShown=true;
     gsap.to(heroLines,{opacity:1,duration:.9,ease:'power1.out',stagger:.08,delay:.35,onComplete:function(){ScrollTrigger.refresh()}});
-    gsap.to('.hero__q,.hero__sub',{opacity:1,duration:1,delay:1.1});
+    gsap.to('.hero__sub',{opacity:1,duration:1,delay:1.1});
   };
   /* first load: the mark travels home and the content waits for the nav (endOpening); other loads: content as the cover lifts */
   function begin(){
@@ -250,9 +250,9 @@
 
   if(rm){ reducedMotion(); return; }
 
-  /* ---------- hero: the frame opens to full bleed as the video settles from its zoom, then the belief comes in ---------- */
+  /* ---------- hero: the frame and its cutout open to full bleed as the video settles from its zoom, then the belief comes in ---------- */
   (function(){
-    var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), vid=$('.hero__video'), clip=$('video',vid), bel=$('.hero__belief');
+    var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), inner=$('.hero__in'), vid=$('.hero__video'), clip=$('video',vid), bel=$('.hero__belief');
     if(!sec||!stage) return;
     function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))}
     function smooth(t){return t*t*(3-2*t)}
@@ -260,7 +260,11 @@
       var k=smooth(seg(p,.02,.45));
       stage.style.setProperty('--k',k);
       if(clip) gsap.set(clip,{scale:1.12-.12*smooth(seg(p,0,.6))});
-      if(p>0) gsap.set(head,{autoAlpha:1-seg(p,.04,.22)});
+      /* the words fade first, then the cutout folds into its corner as the frame opens */
+      var c=smooth(seg(p,.08,.4));
+      if(p>0) gsap.set(inner,{opacity:1-seg(p,.02,.12)});
+      head.style.clipPath=c>0?'inset('+100*c+'% '+100*c+'% 0 0)':'';
+      head.style.visibility=c>=1?'hidden':'';
       vid.style.setProperty('--dim',seg(p,.5,.62));
       var b=seg(p,.56,.7); gsap.set(bel,{opacity:b,y:40*(1-b)});
     }
