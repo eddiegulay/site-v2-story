@@ -203,9 +203,18 @@ html.js:not(.rm) .hero__belief{z-index:2}
 .hero__sub{max-width:24em;margin-top:3.6vh;font:400 clamp(17px,1.4vw,20px)/1.5 var(--font);color:var(--pencil)}
 
 /* ---------- sections ---------- */
-.gaps{padding:var(--s9) var(--pad) var(--s8);max-width:1240px}
+/* gaps: one full screen; the five claims hang from one pencil rule that turns down at the right, like the frame's corner */
+.gaps{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s7);padding:var(--s9) var(--pad) var(--s8)}
 .gaps__t{max-width:12em}
 .gaps__p{margin-top:var(--s4);max-width:30em}
+.gaps__more{margin-top:var(--s4)}
+.gaps__more .btn{padding-left:0;padding-right:0}
+.gaps__row{position:relative;display:grid;grid-template-columns:repeat(5,1fr);column-gap:var(--s6);padding:var(--s5) var(--s5) 0 0}
+.gaps__row::before{content:"";position:absolute;left:0;right:10px;top:0;border-top:1px solid var(--line-strong)}
+.gaps__row::after{content:"";position:absolute;right:0;top:0;width:10px;height:40px;border-top:1px solid var(--line-strong);border-right:1px solid var(--line-strong);border-top-right-radius:10px}
+.gaps__s{font:600 clamp(20px,1.8vw,30px)/1.25 var(--font);letter-spacing:-.015em;color:var(--head)}
+.gp{padding:calc(var(--s9) + 48px) var(--pad) var(--s6);max-width:1240px}
+.gp__cta{padding:var(--s7) var(--pad) var(--s9)}
 .facts{padding:var(--s8) var(--pad)}
 .facts__t{max-width:20em}
 .facts__l{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5);margin:var(--s6) 0 var(--s5)}
@@ -372,6 +381,11 @@ html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
   .hero__wl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .hero__belief{right:var(--pad)}
   .facts__l{grid-template-columns:1fr}
+  .gaps__row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;column-gap:var(--s5);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--pad));padding-right:var(--pad);scrollbar-width:none}
+  .gaps__row::-webkit-scrollbar{display:none}
+  .gaps__row::after{display:none}
+  .gaps__row::before{right:0}
+  .gaps__row li{scroll-snap-align:start}
   .row__photo{aspect-ratio:4/5}
   .foot__l{grid-template-columns:1fr}
   .proof{min-height:80vh}

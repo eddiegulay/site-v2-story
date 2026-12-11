@@ -47,6 +47,8 @@ T={
   belief_t='A skilled teacher, given the right support at the right moment, can do extraordinary things for a classroom.',
   gaps_t='Further from town, the gaps grow.',
   gaps_p='A teacher&rsquo;s day is full anywhere. In rural and public schools, the support around it thins out too.',
+  gaps_l=['Maths and science teachers are the hardest to find.','Up to seven students share one textbook.','The curriculum changed, and teachers had little time to learn it.','Students learn in Kiswahili until Form 1, then switch to English.','Only 37 in every 100 students leave Form 4 with a good pass.'],
+  gaps_more='See what Twiga does about each gap', gp_t='What Twiga addresses', gp_title='What Twiga addresses: the gaps around Tanzania&rsquo;s secondary teachers',
   facts_t='That is one teacher&rsquo;s day. Now multiply it.',
   facts=[('128,696','secondary school teachers live a day like this'),('3.3<small>million</small>','students in Forms 1 to 6 learn from them'),('6,269','secondary schools across Tanzania Mainland')],
   facts_src=f'Tanzania Mainland, 2024, provisional. Source: Ministry of Education, Science and Technology, in NBS <a href="{TIF}" {EXT}>Tanzania in Figures 2024</a>.',
@@ -98,6 +100,7 @@ T={
   belief_t='Mwalimu mahiri, akipata msaada sahihi kwa wakati sahihi, anaweza kufanya mambo makubwa kwa darasa.',
   gaps_t='Mbali na mji, mapengo yanakua.',
   gaps_p='Siku ya mwalimu imejaa popote. Katika shule za vijijini na za umma, msaada unaomzunguka unapungua pia.',
+  gaps_l=None, gaps_more='Ona jinsi Twiga anavyosaidia kwa kila pengo', gp_t='Twiga anashughulikia nini', gp_title='Twiga anashughulikia nini: mapengo yanayowazunguka walimu wa sekondari Tanzania',
   facts_t='Hiyo ni siku ya mwalimu mmoja. Sasa izidishe.',
   facts=[('128,696','walimu wa shule za sekondari wanaishi siku kama hii'),('3.3<small>milioni</small>','wanafunzi wa Kidato cha 1 hadi 6 wanajifunza kutoka kwao'),('6,269','shule za sekondari Tanzania Bara')],
   facts_src=f'Tanzania Bara, 2024, takwimu za awali. Chanzo: Wizara ya Elimu, Sayansi na Teknolojia, katika NBS <a href="{TIF}" {EXT}>Tanzania in Figures 2024</a>.',
@@ -200,13 +203,22 @@ def hero(t):
 </section>'''
 
 def gaps(t):
-    li=''.join(f'<li data-reveal><p class="facts__n">{n}</p><p class="facts__p">{p}</p></li>' for n,p in t['facts'])
+    items=t['gaps_l'] or [r[1] for r in t['rows']]
+    li=''.join(f'<li data-reveal><p class="gaps__s">{x}{wb(t["source"])}</p></li>' for x in items)
     return f'''
 <section class="gaps" id="ch02" data-ch="2">
-  <h2 class="gaps__t" data-reveal>{t['gaps_t']}</h2>
-  <p class="gaps__p" data-reveal>{t['gaps_p']}</p>
-</section>
-<section class="facts" data-ch="2" data-tone="tint">
+  <div class="gaps__head">
+    <h2 class="gaps__t" data-reveal>{t['gaps_t']}</h2>
+    <p class="gaps__p" data-reveal>{t['gaps_p']}</p>
+    <p class="gaps__more" data-reveal><a class="btn btn--text" href="gaps/">{t['gaps_more']}</a></p>
+  </div>
+  <ul class="gaps__row">{li}</ul>
+</section>'''
+
+def facts(t):
+    li=''.join(f'<li data-reveal><p class="facts__n">{n}</p><p class="facts__p">{p}</p></li>' for n,p in t['facts'])
+    return f'''
+<section class="facts" data-tone="tint">
   <h3 class="facts__t" data-reveal>{t['facts_t']}</h3>
   <ul class="facts__l">{li}</ul>
   <p class="facts__src" data-reveal>{t['facts_src']}</p>
@@ -368,9 +380,13 @@ def head(lang):
 <meta name="twitter:image:alt" content="{OG_ALT}">
 <script type="application/ld+json">{jsonld(lang)}</script>'''
 
-def build(lang):
+def build(lang, page='home'):
     t=T[lang]
-    body=hero(t)+gaps(t)+rows(t)+proof(t)+tvoices(t)+film(t)+voice(t)+credits(t)+faq(t)+quote(t)
+    if page=='gaps':
+        body=(f'\n<section class="gp" id="top"><h1 class="gaps__t" data-reveal>{t["gp_t"]}</h1><p class="gaps__p" data-reveal>{t["gaps_p"]}</p></section>'
+              +rows(t).replace('data-ch="2"','')+facts(t)+f'\n<section class="gp__cta" data-reveal>{btn(t["send_hi"])}</section>')
+    else:
+        body=hero(t)+gaps(t)+proof(t)+tvoices(t)+film(t)+voice(t)+credits(t)+faq(t)+quote(t)
     html=f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -391,17 +407,25 @@ def build(lang):
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>'''
-    return re.sub(r'(?<=["\s,])assets/', t['root']+'assets/', html) if t['root'] else html
+    pre=t['root']
+    if page=='gaps':
+        pre='../'+pre
+        html=re.sub(r'<nav class="rail".*?</nav>','',html,flags=re.S).replace('href="#top"','href="../"')
+        html=re.sub(r'<title>.*?</title>',f'<title>{t["gp_title"]}</title>',html)
+        html=html.replace(f'href="{URL[lang]}"',f'href="{URL[lang]}gaps/"').replace(f'content="{URL[lang]}"',f'content="{URL[lang]}gaps/"')
+    return re.sub(r'(?<=["\s,])assets/', pre+'assets/', html) if pre else html
 
 root={'robots.txt':f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n',
  'sitemap.xml':'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+''.join(
    f'  <url><loc>{URL[l]}</loc><lastmod>{LASTMOD}</lastmod>'+''.join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{URL[a]}"/>' for a in ('en','sw'))+f'<xhtml:link rel="alternate" hreflang="x-default" href="{URL["en"]}"/></url>\n' for l in ('en','sw'))+
-   ''.join(f'  <url><loc>{SITE}{p}</loc></url>\n' for p in ('/guide/teachers','/guide/developers'))+'</urlset>\n',
+   ''.join(f'  <url><loc>{SITE}{p}</loc></url>\n' for p in ('/gaps/','/sw/gaps/','/guide/teachers','/guide/developers'))+'</urlset>\n',
  'site.webmanifest':json.dumps({'name':'Twiga','short_name':'Twiga','description':DESC['en'],'start_url':'/','display':'browser','background_color':SKY,'theme_color':SKY,
    'icons':[{'src':'/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'/icon-512.png','sizes':'512x512','type':'image/png'}]},indent=1)+'\n'}
 
 if __name__=='__main__':
     write(H+'/page.html',build('en'))
     write(H+'/sw.html',build('sw'))
+    write(H+'/gaps.html',build('en','gaps'))
+    write(H+'/sw-gaps.html',build('sw','gaps'))
     os.makedirs(H+'/root',exist_ok=True)
     for k,v in root.items(): write(H+'/root/'+k,v)
