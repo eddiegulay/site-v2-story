@@ -171,7 +171,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn svg{width:18px;height:18px}
 .btn--primary{background:var(--evergreen);color:var(--sky)}
 .btn--primary:hover{opacity:.9}
-.btn--accent{background:var(--acacia);color:var(--evergreen)}
+.btn--accent{background:var(--acacia);color:var(--evergreen);box-shadow:inset 0 0 0 1.5px var(--evergreen)}
 .btn--accent:hover{opacity:.9}
 .btn--secondary{box-shadow:inset 0 0 0 1.5px var(--lake);color:var(--lake)}
 .btn--secondary:hover{background:var(--lake-tint)}
@@ -421,7 +421,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div><dt>Pencil black</dt><dd>#2B2D2F · RGB 43 45 47<br>All text and icons.</dd></div>
         <div><dt>Sky white</dt><dd>#F4F8FB · RGB 244 248 251<br>Base. Page grounds and open space.</dd></div>
         <div><dt>Lake blue</dt><dd>#24527A · RGB 36 82 122<br>Secondary. Links, information, data.</dd></div>
-        <div><dt>Acacia gold</dt><dd>#F2B33D · RGB 242 179 61<br>Accent. The main call to action and one highlight. At most one per screen.</dd></div>
+        <div><dt>Acacia gold</dt><dd>#F2B33D · RGB 242 179 61<br>Accent. Only the Send Hi on WhatsApp button and one key number. At most one per screen. Labels on it short, SemiBold, 16px or larger.</dd></div>
+      </dl>
+      <h3 class="h3">Accent in use</h3>
+      <p class="p">Acacia gold is rationed to about 2% of a view. Yellow is the least calming hue in the colour research, so it appears only where we want a teacher to act.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin:var(--s3) 0 var(--s4)">
+        <div style="background:var(--sky);box-shadow:inset 0 0 0 1px var(--line-strong);border-radius:var(--r-card);padding:var(--s4)"><p class="lbl" style="margin-bottom:8px">On sky</p><p style="font-weight:600;font-size:22px;color:var(--evergreen);margin-bottom:var(--s3)">Walk into every lesson ready.</p><a class="btn btn--accent" href="#colour">Send Hi on WhatsApp</a></div>
+        <div style="background:var(--evergreen);border-radius:var(--r-card);padding:var(--s4);color:var(--sky)"><p class="lbl" style="margin-bottom:8px;color:var(--on-dark)">On evergreen</p><p style="font-weight:600;font-size:22px;margin-bottom:var(--s3)"><span style="color:var(--acacia)">128,696</span> teachers</p><a class="btn btn--accent" href="#colour" style="box-shadow:none">Send Hi on WhatsApp</a></div>
+      </div>
+      <dl class="spec">
+        <div><dt>Use it for</dt><dd>The Send Hi on WhatsApp button (gold fill, evergreen label, evergreen edge on light grounds). One key number or icon on an evergreen section. The film's progress bar on dark.</dd></div>
+        <div><dt>Never</dt><dd>Text, icons, lines or focus rings on sky or tinted panels (1.4 to 1.7:1). Words in headlines. Pills, tags or warnings. Running text on gold (APCA 66: short labels only). Beside lake blue as a competing signal (4.4:1).</dd></div>
       </dl>
       <h3 class="h3">Proportion</h3>
       <p class="p">Calm comes from proportion. Sky white fills most of a view, evergreen gives it structure, lake blue appears only where there is something to follow or learn, and acacia gold marks the one thing to act on.</p>
@@ -494,7 +504,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <tr><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td><span class="chip" style="background:#24527A"></span>Lake</td><td>7.7:1</td><td class="lvl">AAA</td><td>88</td><td><span class="pass">Text on lake fills</span></td></tr>
 <tr><td><span class="chip" style="background:#24527A"></span>Lake</td><td><span class="chip" style="background:#DBE4EC"></span>Lake 12%</td><td>6.4:1</td><td class="lvl">AA</td><td>71</td><td><span class="pass">Bold or 18px+ only</span></td></tr>
 <tr><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td><span class="chip" style="background:#F2B33D"></span>Acacia</td><td>8.6:1</td><td class="lvl">AAA</td><td>66</td><td><span class="pass">Accent button text, highlights</span></td></tr>
-<tr><td><span class="chip" style="background:#F2B33D"></span>Acacia</td><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td>8.6:1</td><td class="lvl">AAA</td><td>65</td><td><span class="pass">Marks and large text on dark</span></td></tr>
+<tr><td><span class="chip" style="background:#F2B33D"></span>Acacia</td><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td>8.6:1</td><td class="lvl">AAA</td><td>65</td><td><span class="pass">Icons, key numbers and lines on dark</span></td></tr>
 <tr><td><span class="chip" style="background:#F2B33D"></span>Acacia</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>1.7:1</td><td class="lvl">Fail</td><td>30</td><td><span class="fail">Never: fill only, with evergreen text</span></td></tr>
 <tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td>1.2:1</td><td class="lvl">Fail</td><td>8</td><td><span class="fail">Never</span></td></tr>
 <tr><td><span class="chip" style="background:#24527A"></span>Lake</td><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td>2.0:1</td><td class="lvl">Fail</td><td>8</td><td><span class="fail">Never: use sky on dark</span></td></tr>
@@ -502,7 +512,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </table></div>
       <div class="dd">
         <div><h4>Do</h4><ul><li>Use evergreen for structure: headings, primary buttons, dark sections</li><li>Use lake blue for links, sources, information and data</li><li>Use sky white (100% or 85%) for text on evergreen</li><li>Put full-strength pencil on every tinted panel</li><li>Pair every status with a word or icon</li><li>Use acacia gold once per screen, as a fill with evergreen text or as marks on evergreen</li></ul></div>
-        <div class="no"><h4>Do not</h4><ul><li>Set pencil or lake text on evergreen</li><li>Use lighter secondary text than pencil 85%</li><li>Set acacia gold text, lines or icons on sky, or use it for pills, tags or warnings</li><li>Use a tint alone to mark a boundary: add a pencil 55% line</li><li>Use lake blue for primary buttons or large fills</li><li>Add hues outside the palette (orange, yellow, purple)</li><li>Invent a new shade: use a strength of the four</li></ul></div>
+        <div class="no"><h4>Do not</h4><ul><li>Set pencil or lake text on evergreen</li><li>Use lighter secondary text than pencil 85%</li><li>Set acacia gold text, lines or icons on sky, or use it for pills, tags or warnings</li><li>Use a tint alone to mark a boundary: add a pencil 55% line</li><li>Use lake blue for primary buttons or large fills</li><li>Add hues outside the palette (orange, purple, a second yellow)</li><li>Invent a new shade: use a strength of the four</li></ul></div>
       </div>
     </div>
   </div>
@@ -645,8 +655,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="pg__side"><h2 class="pg__t">Shape and controls</h2><p class="pg__lead">Gently rounded corners and no shadows. Controls 6px, cards and images 10px.</p></div>
     <div class="pg__main">
       <div class="els">
-        <div class="el"><div class="el__s"><a class="btn btn--accent" href="#elements">Send Hi on WhatsApp</a></div><div><h4>Accent button</h4><p class="cap">Acacia gold with evergreen text, 6px corners. The single most important action on a screen; at most one per screen.</p></div></div>
-        <div class="el"><div class="el__s"><a class="btn btn--primary" href="#elements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Send Hi on WhatsApp</a></div><div><h4>Primary button</h4><p class="cap">Evergreen with a white label, 48px tall, sentence case. One per view.</p></div></div>
+        <div class="el"><div class="el__s"><a class="btn btn--accent" href="#elements">Send Hi on WhatsApp</a></div><div><h4>Accent button</h4><p class="cap">Acacia gold with an evergreen label and a 1.5px evergreen edge (so it holds 3:1 on sky), 6px corners. Only for Send Hi on WhatsApp. The single most important action on a screen; at most one per screen.</p></div></div>
+        <div class="el"><div class="el__s"><a class="btn btn--primary" href="#elements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Send Hi on WhatsApp</a></div><div><h4>Primary button</h4><p class="cap">Evergreen with a sky label, 48px tall, sentence case. Every main action except Send Hi.</p></div></div>
         <div class="el"><div class="el__s"><a class="btn btn--secondary" href="#elements">Watch the film</a><a class="btn btn--text" href="#elements">Read the FAQ</a></div><div><h4>Secondary and text buttons</h4><p class="cap">Lake blue outline for a second action, underlined lake-blue text for a third.</p></div></div>
         <div class="el el--dark"><div class="el__s"><a class="btn btn--onDark" href="#elements">Send Hi on WhatsApp</a></div><div><h4>On dark grounds</h4><p class="cap">Sky white button with an evergreen label.</p></div></div>
         <div class="el"><div class="el__s"><p class="t-body" style="font-size:16px">Up to 7 students per book.<span class="src" title="Source: World Bank, 2023">i</span></p></div><div><h4>Source marker</h4><p class="cap">Every fact has one; tap or hover shows the source. 18px graphite outline circle.</p></div></div>
