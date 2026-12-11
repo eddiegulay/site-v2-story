@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Twiga brand guidelines</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="../shared/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 
 :root{
@@ -25,6 +24,7 @@
   --r-control:6px;--r-card:10px;
   --ease:cubic-bezier(.22,1,.36,1);--d-fast:.2s;--d-base:.4s;--d-slow:.7s;
 }
+@font-face{font-family:"Lexend";src:url(../shared/fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:block}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--sky);color:var(--pencil);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{font:400 16px/1.55 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
@@ -213,7 +213,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mo button.go .mo__t i{left:calc(100% - 16px)}
 .mo b{font-size:15px}
 
-.code{border-radius:var(--r-card);background:var(--evergreen-deep);color:var(--on-dark);padding:var(--s4);font:400 13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;white-space:pre}
+.code{border-radius:var(--r-card);background:var(--evergreen-deep);color:var(--on-dark);padding:var(--s4);font:400 14px/1.7 var(--font);overflow:auto;white-space:pre}
 .code b{color:var(--lake-tint);font-weight:400}
 .src-list li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
 .src-list li:first-child{border-top:1px solid var(--pencil)}
@@ -519,13 +519,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </section>
 <section class="div" id="type">
   <span class="div__n">04</span>
-  <div><h2 class="div__t">Typography</h2><p class="div__p">One typeface, three weights, nine styles. Hierarchy comes from size and weight, never from a second font.</p></div>
+  <div><h2 class="div__t">Typography</h2><p class="div__p">Our typeface is Lexend. One family, three weights, nine styles, used for everything: website, deck, documents and this guide. Hierarchy comes from size and weight, never from a second font.</p></div>
   <div class="div__foot"><span>Twiga brand guidelines</span><span>12</span></div>
 </section>
 <section class="pg">
   <div class="pg__head"><span>04 Typography</span><span>Typeface</span><span>13</span></div>
   <div class="pg__body">
-    <div class="pg__side"><h2 class="pg__t">Lexend</h2><p class="pg__lead">A calm, rounded sans designed to make reading easier: wide letters, open shapes and generous spacing reduce visual crowding. Professional in structure, friendly in its curves. Free under the SIL Open Font License, and it covers every Swahili character.</p></div>
+    <div class="pg__side"><span class="lbl">Our typeface</span><h2 class="pg__t" style="font-size:48px;line-height:1.05;margin-top:8px">Lexend</h2><p class="pg__lead">A calm, rounded sans designed to make reading easier: wide letters, open shapes and generous spacing reduce visual crowding. Professional in structure, friendly in its curves. Free under the SIL Open Font License, and it covers every Swahili character.</p></div>
     <div class="pg__main">
       <div class="face">
         <div class="face__aa">Aa</div>
@@ -539,6 +539,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         </div>
       </div>
       <dl class="spec" style="margin-top:var(--s5)">
+        <div><dt>Typeface</dt><dd>Lexend, by Bonnie Shaver-Troup and Thomas Jockin. Weights 400 Regular, 500 Medium, 600 SemiBold. File: shared/fonts/lexend.woff2 (variable). Download for documents: fonts.google.com/specimen/Lexend.</dd></div>
         <div><dt>Fallback</dt><dd>system-ui, -apple-system, Segoe UI, sans-serif. In documents and slides without Lexend installed, use Arial.</dd></div>
         <div><dt>Not used</dt><dd>Serif accents, italic display type, weights above 600, any second family.</dd></div>
       </dl>

@@ -6,7 +6,7 @@
 The site was designed by feel. We studied the F1 brand guidelines (PDF in Downloads, 205 pages) for structure only: every rule has a value, a use and a reason. We did not copy its personality (extreme, tight) or any content.
 
 ## How to view
-From the repo root: `python3 -m http.server 8772 --bind 127.0.0.1`, then open http://127.0.0.1:8772/brand/. It is standalone (its own CSS) and is not part of the generated site. Lexend loads from Google Fonts, so it needs a connection.
+From the repo root: `python3 -m http.server 8772 --bind 127.0.0.1`, then open http://127.0.0.1:8772/brand/. It is standalone (its own CSS) and is not part of the generated site. Lexend is self-hosted at `shared/fonts/lexend.woff2` (variable, OFL), so it works offline.
 
 ## Decisions (user, 2026-12-11)
 | Topic | Decision |
@@ -31,7 +31,6 @@ From the repo root: `python3 -m http.server 8772 --bind 127.0.0.1`, then open ht
 
 ## Not done yet
 - Apply the system to the site (`shared/css/site.css`, `src/gen.py`) and the deck. The site still uses the old palette, Figtree/Fraunces and yellow pills.
-- Add Lexend as a local font file in `shared/fonts/` (needs a download).
 - Point `docs/WORKFLOW.md` section 3 at the guide.
 - `feature/hero-window` (hero frame, cutout, typewriter) is still unmerged and separate from this branch.
 
