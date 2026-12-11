@@ -44,3 +44,5 @@ The first contrast table passed WCAG AA but was weak in practice: secondary text
 
 ## Accent colour (2026-12-12)
 Shoot lime `#C6F26E` added as the one accent, in the guide only (site not yet). Chosen for pop through lightness, not saturation: 12.5:1 with evergreen either way, calm green-yellow hue, reads as pale yellow under deuteranopia. Rules: fill with evergreen text, or text and marks on evergreen; never text, lines or icons on sky (1.2:1); at most one per screen; no strengths. Alternatives considered: acacia gold `#F2B33D` (too close to the removed yellow), hibiscus coral `#F27A6B` (too close to Claude orange), jacaranda `#9B8CF2` (weak pop).
+
+**Replaced the same day:** the user rejected shoot lime. The accent is now jacaranda violet `#A493F5` (Tanzania's jacaranda trees): 6.2:1 with evergreen (APCA Lc 50, so text on it bold 16px+), 2.4:1 on sky (never text there), shifts toward blue under deuteranopia so never beside lake blue as a second meaning.
