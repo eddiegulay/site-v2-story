@@ -20,6 +20,26 @@
   });
   document.addEventListener('click',function(e){if(!topBar.contains(e.target))openLinks(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')openLinks(false)});
+  /* desktop: the line beside the mark travels under the hovered or focused link, and home again when that side is left.
+     Positions come from the offset chain, so the links' slide-in transform never skews them. */
+  var brand=$('.top__brand'), travels=window.matchMedia('(hover:hover) and (min-width:761px)');
+  function at(el){var x=0,y=0;while(el&&el!==topBar){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return {x:x,y:y}}
+  function travel(a){
+    if(!travels.matches) return;
+    var left=!!a.closest('.top__side--l'), k=left?'l':'r', s=getComputedStyle(brand,left?'::before':'::after');
+    var b=at(brand), p=at(a), w=a.offsetWidth;
+    var dx=left?p.x+w-(b.x+brand.offsetWidth-parseFloat(s.right)):p.x-(b.x+parseFloat(s.left));
+    var dy=p.y+a.offsetHeight-1-(b.y+parseFloat(s.top));
+    brand.style.setProperty('--dx-'+k,dx+'px'); brand.style.setProperty('--dy-'+k,dy+'px'); brand.style.setProperty('--lw-'+k,w+'px');
+    brand.classList.add('tr-'+k);
+  }
+  $$('.top__side').forEach(function(side){
+    var k=side.classList.contains('top__side--l')?'l':'r';
+    function home(){brand.classList.remove('tr-'+k)}
+    $$('a',side).forEach(function(a){a.addEventListener('pointerenter',function(){travel(a)});a.addEventListener('focus',function(){travel(a)})});
+    side.addEventListener('pointerleave',home);
+    side.addEventListener('focusout',function(e){if(!side.contains(e.relatedTarget))home()});
+  });
 
   /* ---------- opening: on a session's first load (flagged in the head) the mark travels from the centre to the header.
      Arriving mid-page, a hidden tab, or anything the reader does ends it at once in the final state. ---------- */
