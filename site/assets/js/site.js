@@ -103,7 +103,7 @@
     } else load();
   });
 
-  /* hero video: fetched only once the headline is up, plays only while on screen, never under reduced motion */
+  /* hero video: the first thing on screen, so it is fetched as soon as the page starts; plays only while on screen */
   var hv=$('.hero__video video');
   function loadHero(){
     if(!hv||hv.dataset.loaded) return; hv.dataset.loaded='1';
@@ -219,22 +219,18 @@
      First load of a session: the centred mark is the loading state. It holds (at least 0.9s, at most 8s) until the page
      has loaded, the headline fonts are in and the hero clip can play, then travels home as the cover lifts.
      Other loads: the cover lifts once the fonts are in (at most 1.4s). */
-  var heroLines=$$('.hero__t .ln>span'), heroPeek={v:0,f:null}, heroPeep={v:0,f:null};
-  /* the hero content: the headline fades in where it stands (no slide); the clip inside the O appears only once it has settled */
+  var heroLines=$$('.hero__t .ln>span');
+  /* the headline fades in where it stands over the video (no slide), then the question and the line under it */
   var contentShown=false;
   showContent=function(){
     if(contentShown||rm) return; contentShown=true;
-    gsap.to(heroLines,{opacity:1,duration:.9,ease:'power1.out',stagger:.08,delay:.35,onComplete:function(){
-      ScrollTrigger.refresh();
-      gsap.to(heroPeep,{v:1,duration:.7,ease:'power1.out',onUpdate:function(){if(heroPeep.f)heroPeep.f()}});
-    }});
+    gsap.to(heroLines,{opacity:1,duration:.9,ease:'power1.out',stagger:.08,delay:.35,onComplete:function(){ScrollTrigger.refresh()}});
     gsap.to('.hero__q,.hero__sub',{opacity:1,duration:1,delay:1.1});
-    gsap.to(heroPeek,{v:1,duration:1.4,ease:E,delay:1.2,onUpdate:function(){if(heroPeek.f)heroPeek.f()}});
   };
   /* first load: the mark travels home and the content waits for the nav (endOpening); other loads: content as the cover lifts */
   function begin(){
     html.classList.add('loaded');
-    if(!rm) setTimeout(loadHero,900);
+    if(!rm) loadHero();
     if(opening){
       openingTl=gsap.timeline({onComplete:endOpening}).to(mark,{y:0,scale:1,duration:.9,ease:E}).call(function(){html.classList.add('intro-l')},null,.75);
       return;
@@ -254,64 +250,22 @@
 
   if(rm){ reducedMotion(); return; }
 
-  /* ---------- hero: zoom through the O of "companion" into the video ---------- */
+  /* ---------- hero: the frame opens to full bleed as the video settles from its zoom, then the belief comes in ---------- */
   (function(){
-    var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), o=$('.hero__o'), veil=$('.hero__veil'), vid=$('.hero__video'), bel=$('.hero__belief'), sub='.hero__q,.hero__sub';
-    if(!o) return;
-    var GROW=1.12, M={}, pr={p:0}, peep=$('.hero__peep'), pics=peep?$$('img',peep):[], cur=0;
-    function peek(){veil.style.setProperty('--pk',((mobile?10:13)*heroPeek.v*(1-smooth(seg(pr.p,.005,.12))))+'vh')}
-    heroPeek.f=peek; heroPeep.f=function(){set(pr.p)};
-    /* the clip lives inside the letter, so it moves and scales with the O and can never drift out of it */
-    if(peep) o.appendChild(peep);
-    if(pics.length>1) setInterval(function(){
-      if(pr.p>.005||document.hidden) return;
-      pics[cur].classList.remove('on'); cur=(cur+1)%pics.length; pics[cur].classList.add('on');
-    },1100);
+    var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), vid=$('.hero__video'), clip=$('video',vid), bel=$('.hero__belief');
+    if(!sec||!stage) return;
     function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))}
     function smooth(t){return t*t*(3-2*t)}
-    function counter(font,ch){
-      var c=document.createElement('canvas').getContext('2d',{willReadFrequently:true}); c.font=font;
-      var m=c.measureText(ch), pad=8, W=Math.ceil(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)+pad*2, H=Math.ceil(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)+pad*2;
-      c.canvas.width=W; c.canvas.height=H; c.font=font; c.fillStyle='#000';
-      var ox=pad+m.actualBoundingBoxLeft, oy=pad+m.actualBoundingBoxAscent; c.fillText(ch,ox,oy);
-      var d=c.getImageData(0,0,W,H).data, ink=function(x,y){return d[(y*W+x)*4+3]>110};
-      var cx=Math.round(W/2), cy=Math.round(H/2), l,r,t,bt,i;
-      for(i=0;i<2;i++){
-        for(l=cx;l>0&&!ink(l,cy);l--); for(r=cx;r<W-1&&!ink(r,cy);r++); cx=Math.round((l+r)/2);
-        for(t=cy;t>0&&!ink(cx,t);t--); for(bt=cy;bt<H-1&&!ink(cx,bt);bt++); cy=Math.round((t+bt)/2);
-      }
-      return {x:(l+r)/2-ox, y:(t+bt)/2-oy, rx:(r-l)/2, ry:(bt-t)/2};
-    }
-    function measure(){
-      gsap.set(head,{clearProps:'transform,opacity,visibility'});
-      var inner=o.parentNode, ln=inner.parentNode;
-      var rS=stage.getBoundingClientRect(), rO=o.getBoundingClientRect(), rI=inner.getBoundingClientRect(), rL=ln.getBoundingClientRect(), rH=head.getBoundingClientRect();
-      var cs=getComputedStyle(o), font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily, ch=cs.textTransform==='uppercase'?o.textContent.toUpperCase():o.textContent;
-      var c=document.createElement('canvas').getContext('2d'); c.font=font; var fm=c.measureText(ch);
-      var base=rO.top-rI.top+rL.top+parseFloat(getComputedStyle(ln).paddingTop)+fm.fontBoundingBoxAscent, k=counter(font,ch);
-      var cx=rO.left+k.x, cy=base+k.y;
-      M.ox=cx-rH.left; M.oy=cy-rH.top; M.cx=cx-rS.left; M.cy=cy-rS.top;
-      M.rx=k.rx*GROW; M.ry=k.ry*GROW;
-      if(peep){var fs=parseFloat(cs.fontSize); peep.style.left=(cx-rO.left-M.rx)/fs+'em'; peep.style.top=(cy-rO.top-M.ry)/fs+'em'; peep.style.width=2*M.rx/fs+'em'; peep.style.height=2*M.ry/fs+'em';}
-      var fx=Math.max(M.cx,rS.width-M.cx), fy=Math.max(M.cy,rS.height-M.cy);
-      M.S=Math.sqrt(Math.pow(fx/k.rx,2)+Math.pow(fy/k.ry,2))*1.04;
-    }
     function set(p){
-      if(!M.S) return;
-      var z=smooth(seg(p,.02,.6)), s=Math.exp(Math.log(M.S)*z), done=z>=1;
-      gsap.set(head,{transformOrigin:M.ox+'px '+M.oy+'px',scale:s,autoAlpha:done?0:1});
-      veil.style.setProperty('--x',M.cx+'px'); veil.style.setProperty('--y',M.cy+'px');
-      veil.style.setProperty('--rx',(M.rx*s)+'px'); veil.style.setProperty('--ry',(M.ry*s)+'px');
-      veil.style.visibility=done?'hidden':'visible';
-      gsap.set(vid,{scale:1.18-.18*z});
-      if(p>0) gsap.set(sub,{opacity:1-seg(p,.02,.1)});
-      if(peep){ peep.style.opacity=1-seg(p,.005,.03); peep.style.setProperty('--in',p>.005?1:heroPeep.v); }
-      peek();
-      vid.style.setProperty('--dim',seg(p,.56,.68));
-      var b=seg(p,.62,.74); gsap.set(bel,{opacity:b,y:40*(1-b)});
+      var k=smooth(seg(p,.02,.45));
+      stage.style.setProperty('--k',k);
+      if(clip) gsap.set(clip,{scale:1.12-.12*smooth(seg(p,0,.6))});
+      if(p>0) gsap.set(head,{autoAlpha:1-seg(p,.04,.22)});
+      vid.style.setProperty('--dim',seg(p,.5,.62));
+      var b=seg(p,.56,.7); gsap.set(bel,{opacity:b,y:40*(1-b)});
     }
-    gsap.to(pr,{p:1,ease:'none',onUpdate:function(){set(pr.p)},scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.8,
-      onRefresh:function(){measure();set(pr.p)}}});
+    var pr={p:0};
+    gsap.to(pr,{p:1,ease:'none',onUpdate:function(){set(pr.p)},scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.8,onRefresh:function(){set(pr.p)}}});
   })();
 
   /* ---------- annotations: rings draw, dots and tag pop ---------- */
