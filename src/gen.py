@@ -193,7 +193,7 @@ def hero(t):
     <div class="hero__head">
       <h1 class="hero__t" aria-label="{t['hero_aria']}">{lines(t['hero_t'])}</h1>
     </div>
-    <div class="hero__cta"><a class="btn btn--onDark" href="#ch04"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>{t['watch']}</a><a class="btn btn--accent" href="{WA}" {EXT}>{t['send_hi']}</a></div>
+    <div class="hero__cta"><a class="btn btn--primary hero__watch" href="#ch04"><span class="hero__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span>{t['watch']}</a><a class="btn btn--secondary" href="{WA}" {EXT}>{t['send_hi']}</a></div>
     <div class="hero__belief">
       {label(t['belief_k'])}
       <h2 class="hero__bt">{t['belief_t']}</h2>
