@@ -41,3 +41,6 @@ The first contrast table passed WCAG AA but was weak in practice: secondary text
 - Text on any tinted panel is full-strength pencil (10.7:1 or more). Lake on lake 12% is AA only, so bold or 18px+ only.
 - Borders that mark a control or a meaningful edge use pencil 55% (3.3:1, WCAG 1.4.11). The 14% line is decorative only.
 - The contrast table shows WCAG ratio, level and APCA Lc; pass/fail and do/don't use a check or cross icon plus words, not colour.
+
+## Accent colour (2026-12-12)
+Shoot lime `#C6F26E` added as the one accent, in the guide only (site not yet). Chosen for pop through lightness, not saturation: 12.5:1 with evergreen either way, calm green-yellow hue, reads as pale yellow under deuteranopia. Rules: fill with evergreen text, or text and marks on evergreen; never text, lines or icons on sky (1.2:1); at most one per screen; no strengths. Alternatives considered: acacia gold `#F2B33D` (too close to the removed yellow), hibiscus coral `#F27A6B` (too close to Claude orange), jacaranda `#9B8CF2` (weak pop).
