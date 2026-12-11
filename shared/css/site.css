@@ -61,7 +61,8 @@ html.js.loaded .loader{opacity:0;visibility:hidden;transition:opacity .8s var(--
 .top__brand{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:inherit}
 .top__mark{width:44px;height:44px;transition:transform .6s var(--ease)}
 .top__brand span{font:600 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;margin-right:-.3em;transition:opacity .5s var(--ease)}
-.top__brand::before,.top__brand::after{content:"";position:absolute;top:21.5px;width:26px;height:1px;background:currentColor;opacity:.55;pointer-events:none;transition:width .55s var(--ease),opacity .45s var(--ease),transform .55s var(--ease)}
+/* the line's path home: slide back along the underline level, then rise beside the mark */
+.top__brand::before,.top__brand::after{content:"";position:absolute;top:21.5px;width:26px;height:1px;background:currentColor;opacity:.55;pointer-events:none;transition:width .45s var(--ease),opacity .45s var(--ease),transform .45s var(--ease),top .25s var(--ease) .4s}
 .top__brand::before{right:calc(100% + 16px)}
 .top__brand::after{left:calc(100% + 16px)}
 .top__side{display:flex;align-items:center;gap:26px;height:44px;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),transform .55s var(--ease),visibility 0s .55s}
@@ -77,13 +78,15 @@ html.js.loaded .loader{opacity:0;visibility:hidden;transition:opacity .8s var(--
   .top__bar:hover .top__mark{transform:scale(1.08)}
   .top__bar:hover .top__brand::before,.top__bar:hover .top__brand::after{width:14px;opacity:.9}
 }
-/* desktop: the line on each side travels under the hovered or focused link (offsets set by site.js) and replaces the link underline */
+/* desktop: the line on each side travels under the hovered or focused link (offsets set by site.js) and replaces the link underline.
+   Out: drop to the underline level, then slide along it (.tr). Link to link: slide only (.go). */
 @media (hover:hover) and (min-width:761px){
   .top__side a{background:none}
-  .top__bar .top__brand.tr-l::before{width:var(--lw-l);opacity:.9;transform:translate(var(--dx-l),var(--dy-l))}
-  .top__bar .top__brand.tr-r::after{width:var(--lw-r);opacity:.9;transform:translate(var(--dx-r),var(--dy-r))}
+  .top__bar .top__brand.tr-l::before{top:calc(21.5px + var(--dy-l));width:var(--lw-l);opacity:.9;transform:translateX(var(--dx-l));transition:top .25s var(--ease),transform .5s var(--ease) .2s,width .5s var(--ease) .2s,opacity .3s}
+  .top__bar .top__brand.tr-r::after{top:calc(21.5px + var(--dy-r));width:var(--lw-r);opacity:.9;transform:translateX(var(--dx-r));transition:top .25s var(--ease),transform .5s var(--ease) .2s,width .5s var(--ease) .2s,opacity .3s}
+  .top__bar .top__brand.go-l::before,.top__bar .top__brand.go-r::after{transition:top .25s var(--ease),transform .45s var(--ease),width .45s var(--ease),opacity .3s}
 }
-html.rm .top__brand::before,html.rm .top__brand::after{transition:none}
+html.rm .top__brand::before,html.rm .top__brand::after{transition:none!important}
 html.brand-off .top__bar{opacity:0;pointer-events:none}
 
 /* ---------- opening (first load of a session, flagged in the head): the mark starts larger at the centre and travels home ---------- */
