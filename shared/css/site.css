@@ -83,7 +83,7 @@ html.rm .top__brand::before,html.rm .top__brand::after{transition:none!important
 
 /* capsule: once the page has scrolled, the header sits on its own pill so it never lies on text or photos.
    At rest it holds the mark and its lines; when the links show it widens to hold them (--cap-l, --cap-w set by site.js) */
-.top__bar::before{content:"";position:absolute;z-index:-1;top:4px;left:calc(50% - 77px);width:154px;height:60px;border-radius:30px;border:1px solid var(--rule);background:var(--cap);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s var(--ease),left .55s var(--ease),width .55s var(--ease),background-color .7s var(--ease)}
+.top__bar::before{content:"";position:absolute;z-index:-1;top:4px;left:calc(50% - 77px);width:154px;height:60px;border-radius:30px;background:var(--cap);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s var(--ease),left .55s var(--ease),width .55s var(--ease),background-color .7s var(--ease)}
 html.tone-sand .top__bar{--cap:rgba(242,235,217,.92)}
 html.tone-dark .top__bar{--cap:rgba(19,25,21,.9)}
 html.scrolled .top__bar::before{opacity:1}
@@ -108,13 +108,13 @@ html.scrolled .top__brand span{opacity:0}
   .top__side--l{grid-row:2;transform:translateY(-6px);margin-top:14px}
   .top__side--r{grid-row:3;transform:translateY(-6px)}
   .top__side a{padding:16px 0;border-top:1px solid var(--rule);background:none}
-  .top__bar.open::before{top:0;left:0;width:100%;height:100%;border-radius:0;border-width:0 0 1px;opacity:1}
+  .top__bar.open::before{top:0;left:0;width:100%;height:100%;border-radius:0;opacity:1}
   .top__bar.open .top__brand span{opacity:1}
   .top::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(19,25,21,.28);opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s .4s}
   html.menu-open .top::after{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .4s var(--ease)}
 }
 @media (hover:hover) and (max-width:760px){
-  .top__bar:hover::before{top:0;left:0;width:100%;height:100%;border-radius:0;border-width:0 0 1px;opacity:1}
+  .top__bar:hover::before{top:0;left:0;width:100%;height:100%;border-radius:0;opacity:1}
 }
 
 /* ---------- opening (first load of a session, flagged in the head): the mark starts larger at the centre and travels home ---------- */
