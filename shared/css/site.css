@@ -188,6 +188,7 @@ html.js.at-foot .wapill{opacity:0;transform:translate(-50%,24px);pointer-events:
 .hero__head,.sw__cut{position:absolute;left:0;bottom:0;background:var(--cream);text-align:left;padding:5.5vh 56px calc(var(--fs) + 6vh) var(--pad)}
 .hero__mark{position:absolute;left:0;right:0;top:56%;bottom:0;pointer-events:none}
 html.js:not(.rm) .hero__head{z-index:0;background:none}
+html.js:not(.rm) .hero__t .ln>span,html.js:not(.rm) .hero__sub{transition:clip-path .16s linear}
 html.js:not(.rm) .hero__video{z-index:1}
 html.js:not(.rm) .hero__belief{z-index:2}
 html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}

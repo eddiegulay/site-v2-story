@@ -253,11 +253,14 @@
   /* ---------- hero: one frame shape, cutout included, squeezes open to full bleed ----------
      The video is clipped to a single polygon: the cream border plus a notch at the bottom left, cut into one band per
      line of the headline. Scrolling down, the bands close right to left one after another from the bottom, so the video
-     wipes the words away line by line while the border closes; scrolling up plays it back, top line first. */
+     wipes the words away line by line while the border closes; scrolling up plays it back, top line first.
+     The words never show cut in half: each line is trimmed at the last whole letter left of the edge, so letters leave
+     and return one at a time, like a typewriter. */
   (function(){
     var sec=$('.hero'), stage=$('.hero__stage'), head=$('.hero__head'), vid=$('.hero__video'), clip=$('video',vid), bel=$('.hero__belief');
     if(!sec||!stage||!head) return;
     var parts=$$('.hero__t .ln',head).concat($$('.hero__sub',head)), G=null, pr={p:0};
+    var texts=parts.map(function(el){return el.classList.contains('ln')?el.firstElementChild:el});
     function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))}
     function smooth(t){return t*t*(3-2*t)}
     function measure(){
@@ -265,7 +268,34 @@
       var box=parts.map(function(el){var r=el.getBoundingClientRect();return {t:r.top-rs.top,b:r.bottom-rs.top}});
       var cuts=[rh.top-rs.top];
       for(var i=1;i<box.length;i++) cuts.push((box[i-1].b+box[i].t)/2);
-      G={w:rs.width,h:rs.height,ft:parseFloat(cs.paddingTop),fs:parseFloat(cs.paddingLeft),r:rh.right-rs.left,cuts:cuts};
+      G={w:rs.width,h:rs.height,ft:parseFloat(cs.paddingTop),fs:parseFloat(cs.paddingLeft),r:rh.right-rs.left,cuts:cuts,letters:texts.map(letters)};
+    }
+    /* where each letter ends, per visual line of a text, measured relative to the text's own box (stage x for the edge) */
+    function letters(el){
+      var re=el.getBoundingClientRect(), rs=stage.getBoundingClientRect(), fz=parseFloat(getComputedStyle(el).fontSize), lines=[], rg=document.createRange();
+      var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), nd;
+      while((nd=tw.nextNode())) for(var i=0;i<nd.length;i++){
+        if(/\s/.test(nd.data[i])) continue;
+        rg.setStart(nd,i); rg.setEnd(nd,i+1); var r=rg.getBoundingClientRect(); if(!r.width) continue;
+        var ln=null; for(var j=0;j<lines.length;j++) if(Math.abs(lines[j].t-(r.top-re.top))<fz*.5){ln=lines[j];break}
+        if(!ln){ln={t:r.top-re.top,b:r.bottom-re.top,ends:[]};lines.push(ln)}
+        ln.b=Math.max(ln.b,r.bottom-re.top); ln.ends.push(r.right-re.left);
+      }
+      lines.sort(function(a,b){return a.t-b.t});
+      return {x:re.left-rs.left,w:re.width,h:re.height,over:fz*.45,lines:lines};
+    }
+    /* the text shows only the letters that end left of the edge */
+    function trim(el,m,edge){
+      var x=edge-m.x, o=m.over, ys=[-o], pts=[], i;
+      for(i=1;i<m.lines.length;i++) ys.push((m.lines[i-1].b+m.lines[i].t)/2);
+      ys.push(m.h+o);
+      for(i=0;i<m.lines.length;i++){
+        var e=m.lines[i].ends, cut=0, all=true;
+        for(var j=0;j<e.length;j++){ if(e[j]<=x) cut=Math.max(cut,e[j]); else all=false }
+        cut=all?m.w+o:cut+1;
+        pts.push(px(cut,ys[i]),px(cut,ys[i+1]));
+      }
+      el.style.clipPath='polygon('+px(-o,-o)+','+pts.join(',')+','+px(-o,m.h+o)+')';
     }
     function px(x,y){return x.toFixed(1)+'px '+y.toFixed(1)+'px'}
     function set(p){
@@ -275,6 +305,7 @@
       var pts=[px(L,T),px(R,T),px(R,B),px(xs[n-1],B)];
       for(var i=n-1;i>=0;i--){var top=Math.min(G.cuts[i],B); pts.push(px(xs[i],top)); pts.push(px(i?xs[i-1]:L,top))}
       vid.style.clipPath='polygon('+pts.join(',')+')';
+      texts.forEach(function(el,i){ if(p<=0) el.style.clipPath=''; else trim(el,G.letters[i],xs[i]) });
       if(clip) gsap.set(clip,{scale:1.12-.12*smooth(seg(p,0,.6))});
       vid.style.setProperty('--dim',seg(p,.5,.62));
       var b=seg(p,.56,.7); gsap.set(bel,{opacity:b,y:40*(1-b)});
