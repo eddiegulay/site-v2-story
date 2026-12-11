@@ -188,8 +188,32 @@
     path.setAttribute('d',shape()); svg.appendChild(path); box.appendChild(svg);
     var len=path.getTotalLength();
     gsap.fromTo(path,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:1.6,ease:'power1.inOut',
-      onComplete:function(){gsap.set(path,{clearProps:'strokeDasharray,strokeDashoffset'})}});
+      onComplete:function(){gsap.set(path,{clearProps:'strokeDasharray,strokeDashoffset'});watchScroll()}});
     addEventListener('resize',function(){path.setAttribute('d',shape())},{passive:true});
+    /* leaving the top plays the arrival backwards: the line retracts, the WhatsApp button pushes out, the corners
+       square, the watch button fades, the notch closes into the corner and the frame corner rounds again.
+       Coming back to the top plays it forward. */
+    var notch=$('.hero__notch',box), ex=null, out=false;
+    function buildExit(){
+      var len=path.getTotalLength(), W=box.offsetWidth, sh=b2.offsetWidth+parseFloat(getComputedStyle(box).columnGap||12);
+      return gsap.timeline({paused:true,onReverseComplete:function(){
+          gsap.set(path,{clearProps:'strokeDasharray,strokeDashoffset'});gsap.set(notch,{clearProps:'width'});box.style.pointerEvents=''}})
+        .set(box,{pointerEvents:'none'})
+        .fromTo(path,{strokeDasharray:len,strokeDashoffset:0},{strokeDashoffset:len,duration:.5,ease:'power1.in'})
+        .to(b2,{x:24,opacity:0,duration:.45,ease:'power2.inOut'},'+=.05')
+        .to(notch,{width:W-sh,duration:.45,ease:'power2.inOut'},'<')
+        .to(b1,{x:sh,duration:.45,ease:'power2.inOut'},'<')
+        .to(box,{'--r':'0px',duration:.25,ease:'power2.inOut'})
+        .to(b1,{opacity:0,duration:.25,ease:'power1.in'})
+        .to(notch,{width:0,duration:.4,ease:'power2.in'})
+        .to(HERO,{br:1,duration:.3,ease:'power2.inOut',onUpdate:function(){HERO.redraw()}});
+    }
+    function check(){
+      var away=scrollY>innerHeight*.03;
+      if(away&&!out){out=true;if(!ex||ex.progress()===0)ex=buildExit();ex.play()}
+      else if(!away&&out){out=false;ex.reverse()}
+    }
+    function watchScroll(){addEventListener('scroll',check,{passive:true});check()}
   }
   function showHero(){
     var tl=gsap.timeline({delay:.2,onComplete:function(){ScrollTrigger.refresh()}});
@@ -230,7 +254,7 @@
       if(!G) return;
       var k=smooth(seg(p,.02,.45)), f=G.fs*(1-k), t=G.ft*(1-k);
       vid.style.clipPath='inset('+t.toFixed(1)+'px '+f.toFixed(1)+'px '+f.toFixed(1)+'px round '+(10*(1-k)).toFixed(1)+'px '+(10*(1-k)).toFixed(1)+'px '+(10*(1-k)*HERO.br).toFixed(1)+'px '+(10*(1-k)).toFixed(1)+'px)';
-      var h=seg(p,.04,.3); gsap.set([head,cta],{opacity:1-h,y:-24*h}); if(cta) cta.style.visibility=h>=1?'hidden':'';
+      var h=seg(p,.04,.3); gsap.set(head,{opacity:1-h,y:-24*h});
       if(clip) gsap.set(clip,{scale:1.12-.12*smooth(seg(p,0,.6))});
       vid.style.setProperty('--dim',seg(p,.5,.62));
       var b=seg(p,.56,.7); gsap.set(bel,{opacity:b,y:24*(1-b)});
