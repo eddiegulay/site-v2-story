@@ -13,7 +13,7 @@ From the repo root: `python3 -m http.server 8772 --bind 127.0.0.1`, then open ht
 |---|---|
 | Scope | Website, partner deck, documents. Out: social media, partner lock-ups, print. |
 | Framing | First version. No "retired" or "what changed" content. |
-| Colour | Four colours only: Evergreen `#123B2C` (primary), Pencil black `#2B2D2F` (text), Sky white `#F4F8FB` (ground), Lake blue `#24527A` (secondary: links, info, data). |
+| Colour | Four colours only: Evergreen `#0A261C` (primary), Pencil black `#2B2D2F` (text), Sky white `#F4F8FB` (ground), Lake blue `#24527A` (secondary: links, info, data). |
 | Extra tones | None. Quieter needs use one of the four at a set strength: pencil 85% (secondary text), sky 85% on evergreen, evergreen 4 to 10% (panels), lake 12% (info), pencil 14% (decorative lines), pencil 55% (borders that matter). No pure white, no error red. |
 | Proportion | Sky about 65%, evergreen about 25%, lake 5 to 10%, pencil is the text. |
 | Rejected | Cream + clay orange + yellow (too close to Claude/Anthropic: `#FAF9F5`, `#D97757`, `#141413`). Sunset orange accent. Forest/sunset/cloud. |

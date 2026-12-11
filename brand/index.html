@@ -9,7 +9,7 @@
 <style>
 
 :root{
-  --evergreen:#123B2C;--pencil:#2B2D2F;--sky:#F4F8FB;--lake:#24527A;
+  --evergreen:#0A261C;--pencil:#2B2D2F;--sky:#F4F8FB;--lake:#24527A;
   /* everything else is one of the four at a set strength */
   --graphite:color-mix(in srgb,var(--pencil) 85%,var(--sky));
   --on-dark:color-mix(in srgb,var(--sky) 85%,var(--evergreen));
@@ -200,10 +200,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ph figure{position:relative;border-radius:var(--r-card);overflow:hidden}
 .ph figure:first-child{grid-row:1/3}
 .ph img{width:100%;height:100%;object-fit:cover}
-.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(18,59,44,.82));color:var(--sky);font-size:13px}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(10,38,28,.82));color:var(--sky);font-size:13px}
 .over{position:relative;border-radius:var(--r-card);overflow:hidden;aspect-ratio:21/9}
 .over img{width:100%;height:100%;object-fit:cover}
-.over div{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,59,44,.88) 0%,rgba(18,59,44,.55) 45%,rgba(18,59,44,0) 75%);display:flex;flex-direction:column;justify-content:flex-end;padding:var(--s5);color:var(--sky)}
+.over div{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,38,28,.88) 0%,rgba(10,38,28,.55) 45%,rgba(10,38,28,0) 75%);display:flex;flex-direction:column;justify-content:flex-end;padding:var(--s5);color:var(--sky)}
 .over b{font-size:clamp(26px,3vw,40px);line-height:1.12;font-weight:600;letter-spacing:-.02em;max-width:12em}
 
 .mo{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
@@ -414,7 +414,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div class="tile2" style="background:var(--pencil);color:var(--sky)"><span>Pencil<br>black</span></div>
       </div>
       <dl class="tile-notes">
-        <div><dt>Evergreen</dt><dd>#123B2C · RGB 18 59 44<br>Primary. Logo, buttons, headings, dark sections.</dd></div>
+        <div><dt>Evergreen</dt><dd>#0A261C · RGB 10 38 28<br>Primary. Logo, buttons, headings, dark sections.</dd></div>
         <div><dt>Pencil black</dt><dd>#2B2D2F · RGB 43 45 47<br>All text and icons.</dd></div>
         <div><dt>Sky white</dt><dd>#F4F8FB · RGB 244 248 251<br>Base. Page grounds and open space.</dd></div>
         <div><dt>Lake blue</dt><dd>#24527A · RGB 36 82 122<br>Secondary. Links, information, data.</dd></div>
@@ -462,10 +462,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div><h4>Sky white and pencil: open and legible</h4><p>Brightness is the strongest driver of pleasantness and lowers arousal. A white with a hint of blue keeps pages bright without the glare of pure white on phones, and sits naturally beside green. Pencil black is softer than pure black and reads like ink on paper.</p></div>
       </div>
       <h3 class="h3">Built for everyone</h3>
-      <p class="p">Red-green colour blindness affects about 1 in 12 men. Blue is unaffected by it, so evergreen and lake blue stay distinct even though they are similarly dark. Evergreen and pencil are almost equally dark (1.1:1), so they never carry different meanings side by side: pencil is always text, evergreen is always surface or brand. A status always has a word or an icon, never colour alone.</p>
+      <p class="p">Red-green colour blindness affects about 1 in 12 men. Blue is unaffected by it, so evergreen and lake blue stay distinct even though they are similarly dark. Evergreen and pencil are almost equally dark (1.2:1), so they never carry different meanings side by side: pencil is always text, evergreen is always surface or brand. A status always has a word or an icon, never colour alone.</p>
       <div class="cb" style="margin-top:var(--s3)">
-        <figure><span class="lbl">Typical vision</span><div class="row"><div style="background:#123B2C"></div><div style="background:#24527A"></div><div style="background:#2B2D2F"></div><div style="background:#F4F8FB"></div></div></figure>
-        <figure><span class="lbl">Simulated deuteranopia</span><div class="row"><div style="background:#34322D"></div><div style="background:#344B79"></div><div style="background:#2C2D2F"></div><div style="background:#F6F7FB"></div></div></figure>
+        <figure><span class="lbl">Typical vision</span><div class="row"><div style="background:#0A261C"></div><div style="background:#24527A"></div><div style="background:#2B2D2F"></div><div style="background:#F4F8FB"></div></div></figure>
+        <figure><span class="lbl">Simulated deuteranopia</span><div class="row"><div style="background:#21201D"></div><div style="background:#344B79"></div><div style="background:#2C2D2F"></div><div style="background:#F6F7FB"></div></div></figure>
       </div>
     </div>
   </div>
@@ -479,17 +479,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <thead><tr><th>Text</th><th>Ground</th><th>Ratio</th><th>WCAG</th><th>APCA Lc</th><th>Use</th></tr></thead>
         <tbody>
           <tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>12.9:1</td><td class="lvl">AAA</td><td>96</td><td><span class="pass">Any text</span></td></tr>
-<tr><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>11.7:1</td><td class="lvl">AAA</td><td>94</td><td><span class="pass">Any text, headings</span></td></tr>
+<tr><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>15.1:1</td><td class="lvl">AAA</td><td>94</td><td><span class="pass">Any text, headings</span></td></tr>
 <tr><td><span class="chip" style="background:#494B4E"></span>Pencil 85%</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>8.2:1</td><td class="lvl">AAA</td><td>85</td><td><span class="pass">Secondary text</span></td></tr>
 <tr><td><span class="chip" style="background:#24527A"></span>Lake</td><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td>7.7:1</td><td class="lvl">AAA</td><td>84</td><td><span class="pass">Links, sources, data labels</span></td></tr>
 <tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#DBE4EC"></span>Lake 12%</td><td>10.7:1</td><td class="lvl">AAA</td><td>84</td><td><span class="pass">Text in info panels</span></td></tr>
-<tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#DDE5E6"></span>Evergreen 10%</td><td>10.8:1</td><td class="lvl">AAA</td><td>84</td><td><span class="pass">Text in quiet panels</span></td></tr>
-<tr><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>11.7:1</td><td class="lvl">AAA</td><td>97</td><td><span class="pass">Any text, buttons</span></td></tr>
-<tr><td><span class="chip" style="background:#D2DCDC"></span>Sky 85%</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>8.9:1</td><td class="lvl">AAA</td><td>78</td><td><span class="pass">Secondary text on dark</span></td></tr>
+<tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#DDE3E5"></span>Evergreen 10%</td><td>10.8:1</td><td class="lvl">AAA</td><td>84</td><td><span class="pass">Text in quiet panels</span></td></tr>
+<tr><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td>15.1:1</td><td class="lvl">AAA</td><td>97</td><td><span class="pass">Any text, buttons</span></td></tr>
+<tr><td><span class="chip" style="background:#D1D8DA"></span>Sky 85%</td><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td>11.1:1</td><td class="lvl">AAA</td><td>78</td><td><span class="pass">Secondary text on dark</span></td></tr>
 <tr><td><span class="chip" style="background:#F4F8FB"></span>Sky</td><td><span class="chip" style="background:#24527A"></span>Lake</td><td>7.7:1</td><td class="lvl">AAA</td><td>88</td><td><span class="pass">Text on lake fills</span></td></tr>
 <tr><td><span class="chip" style="background:#24527A"></span>Lake</td><td><span class="chip" style="background:#DBE4EC"></span>Lake 12%</td><td>6.4:1</td><td class="lvl">AA</td><td>71</td><td><span class="pass">Bold or 18px+ only</span></td></tr>
-<tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>1.1:1</td><td class="lvl">Fail</td><td>8</td><td><span class="fail">Never</span></td></tr>
-<tr><td><span class="chip" style="background:#24527A"></span>Lake</td><td><span class="chip" style="background:#123B2C"></span>Evergreen</td><td>1.5:1</td><td class="lvl">Fail</td><td>8</td><td><span class="fail">Never: use sky on dark</span></td></tr>
+<tr><td><span class="chip" style="background:#2B2D2F"></span>Pencil</td><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td>1.2:1</td><td class="lvl">Fail</td><td>8</td><td><span class="fail">Never</span></td></tr>
+<tr><td><span class="chip" style="background:#24527A"></span>Lake</td><td><span class="chip" style="background:#0A261C"></span>Evergreen</td><td>2.0:1</td><td class="lvl">Fail</td><td>8</td><td><span class="fail">Never: use sky on dark</span></td></tr>
         </tbody>
       </table></div>
       <div class="dd">
@@ -509,8 +509,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div><dt>Text contrast</dt><dd>All running text meets WCAG AAA (7:1 or more) and APCA Lc 75 or more. The one AA pairing, lake on lake 12%, is kept for bold or large text only.</dd></div>
         <div><dt>Sunlight and glare</dt><dd>Teachers read outdoors and on dim, low-cost screens. High-contrast dark-on-light text survives screen glare; sky white avoids the harsh glare of pure white indoors.</dd></div>
         <div><dt>Colour blindness</dt><dd>Evergreen and lake blue stay distinct for red-green colour blindness because blue is unaffected. We still never use colour alone: links are underlined, statuses have words or icons.</dd></div>
-        <div><dt>Similar darks</dt><dd>Evergreen and pencil black are almost equally dark (1.1:1). They are never placed side by side to mean different things, never used as text on each other, and never adjacent in charts.</dd></div>
-        <div><dt>Controls</dt><dd>Buttons and focus rings need 3:1 against their surroundings: evergreen on sky is 11.7:1, lake on sky 7.7:1, and borders that mark a control use pencil 55% (3.3:1). Focus is a 2px evergreen outline, offset 3px. Touch targets are at least 44 by 44px.</dd></div>
+        <div><dt>Similar darks</dt><dd>Evergreen and pencil black are almost equally dark (1.2:1). They are never placed side by side to mean different things, never used as text on each other, and never adjacent in charts.</dd></div>
+        <div><dt>Controls</dt><dd>Buttons and focus rings need 3:1 against their surroundings: evergreen on sky is 15.1:1, lake on sky 7.7:1, and borders that mark a control use pencil 55% (3.3:1). Focus is a 2px evergreen outline, offset 3px. Touch targets are at least 44 by 44px.</dd></div>
         <div><dt>Quiet tints</dt><dd>Evergreen 10% and lake 12% panels are only 1.2:1 against sky, so on a dim screen they can vanish. They group content but never carry meaning alone: when a panel edge matters, it gets a pencil 55% border, and its text is full-strength pencil.</dd></div>
         <div><dt>Type</dt><dd>Lexend was designed for reading ease. Body text is at least 16px, line height 1.6, lines 45 to 75 characters, left-aligned, no paragraphs in capitals.</dd></div>
       </dl>
@@ -739,7 +739,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="pg__main">
 <div class="code">:root{
   <b>/* colour: the only four */</b>
-  --evergreen:#123B2C;  --pencil:#2B2D2F;  --sky:#F4F8FB;  --lake:#24527A;
+  --evergreen:#0A261C;  --pencil:#2B2D2F;  --sky:#F4F8FB;  --lake:#24527A;
   <b>/* strengths of the four */</b>
   --pencil-85:color-mix(in srgb,var(--pencil) 85%,var(--sky));
   --sky-85:color-mix(in srgb,var(--sky) 85%,var(--evergreen));
