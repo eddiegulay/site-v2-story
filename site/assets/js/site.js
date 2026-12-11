@@ -58,20 +58,24 @@
   });
 
   /* ---------- opening: on a session's first load (flagged in the head) the mark travels from the centre to the header.
-     Arriving mid-page, a hidden tab, or anything the reader does ends it at once in the final state. ---------- */
-  var firstLoad=html.classList.contains('intro'), opening=firstLoad, openingTl=null, liftCover=function(){};
+     Arriving mid-page, a hidden tab, or anything the reader does ends it at once in the final state.
+     Resize is not a stop: browsers fire it on their own while loading (scrollbars), and the travel is to the header, not a measured point. ---------- */
+  var firstLoad=html.classList.contains('intro'), opening=firstLoad, openingTl=null, liftCover=function(){}, showContent=function(){};
   if(opening) clearTimeout(window.twSafe);
-  var STOPS=['wheel','touchstart','keydown','pointerdown','scroll','resize'];
+  var STOPS=['wheel','touchstart','keydown','pointerdown','scroll'];
   function watchStops(on){
     STOPS.forEach(function(t){(on?addEventListener:removeEventListener)(t,endOpening,{passive:true})});
     document[on?'addEventListener':'removeEventListener']('visibilitychange',endOpening);
   }
-  function endOpening(){
+  /* the nav settles first (mark home, label, lines, links); the page content follows once it has.
+     If the reader cut the opening short, the content comes at once. */
+  function endOpening(e){
     if(!opening) return; opening=false; watchStops(false);
     if(openingTl) openingTl.progress(1);
     html.classList.remove('intro','intro-l'); mark.style.transform='';
     liftCover();
     peekLinks(0);
+    setTimeout(function(){showContent()},e&&e.type?0:500);
   }
   if(opening){ if(scrollY>0||document.hidden) endOpening(); else watchStops(true); }
 
@@ -213,20 +217,27 @@
      has loaded, the headline fonts are in and the hero clip can play, then travels home as the cover lifts.
      Other loads: the cover lifts once the fonts are in (at most 1.4s). */
   var heroLines=$$('.hero__t .ln>span'), heroPeek={v:0,f:null}, heroPeep={v:0,f:null};
-  function begin(){
-    var travel=opening, T=travel?{lines:.6,sub:1.4,peek:1.4}:{lines:.35,sub:1.1,peek:1.2};
-    html.classList.add('loaded');
-    if(travel) openingTl=gsap.timeline({onComplete:endOpening}).to(mark,{y:0,scale:1,duration:.9,ease:E}).call(function(){html.classList.add('intro-l')},null,.75);
-    else if(!firstLoad) peekLinks(2000);
-    if(rm) return;
-    setTimeout(loadHero,900);
-    /* the headline fades in where it stands (no slide); the clip inside the O appears only once it has settled */
-    gsap.to(heroLines,{opacity:1,duration:.9,ease:'power1.out',stagger:.08,delay:T.lines,onComplete:function(){
+  /* the hero content: the headline fades in where it stands (no slide); the clip inside the O appears only once it has settled */
+  var contentShown=false;
+  showContent=function(){
+    if(contentShown||rm) return; contentShown=true;
+    gsap.to(heroLines,{opacity:1,duration:.9,ease:'power1.out',stagger:.08,delay:.35,onComplete:function(){
       ScrollTrigger.refresh();
       gsap.to(heroPeep,{v:1,duration:.7,ease:'power1.out',onUpdate:function(){if(heroPeep.f)heroPeep.f()}});
     }});
-    gsap.to('.hero__q,.hero__sub',{opacity:1,duration:1,delay:T.sub});
-    gsap.to(heroPeek,{v:1,duration:1.4,ease:E,delay:T.peek,onUpdate:function(){if(heroPeek.f)heroPeek.f()}});
+    gsap.to('.hero__q,.hero__sub',{opacity:1,duration:1,delay:1.1});
+    gsap.to(heroPeek,{v:1,duration:1.4,ease:E,delay:1.2,onUpdate:function(){if(heroPeek.f)heroPeek.f()}});
+  };
+  /* first load: the mark travels home and the content waits for the nav (endOpening); other loads: content as the cover lifts */
+  function begin(){
+    html.classList.add('loaded');
+    if(!rm) setTimeout(loadHero,900);
+    if(opening){
+      openingTl=gsap.timeline({onComplete:endOpening}).to(mark,{y:0,scale:1,duration:.9,ease:E}).call(function(){html.classList.add('intro-l')},null,.75);
+      return;
+    }
+    if(!firstLoad) peekLinks(2000);
+    showContent();
   }
   if(!rm){gsap.set(heroLines,{opacity:0})}
   var started=false;
