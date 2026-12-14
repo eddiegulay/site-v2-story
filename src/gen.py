@@ -37,7 +37,7 @@ def lines(ls): return ''.join(f'<span class="ln"><span>{l}</span></span>' for l 
 T={
 'en':dict(
   lang='en', root='', other=('sw/','sw','Kiswahili'), source='Source',
-  chapters=['The belief','The gaps','What Twiga is','The film','Join'],
+  chapters=['The belief','The gaps','The film','What Twiga is','Join'],
   community='Tanzania AI Community', join_wa='Join on WhatsApp', top='Back to top',
   brand_aria='Twiga, back to top', rail_aria='Chapter progress', chapter='Chapter',
   hero_t=['A teaching','companion for','every teacher'], hero_aria='A teaching companion for every teacher',
@@ -66,9 +66,9 @@ T={
   pair_l=['Walk into every lesson ready.','A second pair of hands.','Close the loop.'],
   send_hi='Send Hi on WhatsApp',
   tv_k='Teachers, in their own words', tv_t='From the people who use&nbsp;it.',
-  film_k='The film', film_t='Twiga in three minutes.', film_p='The story on this page, from the classroom to the code, in one short film.',
+  film_k='The film', film_t='Meet Twiga.', film_p='A three-minute story, from the classroom to the code.',
   film_aria='Twiga film, 3 minutes 4 seconds', film_play='Play the film', film_play_aria='Play the film, 3 minutes 4 seconds',
-  fc=dict(play='Play',pause='Pause',seek='Seek',speed='Playback speed',mute='Mute',unmute='Unmute',fs='Full screen'),
+  fc=dict(play='Play',pause='Pause',seek='Seek',speed='Playback speed',mute='Mute',unmute='Unmute',fs='Full screen',resume='Resume the film'),
   voice_alt='Panel at the Teaching Competence Competition for Tanzanian Teachers&rsquo; Digital Technology Application, University of Dar es Salaam, 28 August 2026.',
   voice_t='Where teaching skill meets the tools.', voice_k='Award ceremony', voice_w='University of Dar es Salaam, 28 August 2026',
   credits_t='Working with Tanzania&rsquo;s curriculum institute, backed by Meta.', credits_k=['Partners','Supported by','Twiga is built by'],
@@ -90,7 +90,7 @@ T={
   copy='&copy; 2026 Twiga. Open source under the MIT licence.'),
 'sw':dict(
   lang='sw', root='../', other=('../','en','English'), source='Chanzo',
-  chapters=['Imani','Mapengo','Twiga ni nini','Filamu','Jiunge'],
+  chapters=['Imani','Mapengo','Filamu','Twiga ni nini','Jiunge'],
   community='Tanzania AI Community', join_wa='Jiunge kwenye WhatsApp', top='Rudi juu',
   brand_aria='Twiga, rudi juu', rail_aria='Sura', chapter='Sura',
   hero_t=['Msaidizi wa','ufundishaji kwa','kila mwalimu'], hero_aria='Msaidizi wa ufundishaji kwa kila mwalimu',
@@ -118,9 +118,9 @@ T={
   pair_l=['Ingia kila kipindi ukiwa tayari.','Jozi ya pili ya mikono.','Funga mzunguko.'],
   send_hi='Tuma Hi kwenye WhatsApp',
   tv_k='Walimu, kwa maneno yao', tv_t='Kutoka kwa walimu wenyewe.',
-  film_k='Filamu', film_t='Twiga kwa dakika tatu.', film_p='Hadithi ya ukurasa huu, kutoka darasani hadi kwenye msimbo, kwenye filamu moja fupi.',
+  film_k='Filamu', film_t='Kutana na Twiga.', film_p='Hadithi ya dakika tatu, kutoka darasani hadi kwenye msimbo.',
   film_aria='Filamu ya Twiga, dakika 3 na sekunde 4', film_play='Tazama filamu', film_play_aria='Tazama filamu, dakika 3 na sekunde 4',
-  fc=dict(play='Cheza',pause='Sitisha',seek='Sogeza',speed='Kasi',mute='Zima sauti',unmute='Washa sauti',fs='Skrini nzima'),
+  fc=dict(play='Cheza',pause='Sitisha',seek='Sogeza',speed='Kasi',mute='Zima sauti',unmute='Washa sauti',fs='Skrini nzima',resume='Endelea kutazama'),
   voice_alt='Jopo kwenye Mashindano ya Umahiri wa Ufundishaji kwa Walimu wa Tanzania, Chuo Kikuu cha Dar es Salaam, 28 Agosti 2026.',
   voice_t='Ambapo ujuzi wa kufundisha hukutana na zana.', voice_k='Hafla ya tuzo', voice_w='Chuo Kikuu cha Dar es Salaam, 28 Agosti 2026',
   credits_t='Tunafanya kazi na taasisi ya mtaala ya Tanzania, tukiungwa mkono na Meta.', credits_k=['Washirika','Kwa msaada wa','Twiga anajengwa na'],
@@ -337,11 +337,11 @@ def rows(t):
 
 def proof(t):
     return f'''
-<section class="proof" id="ch03" data-ch="3">
+<section class="proof" id="ch04" data-ch="4">
   <div class="proof__bg"><video class="js-bgvid" muted loop playsinline preload="none" poster="assets/media/hero-poster.jpg" aria-label="{t['proof_alt']}"><source media="(max-width:760px)" data-src="assets/media/hero-1080.mp4" type="video/mp4"><source data-src="assets/media/hero-1920.mp4" type="video/mp4"></video></div>
   <div class="proof__card" data-reveal><p class="proof__t">{t['proof']}</p></div>
 </section>
-<section class="pair" data-ch="3">
+<section class="pair" data-ch="4">
   <figure class="pair__photo" data-reveal>{hpic('h-chat',(1000,1600),t['chat_alt'],'(max-width:760px) 90vw, 40vw')}<figcaption>{t['chat_cap']}</figcaption></figure>
   <div class="pair__txt">
     <p class="pair__p" data-reveal>{t['pair_p']}</p>
@@ -359,22 +359,27 @@ def tvoices(t):
         f'<figcaption class="tv__who">{q[t["lang"]]["role"]}</figcaption></div></figure>' for q in TEACHER_QUOTES)
     note='\n<!-- PLACEHOLDER teacher testimonials: invented for layout review. Replace with real quotes. -->' if PLACEHOLDER_TEACHER_QUOTES else ''
     return f'''{note}
-<section class="tvoices" data-ch="3" data-tone="tint">
+<section class="tvoices" data-ch="4" data-tone="tint">
   <div class="tvoices__head">{label(t['tv_k'])}<h2 class="tvoices__t" data-reveal>{t['tv_t']}</h2></div>
   <div class="tvoices__row">{cards}</div>
 </section>'''
 
+# the film's opening card, drawn sharp: the mark in outline, in our colours: an evergreen ring and giraffe on sky, no filled disc; the size and place of the film's first frame
+FILM_MARK=read(H+'/../shared/logos/twiga-mark.svg').replace('<svg ','<svg class="film__mark" aria-hidden="true" focusable="false" ',1).replace('class="lg-disc"','fill="none" stroke="currentColor" stroke-width="22"').replace('class="lg-ink"','fill="currentColor"')
 def film(t):
     f=t['fc']
     data=' '.join(f'data-l-{k}="{v}"' for k,v in f.items())
     return f'''
-<section class="film" id="ch04" data-ch="4" data-tone="dark" data-ts="top 8%" data-te="bottom 92%" {data}>
+<section class="film" id="ch03" data-ch="3" data-tone="tint" {data}>
+  <i class="film__snap" aria-hidden="true"></i><i class="film__snap film__snap--end" aria-hidden="true"></i>
+  <div class="film__stick">
   <div class="film__head">{label(t['film_k'])}<h2 class="film__t" data-reveal>{t['film_t']}</h2><p class="film__p" data-reveal>{t['film_p']}</p></div>
   <figure class="film__frame" tabindex="-1">
     <video class="film__v" controls playsinline preload="none" poster="assets/media/pitch-poster.jpg" aria-label="{t['film_aria']}"><source media="(max-width:900px)" src="assets/media/pitch-720.mp4" type="video/mp4"><source src="assets/media/pitch-1080.mp4" type="video/mp4"></video>
-    <button class="film__play" aria-label="{t['film_play_aria']}"><span class="btn btn--onDark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>{t['film_play']}&ensp;3:04</span></button>
+    <button class="film__play" aria-label="{t['film_play_aria']}">{FILM_MARK}<span class="btn btn--primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span class="film__go">{t['film_play']}&ensp;3:04</span><span class="film__re">{f['resume']}</span></span><span class="film__tag" aria-hidden="true">{t['film_k']}</span></button>
     <div class="fc"><button class="fc__pp" aria-label="{f['pause']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-pause" d="M8 5.5v13M16 5.5v13"/></svg></button><span class="fc__t">0:00</span><div class="fc__bar" role="slider" tabindex="0" aria-label="{f['seek']}" aria-valuemin="0" aria-valuemax="184" aria-valuenow="0"><i class="fc__buf"></i><i class="fc__fill"></i></div><span class="fc__d">3:04</span><button class="fc__sp" aria-label="{f['speed']}">1&times;</button><button class="fc__mute" aria-label="{f['mute']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-snd" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="i-on" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/><path class="i-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="fc__fs" aria-label="{f['fs']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
   </figure>
+  </div>
 </section>'''
 
 def voice(t):
@@ -489,7 +494,7 @@ def build(lang, page='home'):
         body=(f'\n<section class="gp" id="top"><h1 class="gaps__t" data-reveal>{t["gp_t"]}</h1><p class="gaps__p" data-reveal>{t["gaps_p"]}</p></section>'
               +rows(t).replace('data-ch="2"','')+facts(t)+f'\n<section class="gp__cta" data-reveal>{btn(t["send_hi"])}</section>')
     else:
-        body=hero(t)+gaps(t)+proof(t)+tvoices(t)+film(t)+voice(t)+credits(t)+faq(t)+quote(t)
+        body=hero(t)+gaps(t)+film(t)+proof(t)+tvoices(t)+voice(t)+credits(t)+faq(t)+quote(t)
     html=f'''<!doctype html>
 <html lang="{lang}">
 <head>

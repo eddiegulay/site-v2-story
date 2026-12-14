@@ -95,21 +95,31 @@
   var film=$('.film'), fv=$('.film__v'), fb=$('.film__play');
   if(film&&fv&&fb){
     var L=film.dataset, fr=$('.film__frame'), pp=$('.fc__pp'), bar=$('.fc__bar'), fill=$('.fc__fill'), buf=$('.fc__buf'), tc=$('.fc__t'), td=$('.fc__d'), spd=$('.fc__sp'), mu=$('.fc__mute'), fsb=$('.fc__fs');
-    var RATES=[1,1.25,1.5,2], ri=0, hideT, drag=false, resume=false;
+    var RATES=[1,1.25,1.5,2], ri=0, hideT, drag=false;
+    /* one source of truth: wanted = the viewer wants it playing; seen = it is on screen in a visible tab. Only sync() ever plays or pauses */
+    var wanted=false, seen=true, ours=false, goLabel=fb.getAttribute('aria-label');
+    /* eased sound: pausing lowers the volume first, then pauses (the card then fades in); playing starts silent and raises it while the card fades out */
+    var ramp=0, fading=false;
+    var vol=function(to,ms,done){var id=++ramp,from=fv.volume,t0=performance.now();ms=rm?0:ms;
+      (function step(now){if(id!==ramp)return;var k=ms?Math.min(1,(now-t0)/ms):1,e=1-Math.pow(1-k,3);fv.volume=from+(to-from)*e;
+        if(k<1)requestAnimationFrame(step);else if(done)done()})(t0)};
+    var sync=function(){var go=wanted&&seen&&!document.hidden;
+      if(go&&(fv.paused||fading)){fading=false;if(fv.paused){fv.volume=0;ours=true;play(fv)}vol(1,450)}
+      else if(!go&&!fv.paused&&!fading){fading=true;vol(0,300,function(){fading=false;ours=true;fv.pause()})}};
     fv.controls=false;
     var fmt=function(t){t=Math.max(0,t|0);return (t/60|0)+':'+('0'+t%60).slice(-2)};
-    var toggle=function(){fv.paused?play(fv):fv.pause()};
+    var toggle=function(){wanted=fv.paused;sync()};
     var ui=function(){film.classList.add('ui');clearTimeout(hideT);if(!fv.paused&&!drag)hideT=setTimeout(function(){film.classList.remove('ui')},2200)};
     var draw=function(){var d=fv.duration||1;fill.style.width=(fv.currentTime/d*100)+'%';tc.textContent=fmt(fv.currentTime);bar.setAttribute('aria-valuenow',fv.currentTime|0)};
     var seek=function(e){var r=bar.getBoundingClientRect(),k=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));if(fv.duration){fv.currentTime=k*fv.duration;draw()}};
-    fb.addEventListener('click',function(){film.classList.add('is-playing');play(fv);fr.focus({preventScroll:true})});
-    fv.addEventListener('click',function(){resume=false;toggle()}); pp.addEventListener('click',function(){resume=false;toggle()});
-    fv.addEventListener('play',function(){film.classList.remove('is-paused');pp.setAttribute('aria-label',L.lPause);ui()});
-    fv.addEventListener('pause',function(){film.classList.add('is-paused');pp.setAttribute('aria-label',L.lPlay);ui()});
+    fb.addEventListener('click',function(){film.classList.add('is-playing');wanted=true;sync();fr.focus({preventScroll:true})});
+    fv.addEventListener('click',toggle); pp.addEventListener('click',toggle);
+    fv.addEventListener('play',function(){if(!ours)wanted=true;ours=false;film.classList.add('is-playing');film.classList.remove('is-paused');pp.setAttribute('aria-label',L.lPause);ui()});
+    fv.addEventListener('pause',function(){if(!ours&&seen)wanted=false;ours=false;film.classList.add('is-paused');if(!fv.ended)fb.setAttribute('aria-label',L.lResume);pp.setAttribute('aria-label',L.lPlay);ui()});
     fv.addEventListener('loadedmetadata',function(){td.textContent=fmt(fv.duration);bar.setAttribute('aria-valuemax',fv.duration|0)});
     fv.addEventListener('timeupdate',draw);
     fv.addEventListener('progress',function(){var b=fv.buffered;if(b.length&&fv.duration)buf.style.width=(b.end(b.length-1)/fv.duration*100)+'%'});
-    fv.addEventListener('ended',function(){film.classList.add('ui')});
+    fv.addEventListener('ended',function(){wanted=false;film.classList.remove('is-playing');fb.setAttribute('aria-label',goLabel);film.classList.add('ui')});
     bar.addEventListener('pointerdown',function(e){drag=true;bar.classList.add('drag');bar.setPointerCapture(e.pointerId);seek(e);ui()});
     bar.addEventListener('pointermove',function(e){if(drag)seek(e)});
     bar.addEventListener('pointerup',function(){drag=false;bar.classList.remove('drag');ui()});
@@ -125,10 +135,15 @@
       if(k===' '||k==='k'){e.preventDefault();toggle()}
       else if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();fv.currentTime+=k==='ArrowRight'?5:-5;draw();ui()}
       else if(k==='m')mu.click(); else if(k==='f')fsb.click()});
-    if(IO) new IntersectionObserver(function(es){
-      if(!es[0].isIntersecting){if(!fv.paused){resume=true;fv.pause()}}
-      else if(resume){resume=false;play(fv)}
-    },{threshold:.2}).observe(fv);
+    /* leaving (up or down) pauses; coming back plays again, only if the viewer had it playing */
+    if(IO) new IntersectionObserver(function(es){seen=es[0].intersectionRatio>=.25;sync()},{threshold:[0,.25,.5]}).observe(fv);
+    document.addEventListener('visibilitychange',sync);
+    /* large screens: the card's centred position; the browser's own scroll snap (CSS) settles it there */
+    var stick=$('.film__stick'), wide=matchMedia('(min-width:861px)');
+    if(stick){
+      var place=function(){html.style.setProperty('--film-top',wide.matches?Math.max(0,(innerHeight-stick.offsetHeight)/2)+'px':'')};
+      place(); addEventListener('resize',place);
+    }
   }
 
   /* ---------- grain: one still paper tile tinted with pencil (light) and sky (dark); grey film grain over the videos ---------- */
@@ -136,7 +151,7 @@
     function tile(r,g,b,T,grey){var c=document.createElement('canvas');c.width=c.height=T;var x=c.getContext('2d');if(!x) return '';var d=x.createImageData(T,T);
       for(var i=0;i<d.data.length;i+=4){var v=Math.random()*255|0;d.data[i]=grey?v:r;d.data[i+1]=grey?v:g;d.data[i+2]=grey?v:b;d.data[i+3]=grey?255:v}x.putImageData(d,0,0);return 'url('+c.toDataURL()+')'}
     if($('.grain')){html.style.setProperty('--grain-l',tile(43,45,47,256));html.style.setProperty('--grain-d',tile(244,248,251,256))}
-    var hosts=$$('.hero__video,.proof__bg'); if(!hosts.length) return;
+    var hosts=$$('.hero__video,.proof__bg,.film__play'); if(!hosts.length) return;
     html.style.setProperty('--grain-v',tile(0,0,0,200,true));
     hosts.forEach(function(h){var g=document.createElement('i');g.className='vgrain';g.setAttribute('aria-hidden','true');h.appendChild(g)});
   })();
