@@ -46,8 +46,8 @@ T={
   hero_alt='A teacher teaching and talking with students in a Tanzanian secondary classroom',
   belief_t='A skilled teacher, given the right support at the right moment, can do extraordinary things for a classroom.',
   gaps_t='The conditions teachers work in',
-  gaps_p='Twiga changes none of these. It helps the teacher already there prepare lessons, find answers and set practice.',
-  gaps_l=['Maths and science teachers are the scarcest, so many plan without a subject colleague.','Up to 7 students share one textbook, so teachers carry more of each lesson.','A new curriculum left little time to learn it, so teachers learn while teaching.','Lessons switch from Kiswahili to English in Form 1, so teachers explain in both.','37 percent left Form 4 with a good pass, so teachers practise NECTA questions.'],
+  gaps_p='For most Tanzanian secondary teachers, this is a normal&nbsp;week.',
+  gaps_l=['Maths and science teachers are hard to find, so many teach more than two classes on their own.','Books are few, so teachers find simpler ways to explain each idea with what the class has.','The new curriculum asks for a new way of teaching, and teachers are expected to adapt as they go.','Students learn in Kiswahili until Form 1, then switch to English. Teachers explain everything twice.','Only 37 percent pass Form 4 well. Teachers set past questions and mark them, week after week.'],
   gaps_more='See the data and its sources', gp_t='The conditions, with sources', gp_title='The conditions Tanzania&rsquo;s secondary teachers work in, with sources',
   facts_t='That is one teacher&rsquo;s day. Now multiply it.',
   facts=[('128,696','secondary school teachers live a day like this'),('3.3<small>million</small>','students in Forms 1 to 6 learn from them'),('6,269','secondary schools across Tanzania Mainland')],
@@ -99,8 +99,8 @@ T={
   hero_alt='Mwalimu akifundisha na kuzungumza na wanafunzi darasani',
   belief_t='Mwalimu mahiri, akipata msaada sahihi kwa wakati sahihi, anaweza kufanya mambo makubwa kwa darasa.',
   gaps_t='Mbali na mji, mapengo yanakua.',
-  gaps_p='Siku ya mwalimu imejaa popote. Katika shule za vijijini na za umma, msaada unaomzunguka unapungua pia.',
-  gaps_l=None, gaps_more='Ona jinsi Twiga anavyosaidia kwa kila pengo', gp_t='Twiga anashughulikia nini', gp_title='Twiga anashughulikia nini: mapengo yanayowazunguka walimu wa sekondari Tanzania',
+  gaps_p='Kwa walimu wengi wa sekondari Tanzania, hii ndiyo wiki ya&nbsp;kawaida.',
+  gaps_l=['Walimu wa hisabati na sayansi ni wachache, hivyo wengi hufundisha zaidi ya madarasa mawili peke yao.','Vitabu ni vichache, hivyo walimu hutafuta njia rahisi za kueleza kila wazo kwa kile darasa lilicho nacho.','Mtaala mpya unadai njia mpya ya kufundisha, na walimu wanatarajiwa kuizoea huku wakiendelea kufundisha.','Wanafunzi hujifunza kwa Kiswahili hadi Kidato cha 1, kisha hubadili kwenda Kiingereza. Walimu hueleza kila kitu mara mbili.','Asilimia 37 tu hufaulu vizuri Kidato cha 4. Walimu hutoa maswali ya mitihani iliyopita na kuyasahihisha, wiki baada ya wiki.'], gaps_more='Ona jinsi Twiga anavyosaidia kwa kila pengo', gp_t='Twiga anashughulikia nini', gp_title='Twiga anashughulikia nini: mapengo yanayowazunguka walimu wa sekondari Tanzania',
   facts_t='Hiyo ni siku ya mwalimu mmoja. Sasa izidishe.',
   facts=[('128,696','walimu wa shule za sekondari wanaishi siku kama hii'),('3.3<small>milioni</small>','wanafunzi wa Kidato cha 1 hadi 6 wanajifunza kutoka kwao'),('6,269','shule za sekondari Tanzania Bara')],
   facts_src=f'Tanzania Bara, 2024, takwimu za awali. Chanzo: Wizara ya Elimu, Sayansi na Teknolojia, katika NBS <a href="{TIF}" {EXT}>Tanzania in Figures 2024</a>.',
@@ -202,17 +202,120 @@ def hero(t):
   <div class="hero__mark" id="ch01" data-ch="1" data-tone="dark"></div>
 </section>'''
 
+# ── conditions section: map, five conditions, one chart each ──
+NBS='https://www.nbs.go.tz/uploads/statistics/documents/en-1790933026-Statistical%20Abstract%202025.pdf'
+def cwb(pg, word): return src_i(f'<a href="{WB}" {EXT}>World Bank, 2023</a>, {pg}', word)
+
+def c_bars(rows, mx, ref=None):
+    out=[]
+    for r in rows:
+        if r=='gap': out.append('<div class="bars__gap"></div>'); continue
+        n,v,cls=(r+('',))[:3]; w=v/mx*100
+        out.append(f'<div class="bar {cls}"><span>{n}</span><div><i style="width:{w:.2f}%"></i><em style="left:{w:.2f}%">{v}</em></div></div>')
+    rr=f'<div class="ref" style="--x:{ref[0]/mx}"><span class="ref__l">{ref[1]}</span></div>' if ref else ''
+    return f'<div class="bars{" bars--ref" if ref else ""}">{"".join(out)}{rr}</div>'
+
+def c_split(parts):
+    bar=''.join(f'<i style="width:{p}%;background:{c}"></i>' for p,c,_,_ in parts)
+    lab=''.join(f'<span style="width:{p}%;padding-right:12px">{f"<b>{big}</b>" if big else ""}{tx}</span>' for p,_,big,tx in parts)
+    return f'<div class="split">{bar}</div><div class="split__l">{lab}</div>'
+
+def c_timeline(pts, lo, hi):
+    return '<div class="tl">'+''.join(f'<div class="tl__p{" hi" if h else ""}" style="left:{(y-lo)/(hi-lo)*100}%"><b>{y}</b><span>{tx}</span></div>' for y,tx,h in pts)+'</div>'
+
+def c_years(k):
+    cells=''.join(f'<i class="{"k" if n<7 else "e"}{" x" if n==8 else ""}" style="--n:{n}"></i>' for n in range(11))
+    nums=''.join(f'<span style="--n:{n}">{n+1 if n<7 else n-6}</span>' for n in range(11))
+    return (f'<div class="yrs"><p class="yrs__g" style="grid-column:1/8"><b>Kiswahili</b>{k[0]}</p>'
+            f'<p class="yrs__g" style="grid-column:8/12"><b>{k[1]}</b>{k[2]}</p>'
+            f'<div class="yrs__c">{cells}</div><div class="yrs__n">{nums}</div>'
+            f'<p class="yrs__x"><b>{k[3]}</b>{k[4]}</p></div>')
+
+PTR={'Katavi':94,'Geita':82,'Shinyanga':78,'Kigoma':77,'Simiyu':75,'Arusha':51,'Iringa':50,'Njombe':43,'Kilimanjaro':37}
+CN={
+ 'en':dict(
+  tip=('students per school','pupils per teacher','Not in these tables'),
+  aria="Map of Tanzania's regions, shaded by students per school in 2025",
+  call='Schools here are the largest in the country. The Twiga study observed classes in three of them.',
+  cap='Students per school, by region, 2025. Hover a region for pupils per teacher, 2022.',
+  t=['Pupils per teacher in government schools, by region, 2022','Students per textbook, 2021','What teachers were trained for, and what they teach','The language students are taught in, year by year','Form 4 results, 2022: 522,217 candidates'],
+  std='Standard: 45', one='One each', subj=['Civics','Kiswahili','English','Basic maths','Physics'],
+  tl=['The curriculum the teacher certificate course still follows','The competency-based curriculum in schools','School-based teacher training begins'],
+  t3b='Teachers reached by in-service training in the past 3 to 5 years, 2021',
+  sp3=[('Under 20%','reached'),('More than 80%','not yet reached')],
+  yrs=['Standard 1 to 7','English','Form 1 to 4','More than 80%','fail English and mathematics at the Form 2 exam'],
+  sp5=['Division 1 to 3: excellent, high or good','Division 4 or fail'],
+  c=['The five regions with the most pupils per teacher, and the four with the fewest. Only Kilimanjaro and Njombe meet the government standard of 45.',
+     'In 2021/22, only 28 percent of the budget for these textbooks was used.',
+     'Training for teachers already in the classroom has been funded project by project. Since the 2015 curriculum, it has focused on early-grade teachers. A national school-based programme began in 2022.',
+     'The switch comes without enough preparation in English, and it has been criticised for lowering results in the later school years.',
+     'Over the years, 3 in every 5 candidates have shown poor or failed mastery of the curriculum.']),
+ 'sw':dict(
+  tip=('wanafunzi kwa shule','wanafunzi kwa mwalimu','Haimo kwenye jedwali hili'),
+  aria='Ramani ya mikoa ya Tanzania, kwa rangi kulingana na wanafunzi kwa shule, 2025',
+  call='Shule za hapa ndizo kubwa zaidi nchini. Utafiti wa Twiga ulifuatilia madarasa katika shule tatu kati yake.',
+  cap='Wanafunzi kwa shule, kwa mkoa, 2025. Weka kielekezi juu ya mkoa kuona wanafunzi kwa mwalimu, 2022.',
+  t=['Wanafunzi kwa mwalimu katika shule za serikali, kwa mkoa, 2022','Wanafunzi kwa kitabu cha kiada, 2021','Walimu walichofundishwa, na wanachofundisha','Lugha ya kufundishia, mwaka kwa mwaka','Matokeo ya kidato cha nne, 2022: watahiniwa 522,217'],
+  std='Kiwango: 45', one='Kimoja kila mmoja', subj=['Uraia','Kiswahili','Kiingereza','Hisabati','Fizikia'],
+  tl=['Mtaala ambao kozi ya astashahada ya ualimu bado inaufuata','Mtaala wa umahiri shuleni','Mafunzo ya walimu shuleni yanaanza'],
+  t3b='Walimu waliofikiwa na mafunzo kazini katika miaka 3 hadi 5 iliyopita, 2021',
+  sp3=[('Chini ya 20%','wamefikiwa'),('Zaidi ya 80%','bado hawajafikiwa')],
+  yrs=['Darasa la 1 hadi la 7','Kiingereza','Kidato cha 1 hadi cha 4','Zaidi ya 80%','hushindwa Kiingereza na hisabati katika mtihani wa kidato cha pili'],
+  sp5=['Daraja la 1 hadi la 3: bora, juu au nzuri','Daraja la 4 au kushindwa'],
+  c=['Mikoa mitano yenye wanafunzi wengi zaidi kwa mwalimu, na minne yenye wachache zaidi. Ni Kilimanjaro na Njombe pekee inayofikia kiwango cha serikali cha 45.',
+     'Mwaka 2021/22, ni asilimia 28 tu ya bajeti ya vitabu hivi iliyotumika.',
+     'Mafunzo kwa walimu walioko kazini yamefadhiliwa mradi kwa mradi. Tangu mtaala wa 2015, yamejikita kwa walimu wa madarasa ya awali. Programu ya kitaifa ya mafunzo shuleni ilianza mwaka 2022.',
+     'Mabadiliko haya huja bila maandalizi ya kutosha ya Kiingereza, na yamelaumiwa kwa kushusha matokeo katika miaka ya baadaye ya shule.',
+     'Kwa miaka mingi, watahiniwa 3 kati ya kila 5 wameonyesha umahiri hafifu au kushindwa kumudu mtaala.'])}
+
 def gaps(t):
+    k=CN[t['lang']]; w=t['source']
+    nbs=src_i(f'<a href="{NBS}" {EXT}>NBS, Statistical Abstract 2025</a>, table 12.15, page 115: average students per school, government and non-government secondary schools, from BEST 2025. Pupils per teacher: World Bank, 2023, figure 8, page 13: government primary schools, from BEST 2022', w)
+    th=src_i('Oldensand, <i>Developing a RAG system for automatic question generation: a case study in the Tanzanian education sector</i>, KTH, 2024, chapter 5, pages 38–42: three secondary schools in Dar es Salaam, one public and two private', w)
+    s=k['subj']
+    pt=[(n,PTR[n],'hi' if n=='Katavi' else '') for n in ['Katavi','Geita','Shinyanga','Kigoma','Simiyu']]+['gap']+[(n,PTR[n],'ok' if PTR[n]<=45 else '') for n in ['Arusha','Iringa','Njombe','Kilimanjaro']]
+    charts=[
+      (c_bars(pt,100,(45,k['std'])), cwb('figure 8, page 13: government primary schools, 2022, from BEST 2022', w)),
+      (c_bars([(s[0],7,'hi'),(s[1],4),(s[2],2),(s[3],2),(s[4],2)],8,(1,k['one'])), cwb('page 20: lower secondary pupil-textbook ratios, from BEMIS 2021; budget used in FY2021/22', w)),
+      (c_timeline([(2009,k['tl'][0],False),(2015,k['tl'][1],True),(2022,k['tl'][2],False)],2006,2025)
+        +f'<p class="ch__t" style="margin-top:var(--s6)">{k["t3b"]}</p>'
+        +c_split([(20,'var(--lake)',*k['sp3'][0]),(80,'var(--lake-12)',*k['sp3'][1])]),
+       cwb('pages 15–16 and 22; the training figure is from the Controller and Auditor General, 2021', w)),
+      (c_years(k['yrs']), cwb('pages 22–23: the switch from Kiswahili to English, its effect on results, and Standard 7 and Form 2 as exam years; Form 2 results, page 6', w)),
+      (c_split([(37,'var(--lake)','37%',k['sp5'][0]),(63,'var(--lake-12)','63%',k['sp5'][1])]), cwb('page 11: Form 4 national examination (CSEE), 2022', w))]
+    def fig(i,extra=''):
+        chart,src=charts[i]
+        return f'<figure class="ch{extra}" data-i="{i+1}"><p class="ch__t">{k["t"][i]}</p>{chart}<p class="ch__c">{k["c"][i]}{src}</p></figure>'
     items=t['gaps_l'] or [r[1] for r in t['rows']]
-    li=''.join(f'<li data-reveal><p class="gaps__s">{x}{wb(t["source"])}</p></li>' for x in items)
+    steps=''.join(f'\n      <li class="cn__st" data-i="{i+1}"><p class="gaps__s">{x}</p>{fig(i," ch--in")}</li>' for i,x in enumerate(items[:5]))
+    stage=''.join(fig(i) for i in range(5))
     return f'''
-<section class="gaps" id="ch02" data-ch="2">
-  <div class="gaps__head">
-    <h2 class="gaps__t" data-reveal>{t['gaps_t']}</h2>
-    <p class="gaps__p" data-reveal>{t['gaps_p']}</p>
-    <p class="gaps__more" data-reveal><a class="btn btn--text" href="gaps/">{t['gaps_more']}</a></p>
+<section class="cn" id="ch02" data-ch="2" data-tip-s="{k['tip'][0]}" data-tip-p="{k['tip'][1]}" data-tip-none="{k['tip'][2]}">
+  <div class="cn__g">
+    <div class="cn__l" id="cn-cl">
+      <div class="cn__head">
+      <div class="cn__t" id="cn-ha"><h2 class="gaps__t">{t['gaps_t']}</h2></div>
+      <div class="cn__lede" id="cn-hb">
+        <p class="gaps__p">{t['gaps_p']}</p>
+      </div>
+      <div class="cn__pts" id="cn-pts"></div>
+      </div>
+      <ol class="cn__steps" id="cn-steps">{steps}
+      </ol>
+    </div>
+    <div class="cn__r" id="cn-stage">
+      <div class="cn__ind" id="cn-ind" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <figure class="cmap on" id="cn-cmap" data-i="0">
+        <div class="cmap__m">
+          <svg id="cn-svg" role="img" aria-label="{k['aria']}"></svg>
+          <div class="cmap__call" id="cn-call"><b>Dar es Salaam</b>{k['call']}{th}</div>
+        </div>
+        <div class="cmap__tip" id="cn-tip"></div>
+        <figcaption class="ch__c cmap__cap">{k['cap']}{nbs}</figcaption>
+      </figure>
+      {stage}
+    </div>
   </div>
-  <ul class="gaps__row">{li}</ul>
 </section>'''
 
 def facts(t):
@@ -404,6 +507,7 @@ def build(lang, page='home'):
 {footer(t)}
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+{'' if page=='gaps' else '<script src="assets/js/tz-map.js" defer></script>'}
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>'''
