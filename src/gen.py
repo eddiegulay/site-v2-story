@@ -58,13 +58,11 @@ T={
    ('Training','A new curriculum, little time to learn it.','It is not training. It helps a teacher prepare a topic.','A teacher writing on a chalkboard'),
    ('Language','Kiswahili until Form 1, then English.','Twiga adapts to how each teacher talks, in their style and their language.','A teacher holding a phone at a wooden desk'),
    ('Exams','Only 37 percent left Form 4 with a good pass.','Close the loop with NECTA-style practice and marking schemes.','Hands writing in an exercise book')],
-  proof='Twiga answers from <span class="hl">Tanzania Institute of Education textbook content</span>.',
-  proof_alt='A teacher typing a question to Twiga on WhatsApp in a classroom',
-  chat_alt='A Twiga WhatsApp chat on a teacher&rsquo;s phone with a classroom game for practising word stress',
-  chat_cap='A class game, ready in seconds',
-  pair_p='Twiga is an AI teaching companion that lives inside WhatsApp, the app teachers already use, so there is nothing new to install. A teacher sends Hi and asks. Answers come from Tanzania Institute of Education textbook content, across the full secondary curriculum, Forms 1 to 6.',
-  pair_l=['Walk into every lesson ready.','A second pair of hands.','Close the loop.'],
   send_hi='Send Hi on WhatsApp',
+  ft=dict(t='How Twiga helps you teach.',
+    slides=[{'slug': 'twiga-what-to-teach', 'poster': 1, 'name': 'Preparing a scheme of work', 'title': 'Twiga lists the syllabus topics in order, ready for your scheme of work.'}, {'slug': 'twiga-requesting-lesson-plan', 'poster': 1, 'name': 'Writing a lesson plan', 'title': 'Twiga writes your lesson plan for the time and materials you have.'}, {'slug': 'twiga-how-not-what', 'poster': 3, 'name': 'Bringing a topic to life', 'title': 'Twiga suggests everyday examples that bring a topic to life for your students.'}, {'slug': 'twiga-activities-and-games', 'poster': 3, 'name': 'Planning a class activity', 'title': 'Twiga gives you class activities that work even without materials.'}, {'slug': 'twiga-difficult-questions', 'poster': 1, 'name': 'Preparing for a sensitive question', 'title': 'Twiga helps you prepare a balanced answer to sensitive questions your students may ask.'}, {'slug': 'twiga-mock-exams', 'poster': 5, 'name': 'Making a practice exam', 'title': 'Twiga prepares NECTA-style practice exams with a marking scheme.'}],
+    facts=['Every answer shows its source.', 'You can send voice notes.', 'Nothing to install. It is on WhatsApp.', 'Free. You pay only your usual data.', 'For secondary school, Forms 1 to 6.'],
+    prev='Previous',next='Next',play='Play',pause='Pause',seek='Seek'),
   tv_k='Teachers, in their own words', tv_t='From the people who use&nbsp;it.',
   film_k='The film', film_t='Meet Twiga.', film_p='A three-minute story, from the classroom to the code.',
   film_aria='Twiga film, 3 minutes 4 seconds', film_play='Play the film', film_play_aria='Play the film, 3 minutes 4 seconds',
@@ -110,13 +108,11 @@ T={
    ('Mafunzo','Mtaala mpya, muda mchache wa kuujifunza.','Si mafunzo. Anamsaidia mwalimu kuandaa mada.','Mwalimu akiandika ubaoni'),
    ('Lugha','Kiswahili hadi Kidato cha 1, kisha Kiingereza.','Twiga anaendana na jinsi kila mwalimu anavyozungumza, kwa mtindo na lugha yake.','Mwalimu ameshika simu mezani'),
    ('Mitihani','Asilimia 37 tu walimaliza Kidato cha 4 kwa ufaulu mzuri.','Funga mzunguko kwa mazoezi ya mtindo wa NECTA na miongozo ya kusahihisha.','Mikono ikiandika kwenye daftari')],
-  proof='Twiga anajibu kutoka kwenye maudhui ya vitabu vya <span class="hl">Taasisi ya Elimu Tanzania</span>.',
-  proof_alt='Mwalimu akiandika swali kwa Twiga kwenye WhatsApp darasani',
-  chat_alt='Mazungumzo ya Twiga kwenye WhatsApp, kwenye simu ya mwalimu',
-  chat_cap='Mchezo wa darasani, kwa sekunde',
-  pair_p='Twiga ni msaidizi wa ufundishaji wa AI anayeishi ndani ya WhatsApp, programu ambayo walimu tayari wanaitumia, kwa hiyo hakuna kitu kipya cha kusakinisha. Mwalimu anatuma Hi na kuuliza. Majibu yanatoka kwenye maudhui ya vitabu vya Taasisi ya Elimu Tanzania, katika mtaala mzima wa sekondari, Kidato cha 1 hadi 6.',
-  pair_l=['Ingia kila kipindi ukiwa tayari.','Jozi ya pili ya mikono.','Funga mzunguko.'],
   send_hi='Tuma Hi kwenye WhatsApp',
+  ft=dict(t='Jinsi Twiga anavyokusaidia kufundisha.',
+    slides=[{'slug': 'twiga-what-to-teach', 'poster': 1, 'name': 'Kuandaa azimio la kazi', 'title': 'Twiga anaorodhesha mada za muhtasari kwa mpangilio, tayari kwa azimio lako la kazi.'}, {'slug': 'twiga-requesting-lesson-plan', 'poster': 1, 'name': 'Kuandika andalio la somo', 'title': 'Twiga anaandika andalio lako la somo kulingana na muda na vifaa ulivyonavyo.'}, {'slug': 'twiga-how-not-what', 'poster': 3, 'name': 'Kuifanya mada ieleweke', 'title': 'Twiga anapendekeza mifano ya kila siku inayoifanya mada ieleweke kwa wanafunzi wako.'}, {'slug': 'twiga-activities-and-games', 'poster': 3, 'name': 'Kupanga shughuli ya darasa', 'title': 'Twiga anakupa shughuli za darasa zinazofanya kazi hata bila vifaa.'}, {'slug': 'twiga-difficult-questions', 'poster': 1, 'name': 'Kujiandaa kwa swali nyeti', 'title': 'Twiga anakusaidia kuandaa jibu lenye uwiano kwa maswali nyeti ambayo wanafunzi wako wanaweza kuuliza.'}, {'slug': 'twiga-mock-exams', 'poster': 5, 'name': 'Kutunga mtihani wa mazoezi', 'title': 'Twiga anaandaa mitihani ya mazoezi ya mtindo wa NECTA, pamoja na mwongozo wa kusahihisha.'}],
+    facts=['Kila jibu linaonyesha chanzo chake.', 'Unaweza kutuma ujumbe wa sauti.', 'Hakuna cha kusakinisha. Yuko kwenye WhatsApp.', 'Ni bure. Unalipa data yako ya kawaida tu.', 'Kwa sekondari, Kidato cha 1 hadi 6.'],
+    prev='Iliyotangulia',next='Inayofuata',play='Cheza',pause='Sitisha',seek='Sogeza'),
   tv_k='Walimu, kwa maneno yao', tv_t='Kutoka kwa walimu wenyewe.',
   film_k='Filamu', film_t='Kutana na Twiga.', film_p='Hadithi ya dakika tatu, kutoka darasani hadi kwenye msimbo.',
   film_aria='Filamu ya Twiga, dakika 3 na sekunde 4', film_play='Tazama filamu', film_play_aria='Tazama filamu, dakika 3 na sekunde 4',
@@ -194,7 +190,7 @@ def hero(t):
     <div class="hero__head">
       <h1 class="hero__t" aria-label="{t['hero_aria']}">{lines(t['hero_t'])}</h1>
     </div>
-    <div class="hero__cta"><svg class="hero__line" aria-hidden="true"><path/></svg><a class="btn btn--primary hero__watch" href="#ch04"><span class="hero__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span><span class="hero__wl">{t['watch']}</span></a><a class="btn btn--secondary" href="{WA}" {EXT}>{t['send_hi']}</a></div>
+    <div class="hero__cta"><svg class="hero__line" aria-hidden="true"><path/></svg><a class="btn btn--primary hero__watch" href="#ch03"><span class="hero__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span><span class="hero__wl">{t['watch']}</span></a><a class="btn btn--secondary" href="{WA}" {EXT}>{t['send_hi']}</a></div>
     <div class="hero__belief">
       <blockquote class="hero__bq"><p class="hero__bt">&ldquo;{t['belief_t']}&rdquo;</p></blockquote>
     </div>
@@ -335,19 +331,25 @@ def rows(t):
               f'<div class="row__txt" data-reveal>{label(k)}<p class="row__t">{fact}{wb(t["source"])}</p><p class="row__p">{help_}</p></div></div>')
     return f'\n<section class="rows" data-ch="2">{out}</section>'
 
-def proof(t):
+# how Twiga helps you teach: the guide's real chats, played in a carousel (engine in site.js, chats in offers-chats.js)
+FT_ICONS=['<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>', '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/>', '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>', '<path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/>', '<path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.6 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>']
+ARROW='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+def ft(t):
+    import html as _h, json as _j
+    f=t['ft']
+    facts=''.join(f'<li><span class="fx__ic" aria-hidden="true"><svg viewBox="0 0 24 24">{i}</svg></span><span>{x}</span></li>' for i,x in zip(FT_ICONS,f['facts']))
+    slides=_h.escape(_j.dumps(f['slides'],ensure_ascii=False),quote=True)
+    lbl=_h.escape(_j.dumps(dict(play=f['play'],pause=f['pause'],seek=f['seek']),ensure_ascii=False),quote=True)
     return f'''
-<section class="proof" id="ch04" data-ch="4">
-  <div class="proof__bg"><video class="js-bgvid" muted loop playsinline preload="none" poster="assets/media/hero-poster.jpg" aria-label="{t['proof_alt']}"><source media="(max-width:760px)" data-src="assets/media/hero-1080.mp4" type="video/mp4"><source data-src="assets/media/hero-1920.mp4" type="video/mp4"></video></div>
-  <div class="proof__card" data-reveal><p class="proof__t">{t['proof']}</p></div>
-</section>
-<section class="pair" data-ch="4">
-  <figure class="pair__photo" data-reveal>{hpic('h-chat',(1000,1600),t['chat_alt'],'(max-width:760px) 90vw, 40vw')}<figcaption>{t['chat_cap']}</figcaption></figure>
-  <div class="pair__txt">
-    <p class="pair__p" data-reveal>{t['pair_p']}</p>
-    <ul class="pair__l" data-reveal>{''.join(f'<li>{x}</li>' for x in t['pair_l'])}</ul>
-    <p data-reveal>{btn(t['send_hi'])}</p>
+<section class="fx" id="ch04" data-ch="4" aria-labelledby="fx-t" data-slides="{slides}" data-l="{lbl}">
+  <h2 class="fx__t" id="fx-t">{f['t']}</h2>
+  <div class="fx__car"></div>
+  <div class="fx__ctl"><button class="fx__btn fx__btn--prev fx__btn--sm" type="button" aria-label="{f['prev']}">{ARROW}</button><div class="fx__prog"></div><button class="fx__btn fx__btn--next fx__btn--sm" type="button" aria-label="{f['next']}">{ARROW}</button></div>
+  <div class="fx__bar">
+    <div class="fx__cap" aria-live="polite"><h3 class="fx__ct"></h3></div>
+    <div class="fx__nav"><button class="fx__btn fx__btn--prev" type="button" aria-label="{f['prev']}">{ARROW}</button><button class="fx__btn fx__btn--next" type="button" aria-label="{f['next']}">{ARROW}</button></div>
   </div>
+  <div class="fx__foot"><ul class="fx__facts">{facts}</ul><p class="fx__go">{btn(t['send_hi'])}</p></div>
 </section>'''
 
 def tvoices(t):
@@ -494,7 +496,7 @@ def build(lang, page='home'):
         body=(f'\n<section class="gp" id="top"><h1 class="gaps__t" data-reveal>{t["gp_t"]}</h1><p class="gaps__p" data-reveal>{t["gaps_p"]}</p></section>'
               +rows(t).replace('data-ch="2"','')+facts(t)+f'\n<section class="gp__cta" data-reveal>{btn(t["send_hi"])}</section>')
     else:
-        body=hero(t)+gaps(t)+film(t)+proof(t)+tvoices(t)+voice(t)+credits(t)+faq(t)+quote(t)
+        body=hero(t)+gaps(t)+film(t)+ft(t)+tvoices(t)+voice(t)+credits(t)+faq(t)+quote(t)
     html=f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -513,6 +515,7 @@ def build(lang, page='home'):
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 {'' if page=='gaps' else '<script src="assets/js/tz-map.js" defer></script>'}
+<script src="assets/js/offers-chats.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>'''
