@@ -69,7 +69,7 @@ T={
   fc=dict(play='Play',pause='Pause',seek='Seek',speed='Playback speed',mute='Mute',unmute='Unmute',fs='Full screen',resume='Resume the film'),
   voice_alt='Panel at the Teaching Competence Competition for Tanzanian Teachers&rsquo; Digital Technology Application, University of Dar es Salaam, 28 August 2026.',
   voice_t='Where teaching skill meets the tools.', voice_k='Award ceremony', voice_w='University of Dar es Salaam, 28 August 2026',
-  credits_t='Partners', team_t='The team', team_r=dict(lead='Project lead',fund='Tanzania AI Community Director',comms='Design and communications',eng='Engineer',engd='Engineer and design',engdata='Engineer and data',ml='Machine learning and mentoring',engaudio='Engineer and audio',web='Engineering Nexus'), team_gh='GitHub profile of', team_li='LinkedIn profile of', team_all='See all', credits_k=['Partners','Supported by','Twiga is built by'],
+  credits_t='Partners', team_t='The team', team_r=dict(lead='Founder and lead developer',fund='Tanzania AI Community Director',comms='Communications and programs lead',eng='Engineer',engd='Engineer and design',engdata='Engineer and data',techlead='Tech lead, KTH AI Society',backend='Backend developer',fullstack='Full-stack developer',engaudio='Engineer and audio',web='Engineering Nexus'), team_gh='GitHub profile of', team_li='LinkedIn profile of', team_all='See all', credits_k=['Partners','Supported by','Twiga is built by'],
   faq_k='Questions teachers ask', faq_t='Twiga, in short.',
   faq=[
    ('What is Twiga?','Twiga is a free AI teaching assistant that works inside WhatsApp. It helps secondary school teachers in Tanzania prepare lessons from the TIE syllabus, explain hard ideas in new ways, and make practice questions and marking schemes for revision.'),
@@ -119,7 +119,7 @@ T={
   fc=dict(play='Cheza',pause='Sitisha',seek='Sogeza',speed='Kasi',mute='Zima sauti',unmute='Washa sauti',fs='Skrini nzima',resume='Endelea kutazama'),
   voice_alt='Jopo kwenye Mashindano ya Umahiri wa Ufundishaji kwa Walimu wa Tanzania, Chuo Kikuu cha Dar es Salaam, 28 Agosti 2026.',
   voice_t='Ambapo ujuzi wa kufundisha hukutana na zana.', voice_k='Hafla ya tuzo', voice_w='Chuo Kikuu cha Dar es Salaam, 28 Agosti 2026',
-  credits_t='Washirika', team_t='Timu', team_r=dict(lead='Kiongozi wa mradi',fund='Mkurugenzi wa Tanzania AI Community',comms='Ubunifu na mawasiliano',eng='Mhandisi',engd='Mhandisi na ubunifu',engdata='Mhandisi na data',ml='Ujifunzaji wa mashine na ushauri',engaudio='Mhandisi na sauti',web='Kiini cha Uhandisi'), team_gh='Wasifu wa GitHub wa', team_li='Wasifu wa LinkedIn wa', team_all='Ona wote', credits_k=['Washirika','Kwa msaada wa','Twiga anajengwa na'],
+  credits_t='Washirika', team_t='Timu', team_r=dict(lead='Mwanzilishi na msanidi mkuu',fund='Mkurugenzi wa Tanzania AI Community',comms='Kiongozi wa mawasiliano na programu',eng='Mhandisi',engd='Mhandisi na ubunifu',engdata='Mhandisi na data',techlead='Kiongozi wa teknolojia, KTH AI Society',backend='Msanidi wa backend',fullstack='Msanidi wa full-stack',engaudio='Mhandisi na sauti',web='Kiini cha Uhandisi'), team_gh='Wasifu wa GitHub wa', team_li='Wasifu wa LinkedIn wa', team_all='Ona wote', credits_k=['Washirika','Kwa msaada wa','Twiga anajengwa na'],
   faq_k='Maswali ya walimu', faq_t='Twiga, kwa ufupi.',
   faq=[
    ('Twiga ni nini?','Twiga ni msaidizi wa ufundishaji wa akili bandia (AI) anayepatikana bure kwenye WhatsApp. Anawasaidia walimu wa sekondari Tanzania kuandaa masomo kwa mtaala wa TET, kueleza mada ngumu kwa njia mpya, na kutunga maswali ya mazoezi na miongozo ya kusahihisha kwa ajili ya marudio.'),
@@ -409,24 +409,24 @@ def credits(t):
   <ul class="pt" data-reveal>{items}</ul>
 </section>'''
 
-# the team, from the Twiga repo's contributors (.all-contributorsrc) plus Eddie; roles follow their listed contributions
+# the team, from the Twiga repo's contributors (.all-contributorsrc) plus Eddie and Nuh; names, roles and LinkedIn from their GitHub and LinkedIn profiles (Dec 2026)
 TEAM=[('jurmy24','Victor Oldensand','lead','https://www.linkedin.com/in/victor-oldensand/'),
-      ('EssaMohamedali','Essa Mohamedali','fund',''),
+      ('EssaMohamedali','Essa Mohamedali','fund','https://www.linkedin.com/in/essa-mohamedali/'),
       ('Annagrace1704','Annagrace Malamsha','comms','https://www.linkedin.com/in/annagracem/'),
       ('eddiegulay','Eddie Gulay','web','https://www.linkedin.com/in/edgargulay/'),
-      ('Nuh0804','Nuh Buhero','eng',''),
+      ('Nuh0804','Nuh Buhero','backend','https://www.linkedin.com/in/nuh-saidi-buhero-3690a2281/'),
       ('alvaro-mazcu','Álvaro Mazcuñán Herreros','eng','https://www.linkedin.com/in/alvaro-mazcu-herreros/'),
-      ('Ben-Temming','Ben Temming','eng',''),
-      ('fredygerman','Fredy Mgimba','eng',''),
-      ('adricalm','Adrià Calm','eng',''),
-      ('JohanL01','Johan','engd',''),
+      ('Ben-Temming','Ben Temming','eng','https://www.linkedin.com/in/ben-temming/'),
+      ('fredygerman','Fredy Mgimba','fullstack','https://www.linkedin.com/in/fredy-german-mgimba-174081146/'),
+      ('adricalm','Adrià Calm','eng','https://www.linkedin.com/in/adria-calm/'),
+      ('JohanL01','Johan Liu','engd','https://www.linkedin.com/in/johan-liu-5b8991245/'),
       ('Bhargavvvvvv','Bhargav Joshi','eng','https://www.linkedin.com/in/bhargavvjoshii/'),
       ('SimonProjekt','Simon','engdata',''),
-      ('Erikbou','Erik Boustedt','engdata',''),
-      ('iamrobzy','Robert','ml',''),
+      ('Erikbou','Erik Boustedt','engdata','https://www.linkedin.com/in/erik-boustedt-985625194/'),
+      ('iamrobzy','Robert Skoglund','techlead','https://www.linkedin.com/in/robert-skoglund-4420a3171/'),
       ('MommeAbbas','Mohammed Abbas','eng','https://www.linkedin.com/in/mohammedabbas1/'),
       ('wjunwei2001','Wang Junwei','eng','https://www.linkedin.com/in/wang-junwei/'),
-      ('Silvia-00','Silvia Mosca','engaudio','')]
+      ('Silvia-00','Silvia Mosca','engaudio','https://www.linkedin.com/in/silvia-mosca-0920112a0/')]
 GH_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>'
 LI_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zm1.8 13.1H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>'
 def team(t):
