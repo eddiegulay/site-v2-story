@@ -464,14 +464,67 @@ html.js .fx.fx--near:not(.fx--in) .fx__t{opacity:.35;transform:translateY(16px);
 .voice__who b{display:block;color:var(--pencil);font-weight:600}
 
 /* partners */
-.credits{padding:var(--s8) var(--pad);border-top:1px solid var(--line)}
-.credits__t{max-width:20em;margin-bottom:var(--s6)}
-.credits__grp{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--s4);padding:var(--s4) 0;border-top:1px solid var(--line)}
-.credits__grp .label{grid-column:1/4}
-.credits__logos{grid-column:4/13;display:flex;flex-wrap:wrap;gap:var(--s5) var(--s6);align-items:flex-end}
-.credits__logos a{text-decoration:none}
-.credits__logos img{height:44px;width:auto;margin-bottom:var(--s2)}
-.credits__logos a:hover figcaption{color:var(--pencil)}
+/* partners: big logos standing alone on the page, each with its name, what it does for Twiga and its role */
+.credits{padding:var(--s9) var(--pad)}
+.credits__t{max-width:20em;margin:0 auto var(--s8);text-align:center;text-wrap:balance}
+.pt{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s7) var(--s6)}
+.pt li{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.pt__logo{display:flex;align-items:center;height:96px;margin-bottom:var(--s4)}
+.pt__logo img{height:60px;width:auto;max-width:240px;object-fit:contain;transition:opacity var(--d-fast) var(--ease)}
+.pt__logo img.tall{height:96px}
+.pt__logo img.wordy{width:200px;height:auto} /* Aalto and KTH: the same width, side by side */
+.pt__logo:hover img{opacity:.75}
+.pt__logo:focus-visible{outline:2px solid var(--lake);outline-offset:6px;border-radius:8px}
+.pt__n{font:600 19px/1.3 var(--font);color:var(--head)}
+.pt__d{margin-top:var(--s1);font-size:15px;line-height:1.5;color:var(--fg-2);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* one line per partner */
+.pt__r{margin-top:var(--s2);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--evergreen)}
+/* phones: one partner per row; logo, name, a one-line description and role */
+@media (max-width:760px){.credits{padding-top:var(--s8);padding-bottom:var(--s7)}.credits__t{margin-bottom:var(--s6)}.pt{grid-template-columns:1fr;gap:var(--s6)}.pt__logo{height:60px;margin-bottom:var(--s2)}.pt__logo img{height:38px;max-width:180px}.pt__logo img.tall{height:60px}.pt__logo img.wordy{width:150px}.pt__n{font-size:16px}.pt__d{font-size:13px}.pt__r{font-size:12px}}
+
+/* team: photo, name, role, GitHub and LinkedIn */
+.team{padding:0 var(--pad) var(--s9)}
+/* the row sits within the page margins like the partners above, fading out at its two ends */
+.tm-run{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tm{list-style:none;display:flex;width:max-content;will-change:transform;position:relative}
+.tm li{padding:44px 0 var(--s4)} /* room above for the enlarged photo */ /* moved by site.js: wind-up, glide, ease to a stop on hover */
+.tm li{flex:0 0 176px;margin-right:16px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.tm__p{width:96px;height:96px;border-radius:50%;object-fit:cover;margin-bottom:var(--s3);background:var(--line);transform:scale(calc(var(--tm-sx,1)*var(--k,1)),calc(var(--tm-sy,1)*var(--k,1)));transform-origin:50% 100%} /* --k: grows toward the centre of the tab */
+.tm li:hover .tm__p{animation:tm-pop .26s cubic-bezier(.2,.7,.3,1) both} /* one quick, light squash, then settle a touch larger */
+.tm-run.is-boost li:hover .tm__p{animation:none} /* in the speed zone at the right end, hovering does nothing */
+.tm-run.is-boost li:hover:not(:focus-within) .tm__l{opacity:0;transform:translateY(6px)}
+@keyframes tm-pop{0%{transform:scale(var(--k,1))}40%{transform:scale(calc(1.025*var(--k,1)),calc(.975*var(--k,1)))}100%{transform:scale(calc(1.03*var(--k,1)))}}
+.tm__n{font:600 17px/1.3 var(--font);color:var(--head)}
+.tm__r{margin-top:2px;font-size:14px;line-height:1.45;color:var(--fg-2)}
+.tm__l{display:flex;gap:var(--s2);margin-top:auto;padding-top:var(--s2)}
+.tm__l a{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:var(--evergreen);transition:background-color var(--d-fast) var(--ease)}
+.tm__l a:hover{background:color-mix(in srgb,var(--evergreen) 10%,transparent)}
+.tm__l a:focus-visible{outline:2px solid var(--lake);outline-offset:2px}
+/* social links show only for the person under the pointer or keyboard focus */
+.tm__l{opacity:0;transform:translateY(6px);transition:opacity .35s var(--ease),transform .45s cubic-bezier(.34,1.4,.64,1)}
+.tm li:hover .tm__l,.tm li:focus-within .tm__l{opacity:1;transform:none}
+
+.tm__l svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.tm__l{opacity:1;transform:none;transition:none}.tm-run{overflow-x:auto}.tm li[aria-hidden]{display:none}.tm li:hover .tm__p{animation:none}}
+.tm__l svg{width:18px;height:18px}
+.tm li.tm__more{display:none} /* the "See all" tile is for phones only */
+/* phones: no marquee; a still grid of three across: five people, then "See all" reveals the rest. Links always show. */
+@media (max-width:760px){
+  .team{padding-bottom:var(--s8)}
+  .tm-run{overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .tm{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5) var(--s2);width:auto;transform:none!important}
+  .tm li{margin:0;padding:0;min-width:0}
+  .tm li[aria-hidden],.tm li:nth-child(n+7){display:none}
+  .tm-run.is-all .tm li:nth-child(n+7):not([aria-hidden]){display:flex}
+  .tm li.tm__more{display:flex}.tm-run.is-all .tm li.tm__more{display:none}
+  .tm__p{width:72px;height:72px;margin-bottom:var(--s2);transform:none!important;animation:none!important}
+  .tm__n{font-size:14px}.tm__r{font-size:12px}
+  .tm__l{opacity:1;transform:none;padding-top:var(--s1)}.tm__l a{width:30px;height:30px}.tm__l svg{width:16px;height:16px}
+  .tm__more button{display:flex;flex-direction:column;align-items:center;gap:var(--s2);font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .tm__plus{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--evergreen);color:var(--sky);font:600 18px/1 var(--font)}
+  .tm__more button:focus-visible .tm__plus{outline:2px solid var(--lake);outline-offset:3px}
+  .tm-run.is-all .tm li:nth-child(n+7):not([aria-hidden]){animation:tm-in .45s var(--ease) both}
+}
+@keyframes tm-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* questions */
 .faq{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--s4);padding:var(--s9) var(--pad)}

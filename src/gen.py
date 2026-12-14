@@ -69,7 +69,7 @@ T={
   fc=dict(play='Play',pause='Pause',seek='Seek',speed='Playback speed',mute='Mute',unmute='Unmute',fs='Full screen',resume='Resume the film'),
   voice_alt='Panel at the Teaching Competence Competition for Tanzanian Teachers&rsquo; Digital Technology Application, University of Dar es Salaam, 28 August 2026.',
   voice_t='Where teaching skill meets the tools.', voice_k='Award ceremony', voice_w='University of Dar es Salaam, 28 August 2026',
-  credits_t='Working with Tanzania&rsquo;s curriculum institute, backed by Meta.', credits_k=['Partners','Supported by','Twiga is built by'],
+  credits_t='Partners', team_t='The team', team_r=dict(lead='Project lead',fund='Tanzania AI Community Director',comms='Design and communications',eng='Engineer',engd='Engineer and design',engdata='Engineer and data',ml='Machine learning and mentoring',engaudio='Engineer and audio',web='Engineering Nexus'), team_gh='GitHub profile of', team_li='LinkedIn profile of', team_all='See all', credits_k=['Partners','Supported by','Twiga is built by'],
   faq_k='Questions teachers ask', faq_t='Twiga, in short.',
   faq=[
    ('What is Twiga?','Twiga is a free AI teaching assistant that works inside WhatsApp. It helps secondary school teachers in Tanzania prepare lessons from the TIE syllabus, explain hard ideas in new ways, and make practice questions and marking schemes for revision.'),
@@ -119,7 +119,7 @@ T={
   fc=dict(play='Cheza',pause='Sitisha',seek='Sogeza',speed='Kasi',mute='Zima sauti',unmute='Washa sauti',fs='Skrini nzima',resume='Endelea kutazama'),
   voice_alt='Jopo kwenye Mashindano ya Umahiri wa Ufundishaji kwa Walimu wa Tanzania, Chuo Kikuu cha Dar es Salaam, 28 Agosti 2026.',
   voice_t='Ambapo ujuzi wa kufundisha hukutana na zana.', voice_k='Hafla ya tuzo', voice_w='Chuo Kikuu cha Dar es Salaam, 28 Agosti 2026',
-  credits_t='Tunafanya kazi na taasisi ya mtaala ya Tanzania, tukiungwa mkono na Meta.', credits_k=['Washirika','Kwa msaada wa','Twiga anajengwa na'],
+  credits_t='Washirika', team_t='Timu', team_r=dict(lead='Kiongozi wa mradi',fund='Mkurugenzi wa Tanzania AI Community',comms='Ubunifu na mawasiliano',eng='Mhandisi',engd='Mhandisi na ubunifu',engdata='Mhandisi na data',ml='Ujifunzaji wa mashine na ushauri',engaudio='Mhandisi na sauti',web='Kiini cha Uhandisi'), team_gh='Wasifu wa GitHub wa', team_li='Wasifu wa LinkedIn wa', team_all='Ona wote', credits_k=['Washirika','Kwa msaada wa','Twiga anajengwa na'],
   faq_k='Maswali ya walimu', faq_t='Twiga, kwa ufupi.',
   faq=[
    ('Twiga ni nini?','Twiga ni msaidizi wa ufundishaji wa akili bandia (AI) anayepatikana bure kwenye WhatsApp. Anawasaidia walimu wa sekondari Tanzania kuandaa masomo kwa mtaala wa TET, kueleza mada ngumu kwa njia mpya, na kutunga maswali ya mazoezi na miongozo ya kusahihisha kwa ajili ya marudio.'),
@@ -163,13 +163,13 @@ TEACHER_QUOTES=[
          sw=dict(quote='Niliomba zoezi fupi la darasani kwa kipindi hicho. Lilikuwa tayari kwenye WhatsApp kabla sijaondoka mezani.',
                  role='Mwalimu wa Kiingereza, Kidato cha 1', alt='Mwalimu ameketi mezani darasani na simu, ubaoni nyuma yake')),
 ]
+# partners in display order: TIE, Meta and Neon first
 CREDITS=[[('tie.png',451,553,'Tanzania Institute of Education','TIE, curriculum partner, MOU signed','https://www.tie.go.tz/'),
-          ('tib-ink.png',580,189,'TIB, Leibniz Information Centre for Science and Technology','TIB, research partner, MOU signed','https://www.tib.eu/en/'),
-          ('aaltoai-ink.png',760,170,'Aalto AI Society','Aalto AI Society, development partner','https://www.aaltoai.com/')],
-         [('meta-ink.png',230,178,'Meta','Meta, Llama Impact Grant 2024','https://www.meta.com/'),
-          ('neon-ink.png',466,244,'Neon','Neon, database infrastructure','https://neon.com/')],
-         [('taic-ink.png',720,182,'Tanzania AI Community','Tanzania AI Community, Dar es Salaam','https://ai.or.tz/'),
-          ('kthais-ink.png',720,143,'KTH AI Society','KTH AI Society, Stockholm','https://kthais.com/')]]
+          ('meta-color.png',230,178,'Meta','Meta, Llama Impact Grant 2024','https://www.meta.com/'),
+          ('neon-color.png',466,244,'Neon','Neon, database infrastructure','https://neon.com/'),
+          ('taic-color.png',720,182,'Tanzania AI Community','Tanzania AI Community, Dar es Salaam','https://ai.or.tz/'),
+          ('kthais-ink.png',720,143,'KTH AI Society','KTH AI Society, Stockholm','https://kthais.com/'),
+          ('aaltoai-ink.png',760,170,'Aalto AI Society','Aalto AI Society, development partner','https://www.aaltoai.com/')]]
 
 # ---------- sections: each builds the same markup for either language ----------
 def header(t):
@@ -391,12 +391,58 @@ def voice(t):
   <blockquote class="voice__q"><p class="voice__t" data-reveal>{t['voice_t']}</p><p class="voice__who" data-reveal><b>{t['voice_k']}</b>{t['voice_w']}</p></blockquote>
 </section>'''
 
+# partner details, from twiga-site's SponsorsPartners (descriptions there, without dashes)
+PARTNER_INFO={
+ 'tie.png':('Tanzania Institute of Education','Tanzania’s national curriculum body.','Curriculum partner, MOU signed'),
+ 'aaltoai-ink.png':('Aalto AI Society','Student-led AI society at Aalto University.','Development partner'),
+ 'meta-color.png':('Meta','Llama Impact Grant Innovation Award, 2024.','Grant award winner'),
+ 'neon-color.png':('Neon','Database sponsor powering Twiga’s data.','Infrastructure partner'),
+ 'taic-color.png':('Tanzania AI Community','The open-source community leading Twiga.','Community partner'),
+ 'kthais-ink.png':('KTH AI Society','AI society at KTH Royal Institute of Technology.','Development partner')}
 def credits(t):
-    grp=''.join(f'<div class="credits__grp">{label(k)}<div class="credits__logos">'+''.join(
-        f'<a href="{u}" {EXT}><figure><img src="assets/logos/{f}" width="{w}" height="{h}" alt="{alt}" loading="lazy"><figcaption>{cap}</figcaption></figure></a>' for f,w,h,alt,cap,u in L)+'</div></div>'
-        for k,L in zip(t['credits_k'],CREDITS))
+    # partners: big logos standing on their own, each with its name, what it does for Twiga and its role
+    P=[x for L in CREDITS for x in L]
+    items=''.join(f'<li><a class="pt__logo" href="{u}" {EXT}><img{" class=\"tall\"" if h>w else (" class=\"wordy\"" if f.startswith(("aaltoai","kthais")) else "")} src="assets/logos/{f}" width="{w}" height="{h}" alt="{alt}" loading="lazy"></a><h3 class="pt__n">{PARTNER_INFO[f][0]}</h3><p class="pt__d">{PARTNER_INFO[f][1]}</p><p class="pt__r">{PARTNER_INFO[f][2]}</p></li>' for f,w,h,alt,cap,u in P)
     return f'''
-<section class="credits" data-ch="4"><h2 class="credits__t" data-reveal>{t['credits_t']}</h2>{grp}</section>'''
+<section class="credits" id="partners" data-ch="4">
+  <h2 class="credits__t" data-reveal>{t['credits_t']}</h2>
+  <ul class="pt" data-reveal>{items}</ul>
+</section>'''
+
+# the team, from the Twiga repo's contributors (.all-contributorsrc) plus Eddie; roles follow their listed contributions
+TEAM=[('jurmy24','Victor Oldensand','lead','https://www.linkedin.com/in/victor-oldensand/'),
+      ('EssaMohamedali','Essa Mohamedali','fund',''),
+      ('Annagrace1704','Annagrace Malamsha','comms','https://www.linkedin.com/in/annagracem/'),
+      ('eddiegulay','Eddie Gulay','web','https://www.linkedin.com/in/edgargulay/'),
+      ('Nuh0804','Nuh Buhero','eng',''),
+      ('alvaro-mazcu','Álvaro Mazcuñán Herreros','eng','https://www.linkedin.com/in/alvaro-mazcu-herreros/'),
+      ('Ben-Temming','Ben Temming','eng',''),
+      ('fredygerman','Fredy Mgimba','eng',''),
+      ('adricalm','Adrià Calm','eng',''),
+      ('JohanL01','Johan','engd',''),
+      ('Bhargavvvvvv','Bhargav Joshi','eng','https://www.linkedin.com/in/bhargavvjoshii/'),
+      ('SimonProjekt','Simon','engdata',''),
+      ('Erikbou','Erik Boustedt','engdata',''),
+      ('iamrobzy','Robert','ml',''),
+      ('MommeAbbas','Mohammed Abbas','eng','https://www.linkedin.com/in/mohammedabbas1/'),
+      ('wjunwei2001','Wang Junwei','eng','https://www.linkedin.com/in/wang-junwei/'),
+      ('Silvia-00','Silvia Mosca','engaudio','')]
+GH_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>'
+LI_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zm1.8 13.1H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>'
+def team(t):
+    # one row that drifts sideways as a marquee: the list is drawn twice so the loop has no seam; the copy is hidden from screen readers and the keyboard
+    def items(copy):
+        tab=' tabindex="-1"' if copy else ''
+        return ''.join(f'''<li{' aria-hidden="true"' if copy else ''}><img class="tm__p" src="assets/media/team-{u.lower()}.jpg" width="240" height="240" alt="" loading="lazy"><h3 class="tm__n">{n}</h3><p class="tm__r">{t['team_r'][r]}</p><p class="tm__l"><a href="https://github.com/{u}" {EXT}{tab} aria-label="{t['team_gh']} {n}">{GH_ICON}</a>{f'<a href="{l}" {EXT}{tab} aria-label="{t["team_li"]} {n}">{LI_ICON}</a>' if l else ''}</p></li>''' for u,n,r,l in TEAM)
+    # phones show the team as a still grid: five people, then a sixth tile that reveals the rest (hidden on wider screens)
+    allp=items(False); cut=[m.end() for m in __import__('re').finditer('</li>',allp)][4]
+    first,rest=allp[:cut],allp[cut:]
+    more=f'<li class="tm__more"><button type="button" aria-expanded="false"><span class="tm__plus">+{len(TEAM)-5}</span><span class="tm__n">{t["team_all"]}</span></button></li>'
+    return f'''
+<section class="team" id="team" data-ch="4">
+  <h2 class="credits__t" data-reveal>{t['team_t']}</h2>
+  <div class="tm-run" data-reveal><ul class="tm">{first}{more}{rest}{items(True)}</ul></div>
+</section>'''
 
 def faq(t):
     li=''.join(f'<div class="faq__i"><h3 class="faq__q">{q}</h3><p class="faq__a">{a}</p></div>' for q,a in t['faq'])
@@ -496,7 +542,7 @@ def build(lang, page='home'):
         body=(f'\n<section class="gp" id="top"><h1 class="gaps__t" data-reveal>{t["gp_t"]}</h1><p class="gaps__p" data-reveal>{t["gaps_p"]}</p></section>'
               +rows(t).replace('data-ch="2"','')+facts(t)+f'\n<section class="gp__cta" data-reveal>{btn(t["send_hi"])}</section>')
     else:
-        body=hero(t)+gaps(t)+film(t)+ft(t)+tvoices(t)+voice(t)+credits(t)+faq(t)+quote(t)
+        body=hero(t)+gaps(t)+film(t)+ft(t)+tvoices(t)+credits(t)+team(t)+voice(t)+faq(t)+quote(t)
     html=f'''<!doctype html>
 <html lang="{lang}">
 <head>
