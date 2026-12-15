@@ -126,6 +126,18 @@
     bar.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();fv.currentTime+=e.key==='ArrowRight'?5:-5;draw();ui()}});
     spd.addEventListener('click',function(){ri=(ri+1)%RATES.length;fv.playbackRate=RATES[ri];spd.textContent=RATES[ri]+'×';ui()});
     mu.addEventListener('click',function(){fv.muted=!fv.muted;film.classList.toggle('is-muted',fv.muted);mu.setAttribute('aria-label',fv.muted?L.lUnmute:L.lMute);ui()});
+    /* subtitles: drawn in our own box above the controls (the browser's own stay hidden); on by default, in the page's language */
+    var ccb=$('.fc__cc'), ccx=$('.film__cc'), trk=null, ccOn=true, ccLang=html.lang==='sw'?'sw':'en';
+    for(var ti=0;ti<fv.textTracks.length;ti++){var tt=fv.textTracks[ti];if(tt.language===ccLang){trk=tt;tt.mode='hidden'}else tt.mode='disabled'}
+    var cue=function(){var a=ccOn&&trk&&trk.activeCues,t=a&&a.length?a[0].text:'';if(ccx.textContent===t)return;ccx.textContent='';
+      if(t){var sp=document.createElement('span');sp.textContent=t;ccx.appendChild(sp)}};
+    if(trk&&ccb&&ccx){
+      trk.addEventListener('cuechange',cue); fv.addEventListener('seeked',cue);
+      ccb.addEventListener('click',function(){ccOn=!ccOn;film.classList.toggle('cc-off',!ccOn);ccb.setAttribute('aria-label',ccOn?L.lCcoff:L.lCcon);cue();ui()});
+      /* iPhone full screen shows the browser's own subtitles instead */
+      fv.addEventListener('webkitbeginfullscreen',function(){if(ccOn)trk.mode='showing'});
+      fv.addEventListener('webkitendfullscreen',function(){trk.mode='hidden'});
+    } else if(ccb) ccb.hidden=true;
     fsb.addEventListener('click',function(){var d=document;
       if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
       else if(fr.requestFullscreen)fr.requestFullscreen(); else if(fr.webkitRequestFullscreen)fr.webkitRequestFullscreen(); else if(fv.webkitEnterFullscreen)fv.webkitEnterFullscreen()});
@@ -136,7 +148,18 @@
       else if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();fv.currentTime+=k==='ArrowRight'?5:-5;draw();ui()}
       else if(k==='m')mu.click(); else if(k==='f')fsb.click()});
     /* leaving (up or down) pauses; coming back plays again, only if the viewer had it playing */
-    if(IO) new IntersectionObserver(function(es){seen=es[0].intersectionRatio>=.25;sync()},{threshold:[0,.25,.5]}).observe(fv);
+    /* the first time the film comes into view it starts by itself, muted; a "sound on" button at the top right unmutes it.
+       Reduced motion: no autoplay. A viewer who pauses it is never overridden. */
+    var auto=false, snd=document.createElement('button');
+    snd.type='button'; snd.className='film__snd'; snd.setAttribute('aria-label',L.lUnmute);
+    snd.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg><span>'+L.lUnmute+'</span>';
+    fr.appendChild(snd);
+    var unmuted=function(){film.classList.remove('is-muted','is-auto');mu.setAttribute('aria-label',L.lMute)};
+    snd.addEventListener('click',function(){fv.muted=false;fv.volume=1;unmuted();ui()});
+    fv.addEventListener('volumechange',function(){if(!fv.muted)unmuted()});
+    if(IO) new IntersectionObserver(function(es){seen=es[0].intersectionRatio>=.25;
+      if(seen&&!auto&&!rm&&!wanted&&fv.currentTime===0){auto=true;fv.muted=true;film.classList.add('is-muted','is-auto','is-playing');mu.setAttribute('aria-label',L.lUnmute);wanted=true}
+      sync()},{threshold:[0,.25,.5]}).observe(fv);
     document.addEventListener('visibilitychange',sync);
     /* large screens: the card's centred position; the browser's own scroll snap (CSS) settles it there */
     var stick=$('.film__stick'), wide=matchMedia('(min-width:861px)');
@@ -885,4 +908,14 @@ fonts.then(function(){
   run.addEventListener('pointerleave',function(){ run.classList.remove('is-boost'); release() });
   run.addEventListener('focusin',hold);
   run.addEventListener('focusout',function(ev){ if(!run.contains(ev.relatedTarget)) release() });
+})();
+
+/* support form: no server; sending opens the visitor's email app, addressed to the team, with their message and email filled in */
+(function(){
+  var f=document.querySelector('.sup__f'); if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); if(!f.reportValidity()) return;
+    var from=f.email.value.trim(), msg=f.message.value.trim();
+    location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent(f.dataset.subject)+'&body='+encodeURIComponent(msg+'\n\n'+from);
+  });
 })();

@@ -40,18 +40,19 @@ T={
   chapters=['The belief','The gaps','The film','What Twiga is','Join'],
   community='Tanzania AI Community', join_wa='Join on WhatsApp', top='Back to top',
   brand_aria='Twiga, back to top', rail_aria='Chapter progress', chapter='Chapter',
-  hero_t=['A teaching','companion for','every teacher'], hero_aria='A teaching companion for every teacher',
+  hero_t=['An AI assistant','for every teacher','in Tanzania.'], hero_aria='An AI assistant for every teacher in Tanzania.',
   hero_sub='Twiga is a teaching companion for Tanzania&rsquo;s secondary school teachers, on WhatsApp.',
   watch='Watch what Twiga is',
   hero_alt='A teacher teaching and talking with students in a Tanzanian secondary classroom',
   belief_t='A skilled teacher, given the right support at the right moment, can do extraordinary things for a classroom.',
   gaps_t='The conditions teachers work in',
   gaps_p='For most Tanzanian secondary teachers, this is a normal&nbsp;week.',
-  gaps_l=['Maths and science teachers are hard to find, so many teach more than two classes on their own.','Books are few, so teachers find simpler ways to explain each idea with what the class has.','The new curriculum asks for a new way of teaching, and teachers are expected to adapt as they go.','Students learn in Kiswahili until Form 1, then switch to English. Teachers explain everything twice.','Only 37 percent pass Form 4 well. Teachers set past questions and mark them, week after week.'],
+  gaps_l=['Maths and science teachers are hard to find, so many teach more than two classes on their own.','Books are few, so teachers find simpler ways to explain each idea with what the class has.','The new curriculum asks for a new way of teaching, and teachers are expected to adapt as they go.','Students learn in Kiswahili all through primary school and switch to English in Form 1, so teachers often explain every lesson twice.','Only 37 percent pass Form 4 well. Teachers set past questions and mark them, week after week.'],
   gaps_more='See the data and its sources', gp_t='The conditions, with sources', gp_title='The conditions Tanzania&rsquo;s secondary teachers work in, with sources',
   facts_t='That is one teacher&rsquo;s day. Now multiply it.',
-  facts=[('128,696','secondary school teachers live a day like this'),('3.3<small>million</small>','students in Forms 1 to 6 learn from them'),('6,269','secondary schools across Tanzania Mainland')],
-  facts_src=f'Tanzania Mainland, 2024, provisional. Source: Ministry of Education, Science and Technology, in NBS <a href="{TIF}" {EXT}>Tanzania in Figures 2024</a>.',
+  facts=[('128,696','secondary school teachers live a day like this'),('3.3<small>million</small>','students in Forms 1 to 6 learn from them'),('695','teachers have already asked Twiga for help')],
+  facts_src=f'Tanzania Mainland, 2024, provisional. Source: Ministry of Education, Science and Technology, in NBS <a href="{TIF}" {EXT}>Tanzania in Figures 2024</a>. Teachers using Twiga: Twiga usage data, December 2026.',
+  gaps_tw={0:'Among 416 teachers using Twiga, 45% teach three or more classes and one in four teach five or more.',1:'Textbook search is what teachers ask Twiga for most: 2,183 times, about four times any other request.',3:'Before Twiga answered in Kiswahili, teachers wrote to it in Kiswahili or by voice note more than 190 times.'}, gaps_tw_src='Twiga usage data, December 2026',
   rows=[
    ('Teachers','Maths and science teachers are scarcest.','A colleague in the pocket, for when there is no one else to ask.','Adults seated at desks in a classroom, seen from behind'),
    ('Books','Up to 7 students per book.','Walk into every lesson ready, from TIE textbook content.','A chalkboard with a topic written on it'),
@@ -66,9 +67,13 @@ T={
   tv_k='Teachers, in their own words', tv_t='From the people who use&nbsp;it.',
   film_k='The film', film_t='Meet Twiga.', film_p='A three-minute story, from the classroom to the code.',
   film_aria='Twiga film, 3 minutes 4 seconds', film_play='Play the film', film_play_aria='Play the film, 3 minutes 4 seconds',
-  fc=dict(play='Play',pause='Pause',seek='Seek',speed='Playback speed',mute='Mute',unmute='Unmute',fs='Full screen',resume='Resume the film'),
+  fc=dict(play='Play',pause='Pause',seek='Seek',speed='Playback speed',mute='Mute',unmute='Unmute',fs='Full screen',resume='Resume the film',ccon='Subtitles on',ccoff='Subtitles off'),
   voice_alt='Panel at the Teaching Competence Competition for Tanzanian Teachers&rsquo; Digital Technology Application, University of Dar es Salaam, 28 August 2026.',
   voice_t='Where teaching skill meets the tools.', voice_k='Award ceremony', voice_w='University of Dar es Salaam, 28 August 2026',
+  stories_t='Stories', stories=[
+    ('v-panel',(1600,2400),'Award ceremony','University of Dar es Salaam, 28 August 2026','Where teaching skill meets the tools.','The Teaching Competence Competition for Tanzanian teachers&rsquo; use of digital technology.','',''),
+    ('st-indabax',(800,1280),'Deep Learning IndabaX Tanzania 2026','UN House, Dar es Salaam, 8 December 2026','Twiga at the largest AI event in Tanzania.','The panel, the UN&rsquo;s offer and the five teams that won.','https://www.linkedin.com/pulse/twiga-ai-largest-event-tanzania-inside-deep-learning-indabax-n1qne/','Read the story')],
+  stories_alt2='Speakers and organisers at the Tanzania AI Forum side event of Deep Learning IndabaX Tanzania 2026, UN House, Dar es Salaam.',
   credits_t='Partners', team_t='The team', team_r=dict(lead='Founder and lead developer',fund='Tanzania AI Community Director',comms='Communications and programs lead',eng='Engineer',engd='Engineer and design',engdata='Engineer and data',techlead='Tech lead, KTH AI Society',backend='Backend developer',fullstack='Full-stack developer',engaudio='Engineer and audio',web='Engineering Nexus'), team_gh='GitHub profile of', team_li='LinkedIn profile of', team_all='See all', credits_k=['Partners','Supported by','Twiga is built by'],
   faq_k='Questions teachers ask', faq_t='Twiga, in short.',
   faq=[
@@ -77,8 +82,9 @@ T={
    ('How do I start?',f'Send Hi to <a href="{WA}" {EXT}>+255 743 464 912</a> on WhatsApp and answer three questions: your name, your school and the subjects you teach. Then ask Twiga anything, the way you would text a colleague. There is no new app to install.'),
    ('Is it always right?','No AI is. Twiga draws on the TIE textbooks and shows the sources it used, so you can check an answer before you take it into class.'),
    ('Who builds it?',f'Tanzania AI Community in Dar es Salaam, with KTH AI Society and open-source contributors. The code is open on <a href="{GH}" {EXT}>GitHub</a>. Twiga won a Meta Llama Impact Grant in 2024.')],
-  quote=['Support one teacher,','and you reach','every student','they will ever teach.'],
-  quote_aria='Support one teacher, and you reach every student they will ever teach.',
+  quote=['Support one teacher,','reach every student.'],
+  quote_aria='Support one teacher, reach every student.',
+  sup=dict(email='Your email',msg='How would you like to support Twiga?',send='Send',note='This opens your email app with your message ready to send.',subject='Supporting Twiga'),
   join_t='Join Twiga.', join_p='Whoever you are, there is a way to stand with Tanzania&rsquo;s teachers.',
   qr_alt='QR code that opens a WhatsApp chat with Twiga', qr_t='Scan to send Hi<br>on WhatsApp',
   joins=[('Teachers','Send Hi on WhatsApp',WA,'+255 743 464 912. No new app to install.',''),
@@ -91,17 +97,18 @@ T={
   chapters=['Imani','Mapengo','Filamu','Twiga ni nini','Jiunge'],
   community='Tanzania AI Community', join_wa='Jiunge kwenye WhatsApp', top='Rudi juu',
   brand_aria='Twiga, rudi juu', rail_aria='Sura', chapter='Sura',
-  hero_t=['Msaidizi wa','ufundishaji kwa','kila mwalimu'], hero_aria='Msaidizi wa ufundishaji kwa kila mwalimu',
+  hero_t=['Msaidizi wa AI','kwa kila mwalimu','nchini Tanzania.'], hero_aria='Msaidizi wa AI kwa kila mwalimu nchini Tanzania.',
   hero_sub='Twiga ni msaidizi wa ufundishaji kwa walimu wa shule za sekondari Tanzania, kwenye WhatsApp. Ni bure.',
   watch='Tazama filamu',
   hero_alt='Mwalimu akifundisha na kuzungumza na wanafunzi darasani',
   belief_t='Mwalimu mahiri, akipata msaada sahihi kwa wakati sahihi, anaweza kufanya mambo makubwa kwa darasa.',
   gaps_t='Mbali na mji, mapengo yanakua.',
   gaps_p='Kwa walimu wengi wa sekondari Tanzania, hii ndiyo wiki ya&nbsp;kawaida.',
-  gaps_l=['Walimu wa hisabati na sayansi ni wachache, hivyo wengi hufundisha zaidi ya madarasa mawili peke yao.','Vitabu ni vichache, hivyo walimu hutafuta njia rahisi za kueleza kila wazo kwa kile darasa lilicho nacho.','Mtaala mpya unadai njia mpya ya kufundisha, na walimu wanatarajiwa kuizoea huku wakiendelea kufundisha.','Wanafunzi hujifunza kwa Kiswahili hadi Kidato cha 1, kisha hubadili kwenda Kiingereza. Walimu hueleza kila kitu mara mbili.','Asilimia 37 tu hufaulu vizuri Kidato cha 4. Walimu hutoa maswali ya mitihani iliyopita na kuyasahihisha, wiki baada ya wiki.'], gaps_more='Ona jinsi Twiga anavyosaidia kwa kila pengo', gp_t='Twiga anashughulikia nini', gp_title='Twiga anashughulikia nini: mapengo yanayowazunguka walimu wa sekondari Tanzania',
+  gaps_l=['Walimu wa hisabati na sayansi ni wachache, hivyo wengi hufundisha zaidi ya madarasa mawili peke yao.','Vitabu ni vichache, hivyo walimu hutafuta njia rahisi za kueleza kila wazo kwa kile darasa lilicho nacho.','Mtaala mpya unadai njia mpya ya kufundisha, na walimu wanatarajiwa kuizoea huku wakiendelea kufundisha.','Wanafunzi hujifunza kwa Kiswahili katika shule ya msingi yote na kuhamia Kiingereza Kidato cha 1, hivyo walimu mara nyingi hueleza kila somo mara mbili.','Asilimia 37 tu hufaulu vizuri Kidato cha 4. Walimu hutoa maswali ya mitihani iliyopita na kuyasahihisha, wiki baada ya wiki.'], gaps_more='Ona jinsi Twiga anavyosaidia kwa kila pengo', gp_t='Twiga anashughulikia nini', gp_title='Twiga anashughulikia nini: mapengo yanayowazunguka walimu wa sekondari Tanzania',
   facts_t='Hiyo ni siku ya mwalimu mmoja. Sasa izidishe.',
-  facts=[('128,696','walimu wa shule za sekondari wanaishi siku kama hii'),('3.3<small>milioni</small>','wanafunzi wa Kidato cha 1 hadi 6 wanajifunza kutoka kwao'),('6,269','shule za sekondari Tanzania Bara')],
-  facts_src=f'Tanzania Bara, 2024, takwimu za awali. Chanzo: Wizara ya Elimu, Sayansi na Teknolojia, katika NBS <a href="{TIF}" {EXT}>Tanzania in Figures 2024</a>.',
+  facts=[('128,696','walimu wa shule za sekondari wanaishi siku kama hii'),('3.3<small>milioni</small>','wanafunzi wa Kidato cha 1 hadi 6 wanajifunza kutoka kwao'),('695','walimu tayari wamemwomba Twiga msaada')],
+  facts_src=f'Tanzania Bara, 2024, takwimu za awali. Chanzo: Wizara ya Elimu, Sayansi na Teknolojia, katika NBS <a href="{TIF}" {EXT}>Tanzania in Figures 2024</a>. Walimu wanaotumia Twiga: takwimu za matumizi ya Twiga, Desemba 2026.',
+  gaps_tw={0:'Kati ya walimu 416 wanaotumia Twiga, asilimia 45 hufundisha madarasa matatu au zaidi, na mmoja kati ya wanne hufundisha matano au zaidi.',1:'Kutafuta kwenye vitabu vya kiada ndicho walimu humwomba Twiga zaidi: mara 2,183, karibu mara nne ya ombi lingine lolote.',3:'Kabla Twiga hajaanza kujibu kwa Kiswahili, walimu walimwandikia kwa Kiswahili au kwa ujumbe wa sauti zaidi ya mara 190.'}, gaps_tw_src='Takwimu za matumizi ya Twiga, Desemba 2026',
   rows=[
    ('Walimu','Walimu wa hisabati na sayansi ndio wachache zaidi.','Mwenzako mfukoni, wakati hakuna mwingine wa kumuuliza.','Watu wazima wameketi kwenye madawati darasani, wakionekana kwa nyuma'),
    ('Vitabu','Hadi wanafunzi 7 kwa kitabu kimoja.','Ingia kila kipindi ukiwa tayari, kwa maudhui ya vitabu vya TET.','Ubao wenye mada imeandikwa'),
@@ -116,9 +123,13 @@ T={
   tv_k='Walimu, kwa maneno yao', tv_t='Kutoka kwa walimu wenyewe.',
   film_k='Filamu', film_t='Kutana na Twiga.', film_p='Hadithi ya dakika tatu, kutoka darasani hadi kwenye msimbo.',
   film_aria='Filamu ya Twiga, dakika 3 na sekunde 4', film_play='Tazama filamu', film_play_aria='Tazama filamu, dakika 3 na sekunde 4',
-  fc=dict(play='Cheza',pause='Sitisha',seek='Sogeza',speed='Kasi',mute='Zima sauti',unmute='Washa sauti',fs='Skrini nzima',resume='Endelea kutazama'),
+  fc=dict(play='Cheza',pause='Sitisha',seek='Sogeza',speed='Kasi',mute='Zima sauti',unmute='Washa sauti',fs='Skrini nzima',resume='Endelea kutazama',ccon='Washa manukuu',ccoff='Zima manukuu'),
   voice_alt='Jopo kwenye Mashindano ya Umahiri wa Ufundishaji kwa Walimu wa Tanzania, Chuo Kikuu cha Dar es Salaam, 28 Agosti 2026.',
   voice_t='Ambapo ujuzi wa kufundisha hukutana na zana.', voice_k='Hafla ya tuzo', voice_w='Chuo Kikuu cha Dar es Salaam, 28 Agosti 2026',
+  stories_t='Habari', stories=[
+    ('v-panel',(1600,2400),'Hafla ya tuzo','Chuo Kikuu cha Dar es Salaam, 28 Agosti 2026','Ambapo ujuzi wa kufundisha hukutana na zana.','Mashindano ya Umahiri wa Ufundishaji kwa matumizi ya teknolojia ya kidijitali kwa walimu wa Tanzania.','',''),
+    ('st-indabax',(800,1280),'Deep Learning IndabaX Tanzania 2026','UN House, Dar es Salaam, 8 Desemba 2026','Twiga kwenye tukio kubwa zaidi la AI nchini Tanzania.','Jopo, ofa ya Umoja wa Mataifa na timu tano zilizoshinda.','https://www.linkedin.com/pulse/twiga-ai-largest-event-tanzania-inside-deep-learning-indabax-n1qne/','Soma habari')],
+  stories_alt2='Wazungumzaji na waandaaji kwenye tukio la Tanzania AI Forum la Deep Learning IndabaX Tanzania 2026, UN House, Dar es Salaam.',
   credits_t='Washirika', team_t='Timu', team_r=dict(lead='Mwanzilishi na msanidi mkuu',fund='Mkurugenzi wa Tanzania AI Community',comms='Kiongozi wa mawasiliano na programu',eng='Mhandisi',engd='Mhandisi na ubunifu',engdata='Mhandisi na data',techlead='Kiongozi wa teknolojia, KTH AI Society',backend='Msanidi wa backend',fullstack='Msanidi wa full-stack',engaudio='Mhandisi na sauti',web='Kiini cha Uhandisi'), team_gh='Wasifu wa GitHub wa', team_li='Wasifu wa LinkedIn wa', team_all='Ona wote', credits_k=['Washirika','Kwa msaada wa','Twiga anajengwa na'],
   faq_k='Maswali ya walimu', faq_t='Twiga, kwa ufupi.',
   faq=[
@@ -127,8 +138,9 @@ T={
    ('Nianzeje?',f'Tuma ujumbe &ldquo;Hi&rdquo; kwenda <a href="{WA}" {EXT}>+255 743 464 912</a> kwenye WhatsApp, kisha jibu maswali matatu: jina lako, shule yako na masomo unayofundisha. Baada ya hapo muulize Twiga chochote, kama unavyomtumia ujumbe mwalimu mwenzako. Hakuna programu mpya ya kusakinisha.'),
    ('Je, yuko sahihi kila wakati?','Hakuna AI iliyo sahihi kila wakati. Twiga anatumia vitabu vya kiada vya TET na anaonyesha vyanzo alivyotumia, ili uweze kuhakiki jibu kabla ya kulipeleka darasani.'),
    ('Nani anamjenga Twiga?',f'Tanzania AI Community ya Dar es Salaam, pamoja na KTH AI Society na wachangiaji wa programu huria. Msimbo wake uko wazi kwenye <a href="{GH}" {EXT}>GitHub</a>. Twiga alishinda ruzuku ya Meta Llama Impact Grant mwaka 2024.')],
-  quote=['Msaidie mwalimu mmoja,','nawe unawafikia','kila mwanafunzi','atakayewafundisha.'],
-  quote_aria='Msaidie mwalimu mmoja, nawe unawafikia kila mwanafunzi atakayewafundisha.',
+  quote=['Msaidie mwalimu mmoja,','uwafikie wanafunzi wote.'],
+  quote_aria='Msaidie mwalimu mmoja, uwafikie wanafunzi wote.',
+  sup=dict(email='Barua pepe yako',msg='Ungependa kumsaidia Twiga vipi?',send='Tuma',note='Hii itafungua programu yako ya barua pepe ikiwa na ujumbe wako tayari kutumwa.',subject='Kumsaidia Twiga'),
   join_t='Jiunge na Twiga.', join_p='Yeyote uliye, kuna njia ya kusimama na walimu wa Tanzania.',
   qr_alt='Msimbo wa QR unaofungua mazungumzo ya WhatsApp na Twiga', qr_t='Changanua kutuma Hi<br>kwenye WhatsApp',
   joins=[('Walimu','Tuma Hi kwenye WhatsApp',WA,'+255 743 464 912. Hakuna programu mpya ya kusakinisha.',''),
@@ -281,7 +293,9 @@ def gaps(t):
       (c_split([(37,'var(--lake)','37%',k['sp5'][0]),(63,'var(--lake-12)','63%',k['sp5'][1])]), cwb('page 11: Form 4 national examination (CSEE), 2022', w))]
     def fig(i,extra=''):
         chart,src=charts[i]
-        return f'<figure class="ch{extra}" data-i="{i+1}"><p class="ch__t">{k["t"][i]}</p>{chart}<p class="ch__c">{k["c"][i]}{src}</p></figure>'
+        tw=t['gaps_tw'].get(i)  # what Twiga itself has seen, under the national figure
+        tw=f'<p class="ch__tw">{tw} <span>{t["gaps_tw_src"]}</span></p>' if tw else ''
+        return f'<figure class="ch{extra}" data-i="{i+1}"><p class="ch__t">{k["t"][i]}</p>{chart}<p class="ch__c">{k["c"][i]}{src}</p>{tw}</figure>'
     items=t['gaps_l'] or [r[1] for r in t['rows']]
     steps=''.join(f'\n      <li class="cn__st" data-i="{i+1}"><p class="gaps__s">{x}</p>{fig(i," ch--in")}</li>' for i,x in enumerate(items[:5]))
     stage=''.join(fig(i) for i in range(5))
@@ -371,24 +385,33 @@ FILM_MARK=read(H+'/../shared/logos/twiga-mark.svg').replace('<svg ','<svg class=
 def film(t):
     f=t['fc']
     data=' '.join(f'data-l-{k}="{v}"' for k,v in f.items())
+    # subtitles: both languages; the page's own language is the default track
+    tracks=''.join(f'<track kind="subtitles" srclang="{l}" label="{n}" src="assets/media/pitch-{l}.vtt"{" default" if l==t["lang"] else ""}>' for l,n in [('en','English'),('sw','Kiswahili')])
     return f'''
 <section class="film" id="ch03" data-ch="3" data-tone="tint" {data}>
   <i class="film__snap" aria-hidden="true"></i><i class="film__snap film__snap--end" aria-hidden="true"></i>
   <div class="film__stick">
   <div class="film__head">{label(t['film_k'])}<h2 class="film__t" data-reveal>{t['film_t']}</h2><p class="film__p" data-reveal>{t['film_p']}</p></div>
   <figure class="film__frame" tabindex="-1">
-    <video class="film__v" controls playsinline preload="none" poster="assets/media/pitch-poster.jpg" aria-label="{t['film_aria']}"><source media="(max-width:900px)" src="assets/media/pitch-720.mp4" type="video/mp4"><source src="assets/media/pitch-1080.mp4" type="video/mp4"></video>
+    <video class="film__v" controls playsinline preload="none" poster="assets/media/pitch-poster.jpg" aria-label="{t['film_aria']}"><source media="(max-width:900px)" src="assets/media/pitch-720.mp4" type="video/mp4"><source src="assets/media/pitch-1080.mp4" type="video/mp4">{tracks}</video><div class="film__cc" aria-hidden="true"></div>
     <button class="film__play" aria-label="{t['film_play_aria']}">{FILM_MARK}<span class="btn btn--primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span class="film__go">{t['film_play']}&ensp;3:04</span><span class="film__re">{f['resume']}</span></span><span class="film__tag" aria-hidden="true">{t['film_k']}</span></button>
-    <div class="fc"><button class="fc__pp" aria-label="{f['pause']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-pause" d="M8 5.5v13M16 5.5v13"/></svg></button><span class="fc__t">0:00</span><div class="fc__bar" role="slider" tabindex="0" aria-label="{f['seek']}" aria-valuemin="0" aria-valuemax="184" aria-valuenow="0"><i class="fc__buf"></i><i class="fc__fill"></i></div><span class="fc__d">3:04</span><button class="fc__sp" aria-label="{f['speed']}">1&times;</button><button class="fc__mute" aria-label="{f['mute']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-snd" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="i-on" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/><path class="i-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="fc__fs" aria-label="{f['fs']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+    <div class="fc"><button class="fc__pp" aria-label="{f['pause']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-pause" d="M8 5.5v13M16 5.5v13"/></svg></button><span class="fc__t">0:00</span><div class="fc__bar" role="slider" tabindex="0" aria-label="{f['seek']}" aria-valuemin="0" aria-valuemax="184" aria-valuenow="0"><i class="fc__buf"></i><i class="fc__fill"></i></div><span class="fc__d">3:04</span><button class="fc__sp" aria-label="{f['speed']}">1&times;</button><button class="fc__cc" aria-label="{f['ccoff']}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/></svg></button><button class="fc__mute" aria-label="{f['mute']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-snd" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="i-on" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/><path class="i-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="fc__fs" aria-label="{f['fs']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
   </figure>
   </div>
 </section>'''
 
-def voice(t):
+def stories(t):
+    # stories: one card each, photo, where and when, a title, one line, and a link when there is a write-up
+    alts=[t['voice_alt'],t['stories_alt2']]
+    def card(k,st):
+        n,ws,kick,when,title,line,url,more=st
+        pic=hpic(n,ws,alts[k],'(max-width:760px) 100vw, 44vw')
+        link=f'<a class="st__go" href="{url}" {EXT}>{more}<span aria-hidden="true"> &rarr;</span></a>' if url else ''
+        return f'<li class="st__c"><figure class="st__p">{pic}</figure><p class="st__k"><b>{kick}</b>{when}</p><h3 class="st__t">{title}</h3><p class="st__d">{line}</p>{link}</li>'
     return f'''
-<section class="voice" data-ch="4">
-  <figure class="voice__photo" data-reveal>{hpic('v-panel',(1600,2400),t['voice_alt'],'(max-width:760px) 100vw, min(1200px, 88vw)')}</figure>
-  <blockquote class="voice__q"><p class="voice__t" data-reveal>{t['voice_t']}</p><p class="voice__who" data-reveal><b>{t['voice_k']}</b>{t['voice_w']}</p></blockquote>
+<section class="st" id="stories" data-ch="4">
+  <h2 class="credits__t" data-reveal>{t['stories_t']}</h2>
+  <ul class="st__l" data-reveal>{''.join(card(k,x) for k,x in enumerate(t['stories']))}</ul>
 </section>'''
 
 # partner details, from twiga-site's SponsorsPartners (descriptions there, without dashes)
@@ -456,6 +479,21 @@ def quote(t):
     return f'''
 <section class="quote" id="ch05" data-ch="5">
   <blockquote><p class="quote__t" aria-label="{t['quote_aria']}">{lines(t['quote'])}</p></blockquote>
+</section>'''
+
+SUPPORT_TO='edgar@ai.or.tz'
+def support(t):
+    # under the quote: an email and a message; sending opens the visitor's email app addressed to the team (no server)
+    f=t['sup']
+    return f'''
+<section class="sup" id="support" data-ch="5">
+  <form class="sup__f" data-to="{SUPPORT_TO}" data-subject="{f['subject']}" data-reveal>
+    <label class="sup__l" for="sup-e">{f['email']}</label>
+    <input class="sup__i" id="sup-e" name="email" type="email" autocomplete="email" required>
+    <label class="sup__l" for="sup-m">{f['msg']}</label>
+    <textarea class="sup__i sup__m" id="sup-m" name="message" rows="5" required></textarea>
+    <div class="sup__go"><button class="btn btn--primary" type="submit">{f['send']}</button><p class="sup__n">{f['note']}</p></div>
+  </form>
 </section>'''
 
 def footer(t):
@@ -542,7 +580,7 @@ def build(lang, page='home'):
         body=(f'\n<section class="gp" id="top"><h1 class="gaps__t" data-reveal>{t["gp_t"]}</h1><p class="gaps__p" data-reveal>{t["gaps_p"]}</p></section>'
               +rows(t).replace('data-ch="2"','')+facts(t)+f'\n<section class="gp__cta" data-reveal>{btn(t["send_hi"])}</section>')
     else:
-        body=hero(t)+gaps(t)+film(t)+ft(t)+tvoices(t)+credits(t)+team(t)+voice(t)+faq(t)+quote(t)
+        body=hero(t)+gaps(t)+film(t)+ft(t)+tvoices(t)+credits(t)+team(t)+stories(t)+faq(t)+'<div class="qs">'+quote(t)+support(t)+'</div>'
     html=f'''<!doctype html>
 <html lang="{lang}">
 <head>
