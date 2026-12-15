@@ -440,7 +440,21 @@ html.js .fx.fx--near:not(.fx--in) .fx__t{opacity:.35;transform:translateY(16px);
 .fc__bar:hover .fc__fill::after,.fc__bar.drag .fc__fill::after,.fc__bar:focus-visible .fc__fill::after{transform:none}
 .fc__d{color:var(--sky-85)}
 .fc .fc__sp{min-width:44px;padding:0 10px;font:600 12px/1 var(--font)}
+/* subtitles: our own box in Lexend, sky on evergreen, centred above the control bar; it lifts while the controls show */
+.film__cc{position:absolute;left:var(--s5);right:var(--s5);bottom:24px;display:flex;justify-content:center;text-align:center;pointer-events:none;transition:transform var(--d-base) var(--ease)}
+.film__cc span{max-width:34em;padding:5px 12px;border-radius:6px;background:rgba(10,38,28,.8);color:var(--sky);font:500 clamp(14px,1.5vw,22px)/1.45 var(--font);white-space:pre-line}
+.film__cc:empty,.film.cc-off .film__cc,.film:not(.is-playing) .film__cc{display:none}
+.film.is-playing.ui .film__cc{transform:translateY(-52px)}
+.film.cc-off .fc__cc{opacity:.55}
 /* the card hides only while the film plays; paused, it returns with the title and Resume; ended, with Play again */
+/* autoplay starts muted: a "sound on" button at the top right until the viewer turns sound on */
+.film__snd{position:absolute;top:var(--s4);right:var(--s4);z-index:4;display:none;align-items:center;gap:8px;padding:10px 16px 10px 12px;border:0;border-radius:6px;background:var(--acacia);color:var(--evergreen);font:600 14px/1 var(--font);cursor:pointer;transition:background-color var(--d-fast) var(--ease)}
+.film__snd svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.film__snd svg path:last-child{fill:none}
+.film__snd:hover{background:color-mix(in srgb,var(--acacia) 85%,var(--evergreen))}
+.film__snd:focus-visible{outline:2px solid var(--lake);outline-offset:3px}
+.film.is-auto.is-muted .film__snd{display:inline-flex;animation:fx-snd .4s var(--ease) both}
+@keyframes fx-snd{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .film.is-playing:not(.is-paused) .film__play{opacity:0;pointer-events:none;transition-delay:.15s}
 .film.is-playing.is-paused .fc{opacity:0;pointer-events:none}
 .film__re,.film.is-playing.is-paused .film__go{display:none}
@@ -456,12 +470,6 @@ html.js .fx.fx--near:not(.fx--in) .fx__t{opacity:.35;transform:translateY(16px);
 .film.is-playing.is-paused .film__tag{color:var(--acacia)}
 
 /* award photo and its line */
-.voice{padding:var(--s9) var(--pad) var(--s8)}
-.voice__photo picture{border-radius:var(--r-card);overflow:hidden;aspect-ratio:16/9}
-.voice__q{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--s4);margin-top:var(--s5)}
-.voice__t{grid-column:1/8}
-.voice__who{grid-column:9/13;align-self:end}
-.voice__who b{display:block;color:var(--pencil);font-weight:600}
 
 /* partners */
 /* partners: big logos standing alone on the page, each with its name, what it does for Twiga and its role */
@@ -525,6 +533,26 @@ html.js .fx.fx--near:not(.fx--in) .fx__t{opacity:.35;transform:translateY(16px);
   .tm-run.is-all .tm li:nth-child(n+7):not([aria-hidden]){animation:tm-in .45s var(--ease) both}
 }
 @keyframes tm-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* stories: two cards side by side, photo on top; one per row on phones */
+.st{padding:var(--s8) var(--pad) var(--s9)}
+.st__l{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--s6) var(--s5)}
+.st__c{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.st__p{width:100%;margin-bottom:var(--s4)}
+.st__p picture{display:block;border-radius:var(--r-card);overflow:hidden;aspect-ratio:16/9}
+.st__p img{width:100%;height:100%;object-fit:cover}
+.st__k{font-size:14px;line-height:1.5;color:var(--fg-2)}
+.st__k b{color:var(--pencil);font-weight:600;margin-right:.5em}
+.st__t{margin-top:var(--s2);font:600 clamp(20px,1.8vw,26px)/1.25 var(--font);letter-spacing:-.01em;color:var(--head)}
+.st__d{margin-top:var(--s1);font-size:16px;line-height:1.5;color:var(--fg-2)}
+.st__go{margin-top:var(--s3);font-weight:600;font-size:15px;color:var(--evergreen);text-decoration:none}
+.st__go:hover{text-decoration:underline}
+.st__go:focus-visible{outline:2px solid var(--lake);outline-offset:3px;border-radius:4px}
+@media (max-width:760px){.st__l{grid-template-columns:1fr}.st__k b{display:block}}
+
+/* the problems: what Twiga itself has seen, under each national figure */
+.ch__tw{margin-top:var(--s3);padding-left:var(--s3);border-left:2px solid var(--acacia);font-size:15px;line-height:1.5;color:var(--pencil)}
+.ch__tw span{display:block;margin-top:2px;font-size:12px;color:var(--fg-2)}
 
 /* questions */
 .faq{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--s4);padding:var(--s9) var(--pad)}
@@ -595,6 +623,9 @@ html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
   .foot__l{grid-template-columns:1fr}
   .fc{gap:var(--s2);padding:32px 12px 12px}
   .fc__sp,.fc__fs{display:none}
+  .film__cc{left:var(--s3);right:var(--s3);bottom:12px}
+  .film__cc span{font-size:13px;padding:4px 10px}
+  .film.is-playing.ui .film__cc{transform:translateY(-40px)}
   .foot__toplink{margin-left:0}
 }
 
@@ -792,3 +823,20 @@ html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
 
 /* phones keep the label above the card, with the title */
 @media (max-width:860px){.film__tag{display:none}}
+
+/* support form, under the closing quote */
+.sup{padding:0 var(--pad) var(--s9)}
+.sup__f{display:flex;flex-direction:column}
+/* wide screens: the quote on the left, the form across the right half */
+@media (min-width:901px){
+  .qs{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:var(--s7);padding:0 var(--pad)}
+  .qs>.quote,.qs>.sup{padding-left:0;padding-right:0}
+  .qs>.sup{padding-top:var(--s9)}
+}
+.sup__l{margin-top:var(--s4);margin-bottom:var(--s2);font-size:15px;font-weight:600;color:var(--pencil)}
+.sup__l:first-child{margin-top:0}
+.sup__i{font:400 16px/1.5 var(--font);color:var(--pencil);background:color-mix(in srgb,var(--evergreen) 4%,var(--sky));border:1px solid color-mix(in srgb,var(--pencil) 14%,transparent);border-radius:10px;padding:14px 16px;transition:border-color var(--d-fast) var(--ease),background-color var(--d-fast) var(--ease)} /* brand: evergreen 4% panel, pencil 14% line, 10px like cards */
+.sup__i:focus{outline:2px solid var(--lake);outline-offset:-1px;border-color:var(--lake);background:var(--sky)}
+.sup__m{resize:vertical;min-height:132px}
+.sup__go{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s4)}
+.sup__n{font-size:14px;color:color-mix(in srgb,var(--pencil) 85%,transparent);max-width:28em}
