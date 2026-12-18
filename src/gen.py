@@ -47,12 +47,12 @@ T={
   belief_t='A skilled teacher, given the right support at the right moment, can do extraordinary things for a classroom.',
   gaps_t='The conditions teachers work in',
   gaps_p='For most Tanzanian secondary teachers, this is a normal&nbsp;week.',
-  gaps_l=['Maths and science teachers are hard to find, so many teach more than two classes on their own.','Books are few, so teachers find simpler ways to explain each idea with what the class has.','The new curriculum asks for a new way of teaching, and teachers are expected to adapt as they go.','Students learn in Kiswahili all through primary school and switch to English in Form 1, so teachers often explain every lesson twice.','Only 37 percent pass Form 4 well. Teachers set past questions and mark them, week after week.'],
+  gaps_l=['Maths and science teachers are hard to find, so many teach more than two classes on their own.','Books are few, so teachers find simpler ways to explain each idea with what the class has.','The new curriculum asks for a new way of teaching, and teachers are expected to adapt as they go.','Teachers often explain every lesson twice because students switch from Kiswahili to English in Form 1.','Only 37 percent pass Form 4 well. Teachers set past questions and mark them, week after week.'],
   gaps_more='See the data and its sources', gp_t='The conditions, with sources', gp_title='The conditions Tanzania&rsquo;s secondary teachers work in, with sources',
   facts_t='That is one teacher&rsquo;s day. Now multiply it.',
   facts=[('128,696','secondary school teachers live a day like this'),('3.3<small>million</small>','students in Forms 1 to 6 learn from them'),('695','teachers have already asked Twiga for help')],
   facts_src=f'Tanzania Mainland, 2024, provisional. Source: Ministry of Education, Science and Technology, in NBS <a href="{TIF}" {EXT}>Tanzania in Figures 2024</a>. Teachers using Twiga: Twiga usage data, December 2026.',
-  gaps_tw={0:'Among 416 teachers using Twiga, 45% teach three or more classes and one in four teach five or more.',1:'Textbook search is what teachers ask Twiga for most: 2,183 times, about four times any other request.',3:'Before Twiga answered in Kiswahili, teachers wrote to it in Kiswahili or by voice note more than 190 times.'}, gaps_tw_src='Twiga usage data, December 2026',
+  gaps_tw={0:'Among teachers using Twiga, 45% teach three or more classes and one in four teach five or more.',1:'Textbook search is what teachers ask Twiga for most: 2,183 times, about four times any other request.',3:'Before Twiga answered in Kiswahili, teachers wrote to it in Kiswahili or by voice note more than 190 times.'}, gaps_tw_src='Twiga usage data, December 2026',
   rows=[
    ('Teachers','Maths and science teachers are scarcest.','A colleague in the pocket, for when there is no one else to ask.','Adults seated at desks in a classroom, seen from behind'),
    ('Books','Up to 7 students per book.','Walk into every lesson ready, from TIE textbook content.','A chalkboard with a topic written on it'),
@@ -74,7 +74,7 @@ T={
     ('v-panel',(1600,2400),'Award ceremony','University of Dar es Salaam, 28 August 2026','Where teaching skill meets the tools.','The Teaching Competence Competition for Tanzanian teachers&rsquo; use of digital technology.','',''),
     ('st-indabax',(800,1280),'Deep Learning IndabaX Tanzania 2026','UN House, Dar es Salaam, 8 December 2026','Twiga at the largest AI event in Tanzania.','The panel, the UN&rsquo;s offer and the five teams that won.','https://www.linkedin.com/pulse/twiga-ai-largest-event-tanzania-inside-deep-learning-indabax-n1qne/','Read the story')],
   stories_alt2='Speakers and organisers at the Tanzania AI Forum side event of Deep Learning IndabaX Tanzania 2026, UN House, Dar es Salaam.',
-  credits_t='Partners', team_t='The team', team_r=dict(lead='Founder and lead developer',fund='Tanzania AI Community Director',comms='Communications and programs lead',eng='Engineer',engd='Engineer and design',engdata='Engineer and data',techlead='Tech lead, KTH AI Society',backend='Backend developer',fullstack='Full-stack developer',engaudio='Engineer and audio',web='Engineering Nexus'), team_gh='GitHub profile of', team_li='LinkedIn profile of', team_all='See all', credits_k=['Partners','Supported by','Twiga is built by'],
+  credits_t='Partners', team_t='The team', team_r=dict(lead='Founder and lead developer',fund='Tanzania AI Community Director',comms='Communications and programs lead',eng='Engineer',engd='Engineer and design',engdata='Engineer and data',techlead='Engineer, KTH AI Society',backend='Backend developer',fullstack='Full-stack developer',engaudio='Engineer and audio',web='Engineering Nexus'), team_gh='GitHub profile of', team_li='LinkedIn profile of', team_all='Show more',team_less='Show less', credits_k=['Partners','Supported by','Twiga is built by'],
   faq_k='Questions teachers ask', faq_t='Twiga, in short.',
   faq=[
    ('What is Twiga?','Twiga is a free AI teaching assistant that works inside WhatsApp. It helps secondary school teachers in Tanzania prepare lessons from the TIE syllabus, explain hard ideas in new ways, and make practice questions and marking schemes for revision.'),
@@ -84,13 +84,23 @@ T={
    ('Who builds it?',f'Tanzania AI Community in Dar es Salaam, with KTH AI Society and open-source contributors. The code is open on <a href="{GH}" {EXT}>GitHub</a>. Twiga won a Meta Llama Impact Grant in 2024.')],
   quote=['Support one teacher,','reach every student.'],
   quote_aria='Support one teacher, reach every student.',
-  sup=dict(email='Your email',msg='How would you like to support Twiga?',send='Send',note='This opens your email app with your message ready to send.',subject='Supporting Twiga'),
+  sup=dict(kind='How would you like to partner?',kinds=[
+   ('Funding partner','Grants or sponsorship for Twiga\u2019s growth.'),
+   ('Implementation partner','NGOs and programs that help roll Twiga out to teachers.'),
+   ('School partner','Schools that pilot Twiga and give teacher feedback.'),
+   ('Government and curriculum partner','Education offices and curriculum bodies that guide content and reach.'),
+   ('Research partner','Labs and universities that study Twiga\u2019s impact on teaching and learning.'),
+   ('Individual researcher','Academics who want to collaborate on studies or papers.'),
+   ('Technology partner','Companies offering cloud, AI models, data or connectivity.'),
+   ('Content partner','Publishers and educators who contribute verified learning materials.'),
+   ('Community and events partner','Groups that co-host teacher trainings, hackathons and AI events.')],
+  school_msg='We would like to bring Twiga to our school.&#10;&#10;School name: &#10;Region: &#10;Number of teachers: ',email='Your email',email_ex='name@organisation.org',msg_ex='For example: We run teacher trainings in Mwanza and would like to introduce Twiga to 200 teachers next term. Or: Our university wants to study how Twiga changes lesson planning. Or: Reach out to ZXY Organization, they are providing funding.',msg='How would you like to support Twiga?',send='Send',note='This opens your email app with your message ready to send.',subject='Supporting Twiga'),
   join_t='Join Twiga.', join_p='Whoever you are, there is a way to stand with Tanzania&rsquo;s teachers.',
   qr_alt='QR code that opens a WhatsApp chat with Twiga', qr_t='Scan to send Hi<br>on WhatsApp',
   joins=[('Teachers','Send Hi on WhatsApp',WA,'+255 743 464 912. No new app to install.',''),
-   ('Partners and companies','Support Twiga',SITE,'Help more teachers get a companion.',ph('CONTACT','partnerships email or form')),
+   ('Partners and companies','Visit Tanzania AI Community','https://ai.or.tz/','The open-source community leading Twiga.',''),
    ('Developers','Contribute on GitHub',GH,'Python, MIT licence. Issues welcome.',''),
-   ('Schools and communities','Bring Twiga to your school',SITE,'Set your teachers up together.',ph('LINK','school sign-up page'))],
+   ('Schools and communities','Bring Twiga to your school','#support','Set your teachers up together.','')],
   copy='&copy; 2026 Twiga. Open source under the MIT licence.'),
 'sw':dict(
   lang='sw', root='../', other=('../','en','English'), source='Chanzo',
@@ -104,11 +114,11 @@ T={
   belief_t='Mwalimu mahiri, akipata msaada sahihi kwa wakati sahihi, anaweza kufanya mambo makubwa kwa darasa.',
   gaps_t='Mbali na mji, mapengo yanakua.',
   gaps_p='Kwa walimu wengi wa sekondari Tanzania, hii ndiyo wiki ya&nbsp;kawaida.',
-  gaps_l=['Walimu wa hisabati na sayansi ni wachache, hivyo wengi hufundisha zaidi ya madarasa mawili peke yao.','Vitabu ni vichache, hivyo walimu hutafuta njia rahisi za kueleza kila wazo kwa kile darasa lilicho nacho.','Mtaala mpya unadai njia mpya ya kufundisha, na walimu wanatarajiwa kuizoea huku wakiendelea kufundisha.','Wanafunzi hujifunza kwa Kiswahili katika shule ya msingi yote na kuhamia Kiingereza Kidato cha 1, hivyo walimu mara nyingi hueleza kila somo mara mbili.','Asilimia 37 tu hufaulu vizuri Kidato cha 4. Walimu hutoa maswali ya mitihani iliyopita na kuyasahihisha, wiki baada ya wiki.'], gaps_more='Ona jinsi Twiga anavyosaidia kwa kila pengo', gp_t='Twiga anashughulikia nini', gp_title='Twiga anashughulikia nini: mapengo yanayowazunguka walimu wa sekondari Tanzania',
+  gaps_l=['Walimu wa hisabati na sayansi ni wachache, hivyo wengi hufundisha zaidi ya madarasa mawili peke yao.','Vitabu ni vichache, hivyo walimu hutafuta njia rahisi za kueleza kila wazo kwa kile darasa lilicho nacho.','Mtaala mpya unadai njia mpya ya kufundisha, na walimu wanatarajiwa kuizoea huku wakiendelea kufundisha.','Walimu mara nyingi hueleza kila somo mara mbili kwa sababu wanafunzi huhamia kutoka Kiswahili kwenda Kiingereza katika Kidato cha 1.','Asilimia 37 tu hufaulu vizuri Kidato cha 4. Walimu hutoa maswali ya mitihani iliyopita na kuyasahihisha, wiki baada ya wiki.'], gaps_more='Ona jinsi Twiga anavyosaidia kwa kila pengo', gp_t='Twiga anashughulikia nini', gp_title='Twiga anashughulikia nini: mapengo yanayowazunguka walimu wa sekondari Tanzania',
   facts_t='Hiyo ni siku ya mwalimu mmoja. Sasa izidishe.',
   facts=[('128,696','walimu wa shule za sekondari wanaishi siku kama hii'),('3.3<small>milioni</small>','wanafunzi wa Kidato cha 1 hadi 6 wanajifunza kutoka kwao'),('695','walimu tayari wamemwomba Twiga msaada')],
   facts_src=f'Tanzania Bara, 2024, takwimu za awali. Chanzo: Wizara ya Elimu, Sayansi na Teknolojia, katika NBS <a href="{TIF}" {EXT}>Tanzania in Figures 2024</a>. Walimu wanaotumia Twiga: takwimu za matumizi ya Twiga, Desemba 2026.',
-  gaps_tw={0:'Kati ya walimu 416 wanaotumia Twiga, asilimia 45 hufundisha madarasa matatu au zaidi, na mmoja kati ya wanne hufundisha matano au zaidi.',1:'Kutafuta kwenye vitabu vya kiada ndicho walimu humwomba Twiga zaidi: mara 2,183, karibu mara nne ya ombi lingine lolote.',3:'Kabla Twiga hajaanza kujibu kwa Kiswahili, walimu walimwandikia kwa Kiswahili au kwa ujumbe wa sauti zaidi ya mara 190.'}, gaps_tw_src='Takwimu za matumizi ya Twiga, Desemba 2026',
+  gaps_tw={0:'Kati ya walimu wanaotumia Twiga, asilimia 45 hufundisha madarasa matatu au zaidi, na mmoja kati ya wanne hufundisha matano au zaidi.',1:'Kutafuta kwenye vitabu vya kiada ndicho walimu humwomba Twiga zaidi: mara 2,183, karibu mara nne ya ombi lingine lolote.',3:'Kabla Twiga hajaanza kujibu kwa Kiswahili, walimu walimwandikia kwa Kiswahili au kwa ujumbe wa sauti zaidi ya mara 190.'}, gaps_tw_src='Takwimu za matumizi ya Twiga, Desemba 2026',
   rows=[
    ('Walimu','Walimu wa hisabati na sayansi ndio wachache zaidi.','Mwenzako mfukoni, wakati hakuna mwingine wa kumuuliza.','Watu wazima wameketi kwenye madawati darasani, wakionekana kwa nyuma'),
    ('Vitabu','Hadi wanafunzi 7 kwa kitabu kimoja.','Ingia kila kipindi ukiwa tayari, kwa maudhui ya vitabu vya TET.','Ubao wenye mada imeandikwa'),
@@ -130,7 +140,7 @@ T={
     ('v-panel',(1600,2400),'Hafla ya tuzo','Chuo Kikuu cha Dar es Salaam, 28 Agosti 2026','Ambapo ujuzi wa kufundisha hukutana na zana.','Mashindano ya Umahiri wa Ufundishaji kwa matumizi ya teknolojia ya kidijitali kwa walimu wa Tanzania.','',''),
     ('st-indabax',(800,1280),'Deep Learning IndabaX Tanzania 2026','UN House, Dar es Salaam, 8 Desemba 2026','Twiga kwenye tukio kubwa zaidi la AI nchini Tanzania.','Jopo, ofa ya Umoja wa Mataifa na timu tano zilizoshinda.','https://www.linkedin.com/pulse/twiga-ai-largest-event-tanzania-inside-deep-learning-indabax-n1qne/','Soma habari')],
   stories_alt2='Wazungumzaji na waandaaji kwenye tukio la Tanzania AI Forum la Deep Learning IndabaX Tanzania 2026, UN House, Dar es Salaam.',
-  credits_t='Washirika', team_t='Timu', team_r=dict(lead='Mwanzilishi na msanidi mkuu',fund='Mkurugenzi wa Tanzania AI Community',comms='Kiongozi wa mawasiliano na programu',eng='Mhandisi',engd='Mhandisi na ubunifu',engdata='Mhandisi na data',techlead='Kiongozi wa teknolojia, KTH AI Society',backend='Msanidi wa backend',fullstack='Msanidi wa full-stack',engaudio='Mhandisi na sauti',web='Kiini cha Uhandisi'), team_gh='Wasifu wa GitHub wa', team_li='Wasifu wa LinkedIn wa', team_all='Ona wote', credits_k=['Washirika','Kwa msaada wa','Twiga anajengwa na'],
+  credits_t='Washirika', team_t='Timu', team_r=dict(lead='Mwanzilishi na msanidi mkuu',fund='Mkurugenzi wa Tanzania AI Community',comms='Kiongozi wa mawasiliano na programu',eng='Mhandisi',engd='Mhandisi na ubunifu',engdata='Mhandisi na data',techlead='Mhandisi, KTH AI Society',backend='Msanidi wa backend',fullstack='Msanidi wa full-stack',engaudio='Mhandisi na sauti',web='Kiini cha Uhandisi'), team_gh='Wasifu wa GitHub wa', team_li='Wasifu wa LinkedIn wa', team_all='Ona zaidi',team_less='Ona machache', credits_k=['Washirika','Kwa msaada wa','Twiga anajengwa na'],
   faq_k='Maswali ya walimu', faq_t='Twiga, kwa ufupi.',
   faq=[
    ('Twiga ni nini?','Twiga ni msaidizi wa ufundishaji wa akili bandia (AI) anayepatikana bure kwenye WhatsApp. Anawasaidia walimu wa sekondari Tanzania kuandaa masomo kwa mtaala wa TET, kueleza mada ngumu kwa njia mpya, na kutunga maswali ya mazoezi na miongozo ya kusahihisha kwa ajili ya marudio.'),
@@ -140,13 +150,23 @@ T={
    ('Nani anamjenga Twiga?',f'Tanzania AI Community ya Dar es Salaam, pamoja na KTH AI Society na wachangiaji wa programu huria. Msimbo wake uko wazi kwenye <a href="{GH}" {EXT}>GitHub</a>. Twiga alishinda ruzuku ya Meta Llama Impact Grant mwaka 2024.')],
   quote=['Msaidie mwalimu mmoja,','uwafikie wanafunzi wote.'],
   quote_aria='Msaidie mwalimu mmoja, uwafikie wanafunzi wote.',
-  sup=dict(email='Barua pepe yako',msg='Ungependa kumsaidia Twiga vipi?',send='Tuma',note='Hii itafungua programu yako ya barua pepe ikiwa na ujumbe wako tayari kutumwa.',subject='Kumsaidia Twiga'),
+  sup=dict(kind='Ungependa kushirikiana nasi vipi?',kinds=[
+   ('Mshirika wa ufadhili','Ruzuku au udhamini kwa ukuaji wa Twiga.'),
+   ('Mshirika wa utekelezaji','Mashirika na programu zinazosaidia kumfikisha Twiga kwa walimu.'),
+   ('Shule mshirika','Shule zinazomjaribu Twiga na kutoa maoni ya walimu.'),
+   ('Mshirika wa serikali na mtaala','Ofisi za elimu na taasisi za mtaala zinazoongoza maudhui na ufikiaji.'),
+   ('Mshirika wa utafiti','Maabara na vyuo vikuu vinavyochunguza athari ya Twiga katika ufundishaji na ujifunzaji.'),
+   ('Mtafiti binafsi','Wanataaluma wanaotaka kushirikiana katika tafiti au makala.'),
+   ('Mshirika wa teknolojia','Kampuni zinazotoa huduma za wingu, modeli za AI, data au mtandao.'),
+   ('Mshirika wa maudhui','Wachapishaji na waelimishaji wanaochangia nyenzo za kujifunzia zilizothibitishwa.'),
+   ('Mshirika wa jamii na matukio','Vikundi vinavyoandaa pamoja mafunzo ya walimu, hackathon na matukio ya AI.')],
+  school_msg='Tungependa kuleta Twiga shuleni kwetu.&#10;&#10;Jina la shule: &#10;Mkoa: &#10;Idadi ya walimu: ',email='Barua pepe yako',email_ex='jina@taasisi.org',msg_ex='Kwa mfano: Tunaendesha mafunzo ya walimu Mwanza na tungependa kuwatambulisha walimu 200 kwa Twiga muhula ujao. Au: Chuo kikuu chetu kinataka kuchunguza jinsi Twiga anavyobadilisha maandalizi ya masomo. Au: Wasiliana na Shirika la ZXY, wanatoa ufadhili.',msg='Ungependa kumsaidia Twiga vipi?',send='Tuma',note='Hii itafungua programu yako ya barua pepe ikiwa na ujumbe wako tayari kutumwa.',subject='Kumsaidia Twiga'),
   join_t='Jiunge na Twiga.', join_p='Yeyote uliye, kuna njia ya kusimama na walimu wa Tanzania.',
   qr_alt='Msimbo wa QR unaofungua mazungumzo ya WhatsApp na Twiga', qr_t='Changanua kutuma Hi<br>kwenye WhatsApp',
   joins=[('Walimu','Tuma Hi kwenye WhatsApp',WA,'+255 743 464 912. Hakuna programu mpya ya kusakinisha.',''),
-   ('Washirika na kampuni','Saidia Twiga',SITE,'Saidia walimu zaidi wapate msaidizi.',''),
+   ('Washirika na kampuni','Tembelea Tanzania AI Community','https://ai.or.tz/','Jumuiya ya programu huria inayomwongoza Twiga.',''),
    ('Wasanidi programu','Changia kwenye GitHub',GH,'Python, leseni ya MIT. Maombi ya maboresho yanakaribishwa.',''),
-   ('Shule na jamii','Leta Twiga shuleni kwako',SITE,'Waandae walimu wako pamoja.','')],
+   ('Shule na jamii','Leta Twiga shuleni kwako','#support','Waandae walimu wako pamoja.','')],
   copy='&copy; 2026 Twiga. Programu huria chini ya leseni ya MIT.'),
 }
 ROW_MEDIA=[lambda a:pic('st-room',a),lambda a:pic('st-board',a),lambda a:clip('c-board',a),lambda a:pic('t-handbag',a),lambda a:pic('st-books',a)]
@@ -347,6 +367,19 @@ def rows(t):
 
 # how Twiga helps you teach: the guide's real chats, played in a carousel (engine in site.js, chats in offers-chats.js)
 FT_ICONS=['<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>', '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/>', '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>', '<path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/>', '<path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.6 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>']
+# partner-type icons for the support form, simple 24px line drawings in the order of sup['kinds']
+_P=lambda d:'<svg class="sup__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d+'</g></svg>'
+SUP_ICONS=[_P(d) for d in [
+ '<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.6 5.2 1.4 5.2 4.2 0 1.1-1.2 1.9-2.7 1.9-1.1 0-2.1-.5-2.6-1.3M12 6.5V8M12 16v1.5"/>',   # funding
+ '<path d="M4 14l4-4 3 2 5-5"/><path d="M13 7h3v3"/><path d="M4 19h16"/>',                                                                                                   # implementation
+ '<path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c1.5 1.3 3.2 2 5 2s3.5-.7 5-2v-4.5"/>',                                                                           # school
+ '<path d="M3 20h18M5 20V10M9 20V10M15 20V10M19 20V10M3 10h18L12 4 3 10z"/>',                                                                                               # government
+ '<path d="M9 3h6M10 3v6l-5 9a1.5 1.5 0 0 0 1.3 2.2h11.4A1.5 1.5 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/>',                                                               # research
+ '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/>',                                                                                           # individual
+ '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M10 10h4v4h-4z"/>',                                       # technology
+ '<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h3"/>',                                                                                                         # content
+ '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5M13 14.3c1-.2 2-.3 3-.3 2.7 0 4.9 2 5.5 5"/>',                   # community
+]]
 ARROW='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 def ft(t):
     import html as _h, json as _j
@@ -437,11 +470,11 @@ TEAM=[('jurmy24','Victor Oldensand','lead','https://www.linkedin.com/in/victor-o
       ('EssaMohamedali','Essa Mohamedali','fund','https://www.linkedin.com/in/essa-mohamedali/'),
       ('Annagrace1704','Annagrace Malamsha','comms','https://www.linkedin.com/in/annagracem/'),
       ('eddiegulay','Eddie Gulay','web','https://www.linkedin.com/in/edgargulay/'),
-      ('Nuh0804','Nuh Buhero','backend','https://www.linkedin.com/in/nuh-saidi-buhero-3690a2281/'),
       ('alvaro-mazcu','Álvaro Mazcuñán Herreros','eng','https://www.linkedin.com/in/alvaro-mazcu-herreros/'),
       ('Ben-Temming','Ben Temming','eng','https://www.linkedin.com/in/ben-temming/'),
-      ('fredygerman','Fredy Mgimba','fullstack','https://www.linkedin.com/in/fredy-german-mgimba-174081146/'),
       ('adricalm','Adrià Calm','eng','https://www.linkedin.com/in/adria-calm/'),
+      ('Nuh0804','Nuh Buhero','backend','https://www.linkedin.com/in/nuh-saidi-buhero-3690a2281/'),
+      ('fredygerman','Fredy Mgimba','fullstack','https://www.linkedin.com/in/fredy-german-mgimba-174081146/'),
       ('JohanL01','Johan Liu','engd','https://www.linkedin.com/in/johan-liu-5b8991245/'),
       ('Bhargavvvvvv','Bhargav Joshi','eng','https://www.linkedin.com/in/bhargavvjoshii/'),
       ('SimonProjekt','Simon','engdata',''),
@@ -450,21 +483,24 @@ TEAM=[('jurmy24','Victor Oldensand','lead','https://www.linkedin.com/in/victor-o
       ('MommeAbbas','Mohammed Abbas','eng','https://www.linkedin.com/in/mohammedabbas1/'),
       ('wjunwei2001','Wang Junwei','eng','https://www.linkedin.com/in/wang-junwei/'),
       ('Silvia-00','Silvia Mosca','engaudio','https://www.linkedin.com/in/silvia-mosca-0920112a0/')]
+
+
 GH_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>'
 LI_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zm1.8 13.1H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>'
 def team(t):
     # one row that drifts sideways as a marquee: the list is drawn twice so the loop has no seam; the copy is hidden from screen readers and the keyboard
-    def items(copy):
+    def items(copy,people=None):
         tab=' tabindex="-1"' if copy else ''
-        return ''.join(f'''<li{' aria-hidden="true"' if copy else ''}><img class="tm__p" src="assets/media/team-{u.lower()}.jpg" width="240" height="240" alt="" loading="lazy"><h3 class="tm__n">{n}</h3><p class="tm__r">{t['team_r'][r]}</p><p class="tm__l"><a href="https://github.com/{u}" {EXT}{tab} aria-label="{t['team_gh']} {n}">{GH_ICON}</a>{f'<a href="{l}" {EXT}{tab} aria-label="{t["team_li"]} {n}">{LI_ICON}</a>' if l else ''}</p></li>''' for u,n,r,l in TEAM)
-    # phones show the team as a still grid: five people, then a sixth tile that reveals the rest (hidden on wider screens)
-    allp=items(False); cut=[m.end() for m in __import__('re').finditer('</li>',allp)][4]
-    first,rest=allp[:cut],allp[cut:]
-    more=f'<li class="tm__more"><button type="button" aria-expanded="false"><span class="tm__plus">+{len(TEAM)-5}</span><span class="tm__n">{t["team_all"]}</span></button></li>'
+        return ''.join(f'''<li{' aria-hidden="true"' if copy else ''}><img class="tm__p" src="assets/media/team-{u.lower()}.jpg" width="240" height="240" alt="" loading="lazy"><h3 class="tm__n">{n}</h3><p class="tm__r">{t['team_r'][r]}</p><p class="tm__l"><a href="https://github.com/{u}" {EXT}{tab} aria-label="{t['team_gh']} {n}">{GH_ICON}</a>{f'<a href="{l}" {EXT}{tab} aria-label="{t["team_li"]} {n}">{LI_ICON}</a>' if l else ''}</p></li>''' for u,n,r,l in (people or TEAM))
+    # the first nine people drift past as a marquee (drawn twice so the loop has no seam; the copy is hidden from screen
+    # readers and the keyboard). "Show more" swaps in a track of the whole team, "Show less" swaps back.
+    lead=TEAM[:9]
     return f'''
 <section class="team" id="team" data-ch="4">
-  <h2 class="credits__t" data-reveal>{t['team_t']}</h2>
-  <div class="tm-run" data-reveal><ul class="tm">{first}{more}{rest}{items(True)}</ul></div>
+  <div class="tm-h"><h2 class="credits__t" data-reveal>{t['team_t']}</h2><div class="tm-x"><button class="tm-x__b" type="button" aria-expanded="false" aria-controls="tm-main tm-all" data-more="{t['team_all']}" data-less="{t['team_less']}" data-count="+{len(TEAM)-9}"><span class="tm-x__c">+{len(TEAM)-9}</span> <span class="tm-x__l">{t['team_all']}</span></button></div></div>
+  <div class="tm-run tm-run--main" id="tm-main" data-reveal><ul class="tm">{items(False,lead)}{items(True,lead)}</ul></div>
+  <div class="tm-run tm-run--all" id="tm-all" hidden><ul class="tm">{items(False)}{items(True)}</ul></div>
+
 </section>'''
 
 def faq(t):
@@ -487,18 +523,19 @@ def support(t):
     f=t['sup']
     return f'''
 <section class="sup" id="support" data-ch="5">
-  <form class="sup__f" data-to="{SUPPORT_TO}" data-subject="{f['subject']}" data-reveal>
+  <form class="sup__f" data-school="{f['school_msg']}" data-to="{SUPPORT_TO}" data-subject="{f['subject']}" data-reveal>
     <label class="sup__l" for="sup-e">{f['email']}</label>
-    <input class="sup__i" id="sup-e" name="email" type="email" autocomplete="email" required>
+    <input class="sup__i" id="sup-e" name="email" type="email" autocomplete="email" placeholder="{f['email_ex']}" required>
+    <fieldset class="sup__k"><legend class="sup__l">{f['kind']}</legend><div class="sup__ks">{''.join(f'<label class="sup__o"><input type="checkbox" name="kind" value="{n}">{SUP_ICONS[i]}<span><b>{n}</b>{d}</span></label>' for i,(n,d) in enumerate(f['kinds']))}</div></fieldset>
     <label class="sup__l" for="sup-m">{f['msg']}</label>
-    <textarea class="sup__i sup__m" id="sup-m" name="message" rows="5" required></textarea>
+    <textarea class="sup__i sup__m" id="sup-m" name="message" rows="5" placeholder="{f['msg_ex']}" required></textarea>
     <div class="sup__go"><button class="btn btn--primary" type="submit">{f['send']}</button><p class="sup__n">{f['note']}</p></div>
   </form>
 </section>'''
 
 def footer(t):
     o_href,o_lang,o_name=t['other']
-    joins=''.join(f'<li><p class="label">{k}</p><a href="{u}" {EXT}>{a}</a><p class="foot__p">{p}</p>{x}</li>' for k,a,u,p,x in t['joins'])
+    joins=''.join(f'<li><p class="label">{k}</p><a href="{u}" {"data-fill=school" if u=="#support" else EXT}>{a}</a><p class="foot__p">{p}</p>{x}</li>' for k,a,u,p,x in t['joins'])
     return f'''
 <footer class="foot" id="join" data-ch="5" data-tone="dark" data-ts="bottom 104%" data-te="bottom top">
   <div class="foot__top">

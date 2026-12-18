@@ -827,11 +827,20 @@ html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
 /* support form, under the closing quote */
 .sup{padding:0 var(--pad) var(--s9)}
 .sup__f{display:flex;flex-direction:column}
-/* wide screens: the quote on the left, the form across the right half */
+/* wide screens: the heading at the top left, the form across the right half, the form starting below the heading */
 @media (min-width:901px){
-  .qs{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:var(--s7);padding:0 var(--pad)}
-  .qs>.quote,.qs>.sup{padding-left:0;padding-right:0}
-  .qs>.sup{padding-top:var(--s9)}
+  .qs{display:grid;grid-template-columns:1fr 1fr;align-items:start;column-gap:var(--s7);padding:var(--s9) var(--pad)}
+  .qs>.quote,.qs>.sup{padding:0}
+  .qs>.quote{min-height:0;display:block;grid-column:1;grid-row:1}   /* heading at the top left */
+  .qs>.sup{grid-column:1 / span 2;grid-row:2;margin-top:var(--s5)}   /* the form starts under the heading, from the left edge */
+  /* the form in two columns: partner types on the left; email, message and Send on the right */
+  .sup__f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s7);align-items:start}
+  .sup__f>.sup__k{grid-column:1;grid-row:1 / span 5}
+  .sup__f>[for=sup-e]{grid-column:2;grid-row:1}
+  .sup__f>#sup-e{grid-column:2;grid-row:2}
+  .sup__f>[for=sup-m]{grid-column:2;grid-row:3}
+  .sup__f>#sup-m{grid-column:2;grid-row:4}
+  .sup__f>.sup__go{grid-column:2;grid-row:5}
 }
 .sup__l{margin-top:var(--s4);margin-bottom:var(--s2);font-size:15px;font-weight:600;color:var(--pencil)}
 .sup__l:first-child{margin-top:0}
@@ -840,3 +849,164 @@ html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
 .sup__m{resize:vertical;min-height:132px}
 .sup__go{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s4)}
 .sup__n{font-size:14px;color:color-mix(in srgb,var(--pencil) 85%,transparent);max-width:28em}
+
+/* ---------- conditions section, from prototype v2 (proto/conditions_v2.py): 12-column layout, right-side footer with its transition, the bubblegum tracker ---------- */
+
+/* bubblegum indicator: the five marks become an even, quiet track; the active step is a drop (b.ib) drawn by script */
+@media (min-width:861px){
+  .cn__ind i,.cn__ind i.on{width:20px;background:var(--pencil);opacity:.18}
+  .cn__ind i.done{opacity:.35}
+  .cn__ind{padding:14px 10px;margin:-14px -10px;cursor:grab;touch-action:none;pointer-events:auto;z-index:5}
+  .cn__ind.drag{cursor:grabbing}
+  .cn__ind i{transition:opacity var(--d-base) var(--ease)}
+  .cn__ind:hover i,.cn__ind:focus-visible i,.cn__ind.drag i{opacity:.4}
+  .cn__ind:focus-visible{outline:2px solid var(--evergreen);outline-offset:2px;border-radius:var(--r-control)}
+  .ib{position:absolute;left:0;top:50%;width:28px;height:6px;border-radius:999px;background:var(--acacia);pointer-events:none;will-change:transform,width,height}
+}
+
+/* the section on the 12-column grid (desktop; phones stack as before): text cols 1-5, the right side cols 7-12,
+   and each infographic starts at the left edge of col 7 and fills to col 12. The map keeps its own size and place. */
+@media (min-width:861px){
+  .cn__g{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s4);row-gap:0}
+  .cn__l{grid-column:1/6}
+  .cn__r{grid-column:7/13}
+  .cn__r>.ch{justify-self:start;width:100%;transform-origin:0 0}
+}
+
+/* right-side footer: each chart's caption and Twiga note sit together in cols 7-12, starting on the first 8px line
+   below the problem sentences on the left (set by script as --fy), so all five footers share one level */
+@media (min-width:861px){
+  .cn__r>.ch{position:relative}
+  .ch__ft{position:absolute;left:0;right:0;top:var(--fy,auto);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s4);align-items:start}
+  .ch__ft>*{position:relative;margin:0;padding-top:var(--s3)}
+  .ch__ft>*:only-child{grid-column:1/-1}   /* a caption on its own takes the full width */
+
+  /* footer transition: on arrival the hairline draws left to right, then the text rises 8px into place, the second
+     note a beat after the first; on leaving everything fades out quickly with no delay. Opacity and transform only. */
+  .ch__ft>*::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule);transform-origin:left;transform:scaleX(0);transition:transform .15s var(--ease)}
+  .ch__ft>*>*,.ch__ft .ch__c,.ch__ft .ch__tw{transition:opacity .15s var(--ease),transform .15s var(--ease)}
+  .ch:not(.on) .ch__ft .ch__c,.ch:not(.on) .ch__ft .ch__tw{opacity:0;transform:translateY(8px)}
+  .ch.on .ch__ft>*::before{transform:scaleX(1);transition:transform .7s var(--ease) .5s}
+  .ch.on .ch__ft .ch__c,.ch.on .ch__ft .ch__tw{opacity:1;transform:none;transition:opacity .6s var(--ease) .8s,transform .6s var(--ease) .8s}
+  .ch.on .ch__ft>*+*::before{transition-delay:.62s}
+  .ch.on .ch__ft>*+*{transition-delay:.95s}
+}
+@media (min-width:861px) and (prefers-reduced-motion:reduce){
+  .ch__ft>*::before{transform:none!important;transition:none!important}
+  .ch__ft .ch__c,.ch__ft .ch__tw{transition:opacity .2s linear!important;transform:none!important}
+}
+html.rm .ch__ft>*::before{transform:none!important;transition:none!important}
+html.rm .ch__ft .ch__c,html.rm .ch__ft .ch__tw{transform:none!important}
+@media (min-width:861px){
+  .ch__ft .ch__tw{border-left:0;padding-left:0;font-size:15px}
+  .ch__ft .ch__c{max-width:none}
+}
+
+
+/* chapter rail: the same bubblegum drop as the conditions tracker, vertical. The dots stay even; the active chapter is an
+   acacia drop (b.rb) drawn by script that stretches toward the next chapter and springs onto it; it can be dragged */
+.rail>a.on i{height:4px;width:4px}
+.rb{position:absolute;left:50%;top:0;width:4px;height:16px;margin-left:-2px;border-radius:999px;background:var(--acacia);pointer-events:none;will-change:transform,width,height}
+.rail.drag,.rail.drag *{cursor:grabbing}
+/* rail pill: on hover (and while dragging) a pill appears behind the dots only, coloured like the navbar capsule:
+   sky over light sections, evergreen over dark ones */
+.rail{--cap:var(--sky)}
+html.tone-dark .rail{--cap:var(--evergreen)}
+.rail::after{content:"";position:absolute;left:-4px;right:-4px;top:-10px;bottom:-10px;z-index:-1;border-radius:999px;background:var(--cap);opacity:0;transition:opacity var(--d-base) var(--ease),background-color var(--d-slow) var(--ease);pointer-events:none}
+.rail:hover::after,.rail.drag::after,.rail:focus-within::after{opacity:1}
+/* rail dots: round, and driven by the drop's script (it sets their scale and opacity every frame) */
+.rail i{border-radius:50%;transition:none;will-change:transform,opacity}
+.rb{will-change:transform}
+.rail i,.rail>a.on i{width:5px;height:5px;border-radius:50%}   /* dots are circles */
+/* rail v2: the dots themselves are the indicator (script sets size, offset and colour every frame); no separate drop */
+.rb{display:none}
+.rail i,.rail>a.on i{border-radius:999px;transition:none;will-change:transform,width,height}
+.rail i{position:relative}
+.rail i::after{content:"";position:absolute;left:50%;top:var(--ht,auto);bottom:var(--hb,auto);width:calc(100% + var(--h,0px));height:calc(100% * 0 + var(--h,0px) + 4px);transform:translateX(-50%);border-radius:50%;background:inherit;opacity:min(1,calc(var(--h,0px) / 1px))}
+.rail i::after{display:none}
+
+/* support form, Swiss: fields are bare lines on the page, labels bold, the button a solid evergreen block with an arrow */
+.sup__l{margin-top:var(--s6);margin-bottom:0;font-size:16px;font-weight:600}
+.sup__i{background:transparent;border:0;border-bottom:1px solid var(--pencil);border-radius:0;padding:var(--s3) 0;outline:0}
+.sup__i:focus{outline:0;background:transparent;border-bottom:2px solid var(--evergreen);padding-bottom:calc(var(--s3) - 1px)}
+.sup__m{min-height:140px;resize:vertical}
+.sup__go{margin-top:var(--s5);gap:var(--s5);flex-wrap:nowrap}
+.sup__go .btn{border-radius:0;padding:18px 30px;font-size:18px;font-weight:600;background:var(--evergreen);color:var(--sky);gap:12px}
+.sup__go .btn::after{content:"\2192";font-size:20px;transition:transform var(--d-base) var(--ease)}
+.sup__go .btn:hover::after{transform:translateX(4px)}
+.sup__n{max-width:22em}
+/* partner types: a two-column list of choices on hairlines; the chosen one is marked with an evergreen bar */
+.sup__k{border:0;padding:0;margin:0;min-width:0}
+.sup__k .sup__l{padding:0;display:block;margin-bottom:var(--s3)}
+.sup__ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s4)}
+.sup__o{position:relative;display:block;padding:var(--s3) 0 var(--s3) var(--s4);border-top:1px solid var(--line);cursor:pointer}
+.sup__o input{position:absolute;opacity:0;pointer-events:none}
+.sup__o span{display:block;font-size:14px;line-height:1.4;color:color-mix(in srgb,var(--pencil) 85%,transparent)}
+.sup__o b{display:block;font-size:15px;font-weight:600;color:var(--pencil)}
+.sup__o::before{content:"";position:absolute;left:0;top:calc(var(--s3) + 4px);width:10px;height:10px;border-radius:50%;border:1px solid var(--pencil)}
+.sup__o:has(input:checked)::before{background:var(--evergreen);border-color:var(--evergreen)}
+.sup__o:has(input:focus-visible){outline:2px solid var(--evergreen);outline-offset:2px}
+@media (max-width:600px){.sup__ks{grid-template-columns:1fr}}
+/* partner icons: a line icon beside each choice; the chosen one's icon turns evergreen */
+.sup__o{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:var(--s3);align-items:start}
+.sup__ic{width:24px;height:24px;color:color-mix(in srgb,var(--pencil) 70%,transparent);transition:color var(--d-base) var(--ease)}
+.sup__o:hover .sup__ic,.sup__o:has(input:checked) .sup__ic{color:var(--evergreen)}
+/* the icon is the choice marker: no separate dot. Chosen, the icon sits in a filled evergreen circle and turns sky */
+.sup__o{padding-left:0;grid-template-columns:36px minmax(0,1fr)}
+.sup__o::before{display:none}
+.sup__ic{width:36px;height:36px;padding:7px;border-radius:50%;box-sizing:border-box;margin-top:-6px;transition:color var(--d-base) var(--ease),background-color var(--d-base) var(--ease)}
+.sup__o:hover .sup__ic{background:color-mix(in srgb,var(--evergreen) 8%,transparent)}
+.sup__o:has(input:checked) .sup__ic{background:var(--evergreen);color:var(--sky)}
+/* larger partner icons */
+.sup__o{grid-template-columns:48px minmax(0,1fr);column-gap:var(--s4)}
+.sup__ic{width:48px;height:48px;padding:10px;margin-top:-8px}
+/* partner icon squash and stretch: on select the circle lands like a drop (squash wide, stretch tall, settle);
+   on deselect it gives a small reverse squash as the fill drains. Volume is kept: one axis grows as the other shrinks */
+@keyframes sup-pop{0%{transform:scale(.7,.7)}35%{transform:scale(1.18,.84)}60%{transform:scale(.9,1.1)}80%{transform:scale(1.04,.96)}100%{transform:scale(1,1)}}
+@keyframes sup-drop{0%{transform:scale(1,1)}40%{transform:scale(.88,1.12)}70%{transform:scale(1.05,.95)}100%{transform:scale(1,1)}}
+.sup__ic.pop{animation:sup-pop .52s cubic-bezier(.3,.7,.4,1)}
+.sup__ic.drop{animation:sup-drop .4s var(--ease)}
+.sup__o:active .sup__ic{transform:scale(.92,.92);transition:transform .1s var(--ease)}   /* the press squashes it slightly first */
+@media (prefers-reduced-motion:reduce){.sup__ic.pop,.sup__ic.drop{animation:none}}
+/* example text in the empty fields: quiet, so it reads as a suggestion, not an answer */
+.sup__i::placeholder{color:color-mix(in srgb,var(--pencil) 45%,transparent);opacity:1;line-height:1.55}
+/* Send sits at the right edge of the form, the note before it on the left */
+.sup__go{justify-content:space-between}
+.sup__go .btn{order:2;flex:none}
+.sup__go .btn{background:var(--acacia);color:var(--evergreen);border-color:var(--acacia)}   /* acacia Send, evergreen text */
+.sup__go .btn:hover{background:color-mix(in srgb,var(--acacia) 88%,var(--evergreen))}
+
+/* team: the first eight drift past as a marquee (styles above); "Show more" opens the rest as a still grid below it */
+.tm-x{display:flex;justify-content:center;margin-top:var(--s5)}
+.tm-x__b{font:600 15px/1 var(--font);color:var(--evergreen);background:none;border:1px solid var(--evergreen);border-radius:999px;padding:12px 22px;cursor:pointer;transition:background-color var(--d-base) var(--ease),color var(--d-base) var(--ease)}
+.tm-x__b:hover{background:var(--evergreen);color:var(--sky)}
+.tm-x__b span{opacity:.6;margin-right:4px}
+.tm.tm-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:var(--s5) var(--s4);width:auto;margin-top:var(--s6);transform:none}
+.tm.tm-all[hidden]{display:none}
+.tm-all li{margin:0;padding:0;display:flex}
+.tm-all .tm__l{opacity:1;transform:none}
+@media (max-width:760px){   /* phones: the eight in a still grid (no marquee), the rest under Show more */
+  .tm-run .tm li:nth-child(-n+9):not([aria-hidden]){display:flex}
+  .tm.tm-all{grid-template-columns:repeat(3,1fr);gap:var(--s5) var(--s2)}
+  .tm-all li{display:flex!important}
+}
+.tm-x[hidden]{display:none}
+/* team fits the page: no marquee, the main track stands still and centred, with their links showing */
+.tm-run.is-still{-webkit-mask-image:none;mask-image:none}
+.tm-run.is-still .tm{margin:0 auto}
+.tm-run.is-still .tm li[aria-hidden]{display:none}
+.tm-run.is-still .tm__l{opacity:1;transform:none}
+.tm-run[hidden]{display:none}
+.tm-x__c:empty{display:none}
+@media (max-width:760px){.tm-run--all .tm li:not([aria-hidden]){display:flex}}   /* phones: everyone shows in the still grid */
+/* team head: the heading on the left, Show more at the far right on the same line, appearing while the pointer is over the team */
+.tm-h{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:0 var(--pad)}
+.tm-h .credits__t{text-align:left;margin-left:0;margin-right:0}
+.tm-h .tm-x{margin:0;opacity:0;transform:translateX(6px);transition:opacity var(--d-base) var(--ease),transform var(--d-base) var(--ease)}
+.team:hover .tm-x,.tm-x:focus-within{opacity:1;transform:none}
+@media (hover:none){.tm-h .tm-x{opacity:1;transform:none}}   /* touch screens have no hover: always show it */
+.tm-h{padding:0;margin-bottom:0}   /* the photos' own 44px headroom (for the hover enlarge) is the gap */
+.tm-h .credits__t{margin-bottom:0}
+/* Show more waits: it appears only after the pointer has stayed on the team for 6 seconds, and leaves at once */
+.team:hover .tm-x{transition-delay:6s}
+.tm-x:focus-within{transition-delay:0s}

@@ -850,14 +850,14 @@ fonts.then(function(){
    Phones get a still grid instead (see the CSS).
    Squash and stretch: photos stretch along the acceleration (at most 3%, area kept) and settle once speed is steady.
    Positions are measured once (and on resize), never read during a frame. */
-(function(){
-  var run=document.querySelector('.tm-run'), ul=run&&run.querySelector('.tm');
+function tmTrack(run){
+  var ul=run&&run.querySelector('.tm');
   if(!ul) return;
-  // phones: a still grid; "See all" reveals the rest of the team
-  var more=ul.querySelector('.tm__more button');
-  if(more) more.addEventListener('click',function(){ run.classList.add('is-all'); more.setAttribute('aria-expanded','true');
-    var next=ul.children[6]; var a=next&&next.querySelector('a'); if(a) a.focus({preventScroll:true}) });
   if(matchMedia('(max-width:760px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // if the main track fits across the page, hold them still and centred; the marquee only plays when they overflow
+  var one=[].slice.call(ul.children).filter(function(li){return !li.hasAttribute('aria-hidden')}),
+      wOne=one.reduce(function(w,li){var cs=getComputedStyle(li);return w+li.offsetWidth+parseFloat(cs.marginRight)},0);
+  if(wOne<=run.clientWidth){run.classList.add('is-still');return}
   var CRUISE=-44, WIND=14, items=[].slice.call(ul.children).filter(function(li){return !li.classList.contains('tm__more')}), imgs=items.map(function(li){return li.querySelector('.tm__p')});
   var cx=[], half=0, W=0, slot=1, ks=items.map(function(){return 1});
   function measure(){ cx=items.map(function(li){return li.offsetLeft+li.offsetWidth/2}); half=ul.scrollWidth/2; W=run.clientWidth; slot=(cx[1]-cx[0])||1 }
@@ -908,6 +908,20 @@ fonts.then(function(){
   run.addEventListener('pointerleave',function(){ run.classList.remove('is-boost'); release() });
   run.addEventListener('focusin',hold);
   run.addEventListener('focusout',function(ev){ if(!run.contains(ev.relatedTarget)) release() });
+}
+/* two tracks: the main team, and everyone. "Show more" swaps to everyone (which plays as a marquee), "Show less" swaps back.
+   Each track sets itself up the first time it is shown, so it can measure whether it fits. */
+(function(){
+  var main=document.querySelector('.tm-run--main'),all=document.querySelector('.tm-run--all'),b=document.querySelector('.tm-x__b');
+  if(!main) return; tmTrack(main);
+  if(!all||!b) return; var ready=false;
+  b.addEventListener('click',function(){
+    var open=b.getAttribute('aria-expanded')!=='true';
+    main.hidden=open; all.hidden=!open; b.setAttribute('aria-expanded',String(open));
+    b.querySelector('.tm-x__l').textContent=open?b.dataset.less:b.dataset.more;
+    b.querySelector('.tm-x__c').textContent=open?'':b.dataset.count;
+    if(open&&!ready){ready=true;tmTrack(all)}
+  });
 })();
 
 /* support form: no server; sending opens the visitor's email app, addressed to the team, with their message and email filled in */
@@ -915,7 +929,182 @@ fonts.then(function(){
   var f=document.querySelector('.sup__f'); if(!f) return;
   f.addEventListener('submit',function(e){
     e.preventDefault(); if(!f.reportValidity()) return;
-    var from=f.email.value.trim(), msg=f.message.value.trim();
-    location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent(f.dataset.subject)+'&body='+encodeURIComponent(msg+'\n\n'+from);
+    var from=f.email.value.trim(), msg=f.message.value.trim(), k=Array.prototype.map.call(f.querySelectorAll('input[name=kind]:checked'),function(i){return i.value}).join(', ');
+    location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent(f.dataset.subject+(k?': '+k:''))+'&body='+encodeURIComponent(msg+'\n\n'+from);
+  });
+})();
+
+/* ---------- conditions section, from prototype v2 (proto/conditions_v2.py): right-side footer, the bubblegum tracker (springs, drag, click, keys) and resistive wheel scroll ---------- */
+
+(function(){ // bubblegum indicator + resistive scroll (desktop)
+ if(!matchMedia('(min-width:861px)').matches)return;
+ const ind=document.getElementById('cn-ind'),cl=document.getElementById('cn-cl'),sec=document.getElementById('ch02'),stage=document.getElementById('cn-stage');
+ if(!ind||!cl)return;
+ const marks=[...ind.querySelectorAll('i')],sts=[...document.querySelectorAll('.cn__st')];
+ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('rm');
+ const B=28,BH=6;                                   // the drop at rest: 28 x 6
+ const blob=document.createElement('b');blob.className='ib';ind.appendChild(blob);
+ const active=()=>marks.findIndex(m=>m.classList.contains('on'));   // 0-based, -1 on the map
+ const cx=i=>{const m=marks[i],r=ind.getBoundingClientRect(),q=m.getBoundingClientRect();return q.left-r.left+q.width/2};
+ // continuous position along the steps, the same lines the site's script uses (1..5)
+ const pos=()=>{const start=cl.getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle(sec).getPropertyValue('--lift')||0),step=sts[0].offsetHeight;return (scrollY-(start+innerHeight*.06))/step+1};
+ let dropping=null,last=-2,changed=0,py=scrollY,sd=1;
+ const set=(left,w,h,o)=>{blob.style.width=w+'px';blob.style.height=h+'px';blob.style.transform=`translate(${left}px,${-h/2}px)`;blob.style.opacity=o};
+ const rest=k=>{if(k<0){set(cx(0)-B/2,B,BH,0);return}set(cx(k)-B/2,B,BH,1)};
+ // full navigation on the tracker: drag the drop to any condition, click a mark, or use the arrow keys
+ let drag=null;
+ const goTo=i=>{const start=cl.getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle(sec).getPropertyValue('--lift')||0),st=sts[0].offsetHeight;
+  scrollTo({top:start+innerHeight*.06+(i-1)*st+st*.42,behavior:RM?'auto':'smooth'})};          // lands mid-step, where the drop rests
+ const near=x=>{let b=0,bd=1e9;marks.forEach((m,i)=>{const d=Math.abs(cx(i)-x);if(d<bd){bd=d;b=i}});return b};
+ const lx=e=>e.clientX-ind.getBoundingClientRect().left;
+ ind.setAttribute('role','slider');ind.tabIndex=0;ind.setAttribute('aria-label','Conditions');ind.setAttribute('aria-valuemin',1);ind.setAttribute('aria-valuemax',marks.length);
+ ind.addEventListener('pointerdown',e=>{e.preventDefault();ind.setPointerCapture(e.pointerId);drag={x:lx(e),x0:lx(e),dir:0};ind.classList.add('drag')});
+ ind.addEventListener('pointermove',e=>{if(!drag)return;const x=lx(e);drag.dir=Math.sign(x-drag.x)||drag.dir;drag.x=x});
+ const end=e=>{if(!drag)return;const i=near(drag.x);drag=null;ind.classList.remove('drag');goTo(i+1)};
+ ind.addEventListener('pointerup',end);ind.addEventListener('pointercancel',end);
+ ind.addEventListener('keydown',e=>{const k=Math.max(0,active());if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();goTo(Math.min(marks.length,k+2))}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();goTo(Math.max(1,k))}});
+ // spring physics: each edge of the drop chases its target on its own spring. The edge leading the move is stiff and
+ // quick, the trailing edge softer, so it lags (the gum stretches), then overshoots (the squash) and settles (the bounce).
+ // Height always follows width so the drop keeps its volume: long means thin, short means fat.
+ const S={L:{x:0,v:0},R:{x:0,v:0}};let init=false,lead=1;
+ const FAST={k:520,c:24},SOFT={k:210,c:11};
+ const step=(s,t,p,dt)=>{const a=-p.k*(s.x-t)-p.c*s.v;s.v+=a*dt;s.x+=s.v*dt};
+ let prevT=performance.now();
+ const frame=()=>{
+  const now=performance.now(),dt=Math.min(.032,(now-prevT)/1000);prevT=now;
+  const k=active();
+  if(k!==last){if(last>=0&&k>=0)lead=Math.sign(k-last);last=k;changed=now}
+  if(k<0){blob.style.opacity=0;init=false;return}
+  const c=cx(k);let tL=c-B/2,tR=c+B/2;
+  if(!RM){
+   if(scrollY!==py){sd=Math.sign(scrollY-py);py=scrollY}
+   const u=pos()-(k+1),d=sd>0&&u>.5?(u-.5)/.5:sd<0&&u<.35?-(.35-u)/.35:0,n=k+Math.sign(d);
+   if(d&&n>=0&&n<marks.length){const m=Math.min(1,Math.abs(d)),e=m*m*(3-2*m),reach=e*Math.abs(cx(n)-c)*.7;
+    if(d>0){tR+=reach;lead=1}else{tL-=reach;lead=-1}}
+  }
+  if(drag){const c2=Math.max(cx(0),Math.min(cx(marks.length-1),drag.x));tL=c2-B/2;tR=c2+B/2;if(drag.dir)lead=drag.dir}   // the drop follows the pointer
+  ind.setAttribute('aria-valuenow',k+1);
+  if(!init||RM){S.L.x=tL;S.R.x=tR;S.L.v=S.R.v=0;init=true}
+  else{const sub=4;for(let i=0;i<sub;i++){step(S.L,tL,lead<0?FAST:SOFT,dt/sub);step(S.R,tR,lead>0?FAST:SOFT,dt/sub)}}
+  const w=Math.max(10,S.R.x-S.L.x),h=Math.max(2.5,Math.min(BH*1.6,BH*Math.sqrt(B/w)));
+  blob.style.opacity=1;blob.style.width=w+'px';blob.style.height=h+'px';blob.style.transform=`translate(${S.L.x}px,${-h/2}px)`;
+ };
+ const tick=()=>{frame();requestAnimationFrame(tick)};requestAnimationFrame(tick);
+
+ // resistive scroll: right after a step changes, wheel scrolling inside the pinned section is damped, easing back to normal
+ // over 0.7s, so a fast flick lands on the next condition instead of skipping it
+ addEventListener('wheel',e=>{
+  if(e.ctrlKey)return;
+  const t=stage.getBoundingClientRect().top;if(Math.abs(t)>2)return;          // only while the section is pinned
+  const since=performance.now()-changed;if(since>700)return;
+  const f=Math.max(.15,Math.min(1,since/700))**1.5;
+  e.preventDefault();
+  const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
+  scrollBy(0,dy*f);
+ },{passive:false});
+})();
+
+(function(){ // right-side footer below the sentences' level
+ if(!matchMedia('(min-width:861px)').matches)return;
+ const figs=[...document.querySelectorAll('#cn-stage > figure.ch')];
+ figs.forEach(f=>{const ft=document.createElement('div');ft.className='ch__ft';f.querySelectorAll(':scope > .ch__c, :scope > .ch__tw').forEach(e=>ft.appendChild(e));f.appendChild(ft)});
+ const place=()=>{
+  const pts=[...document.querySelectorAll('.cn__pt')];if(!pts.length)return;
+  const r=document.getElementById('cn-stage').getBoundingClientRect();
+  const bottom=Math.max(...pts.map(p=>p.getBoundingClientRect().bottom))-r.top;   // the stage is pinned, so this holds while it is
+  const fy=Math.ceil((bottom+24)/8)*8;
+  figs.forEach(f=>{const t=f.offsetTop;f.style.setProperty('--fy',(fy-t)+'px')});
+ };
+ const run=()=>{const st=document.getElementById('cn-stage'),top=st.getBoundingClientRect().top;if(Math.abs(top)<2)place()};
+ addEventListener('scroll',run,{passive:true});addEventListener('resize',()=>requestAnimationFrame(run));run();
+})();
+
+
+/* ---------- chapter rail: the power passes between dots. No separate drop: the dot that holds the power IS the indicator,
+   a gold pill. Scrolling toward the next chapter stretches it toward that dot (which leans in, anticipating); past halfway
+   the power jumps, the new dot springs up into the pill with a small overshoot, the old one springs back to a circle.
+   Every dot runs its own springs, so nothing can fall out of step. Drag moves the power with the pointer. ---------- */
+(function(){
+ const rail=document.querySelector('.rail');if(!rail)return;
+ const as=[...rail.querySelectorAll(':scope > a')],dots=as.map(a=>a.firstElementChild);if(!dots.length)return;
+ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const D=5,PL=16,PW=6;                                   // a dot at rest; the pill
+ const st=dots.map(()=>({L:{x:D,v:0},W:{x:D,v:0},O:{x:0,v:0},G:{x:0,v:0}}));
+ const GAIN={k:420,c:17},LOSE={k:260,c:15},COL={k:120,c:20};
+ const sp=(s,t,p,dt)=>{s.v+=(-p.k*(s.x-t)-p.c*s.v)*dt;s.x+=s.v*dt};
+ const cy=i=>{const a=as[i];return a.offsetTop+a.offsetHeight/2};
+ const starts=()=>as.map((_,i)=>{const e=document.querySelector(`[data-ch="${i+1}"]`);return e?e.getBoundingClientRect().top+scrollY:Infinity});
+ let P=0,sP=null,drag=null,py=scrollY,sd=1,prev=performance.now(),init=false;
+ const target=()=>{                                       // the power's continuous position along the rail (0..4)
+  if(drag){const y=drag.y;let i=0;while(i<as.length-1&&y>cy(i+1))i++;if(i>=as.length-1)return as.length-1;const f=(y-cy(i))/(cy(i+1)-cy(i));return i+Math.max(0,Math.min(1,f))}
+  const k=Math.max(0,as.findIndex(a=>a.classList.contains('on')));
+  if(scrollY!==py){sd=Math.sign(scrollY-py);py=scrollY}
+  const s=starts(),mid=scrollY+innerHeight/2,a=s[k],b=s[k+1],f=b<Infinity?(mid-a)/(b-a):0;
+  if(sd>0&&f>.55&&k<as.length-1)return k+Math.min(.49,(f-.55)/.45*.49);   // leaning forward, short of the hand-over
+  if(sd<0&&f<.3&&k>0)return k-Math.min(.49,(.3-f)/.3*.49);
+  return k;
+ };
+ const frame=()=>{
+  const now=performance.now(),dt=Math.min(.032,(now-prev)/1000);prev=now;
+  const t=target();sP=sP===null||RM?t:sP+(t-sP)*(1-Math.exp(-dt*(drag?28:12)));P=sP;
+  const own=Math.round(P),lean=P-own,n=own+Math.sign(lean),e=Math.min(1,Math.abs(lean)/.49),ee=e*e*(3-2*e);
+  dots.forEach((d,i)=>{
+   const gap=i===own&&n!==own&&n>=0&&n<as.length?Math.abs(cy(n)-cy(own)):0;
+   let L=D,W=D,O=0,G=0,p=LOSE;
+   if(i===own){p=GAIN;G=1;W=PW;L=PL+ee*gap*.75;O=Math.sign(lean)*ee*gap*.375;W=Math.max(4,PW*Math.sqrt(PL/L))}   // stretches toward the next dot, thinning
+   else if(i===n){L=D+ee*5;W=D-ee;G=ee*.45;O=-Math.sign(lean)*ee*2}                                                // the next dot leans in
+   const s=st[i];
+   if(!init||RM){s.L.x=L;s.W.x=W;s.O.x=O;s.G.x=G;s.L.v=s.W.v=s.O.v=s.G.v=0}
+   else for(let j=0;j<4;j++){sp(s.L,L,p,dt/4);sp(s.W,W,p,dt/4);sp(s.O,O,p,dt/4);sp(s.G,G,COL,dt/4)}
+   const g=Math.max(0,Math.min(1,s.G.x));
+   d.style.width=Math.max(2,s.W.x).toFixed(2)+'px';d.style.height=Math.max(2,s.L.x).toFixed(2)+'px';
+   d.style.transform=`translate3d(0,${s.O.x.toFixed(2)}px,0)`;
+   d.style.background=`color-mix(in srgb,var(--acacia) ${(g*100).toFixed(1)}%,currentColor)`;
+   d.style.opacity=(.35+g*.65).toFixed(3);
+   // the water-drop head: as the pill leans, its leading end swells into a round head, then shrinks back as it lands
+   const q=i===own&&!RM?ee:0;   // a teardrop, not a knob: the leading end swells and rounds, the trailing end tapers
+   const lead=(50-q*22).toFixed(1)+'%',tail=(50+q*22).toFixed(1)+'%';
+   d.style.borderRadius=lean>0?`50% 50% 50% 50% / ${tail} ${tail} ${lead} ${lead}`:lean<0?`50% 50% 50% 50% / ${lead} ${lead} ${tail} ${tail}`:'999px';
+   if(q)d.style.width=(Math.max(2,s.W.x)+q*2).toFixed(2)+'px';
+  });
+  init=true;requestAnimationFrame(frame);
+ };requestAnimationFrame(frame);
+ // drag: a press that moves more than 4px becomes a drag; the power follows the pointer; release scrolls to that chapter
+ let press=null;const ly=e=>e.clientY-rail.getBoundingClientRect().top;
+ rail.addEventListener('pointerdown',e=>{if(e.button)return;press={y:ly(e),id:e.pointerId}});
+ rail.addEventListener('pointermove',e=>{if(!press)return;const y=ly(e);if(!drag&&Math.abs(y-press.y)>4){drag={y};rail.setPointerCapture(press.id);rail.classList.add('drag')}if(drag)drag.y=y});
+ const end=()=>{if(drag){const i=Math.round(target());drag=null;rail.classList.remove('drag');const t=document.querySelector(as[i].getAttribute('href'));if(t)t.scrollIntoView({behavior:RM?'auto':'smooth'});
+   rail.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation()},{capture:true,once:true})}press=null};
+ rail.addEventListener('pointerup',end);rail.addEventListener('pointercancel',end);
+})();
+
+/* partner choices (several allowed): squash and stretch the icon when it is ticked (pop) and unticked (drop) */
+(function(){
+  var f=document.querySelector('.sup__f'); if(!f) return;
+  // several choices allowed; at least one is needed before sending
+  var ks=f.querySelectorAll('input[name=kind]'),need=f.closest('[lang]')&&document.documentElement.lang==='sw'?'Chagua angalau njia moja.':'Choose at least one.';
+  var check=function(){var any=f.querySelector('input[name=kind]:checked');ks[0].setCustomValidity(any?'':need)};check();
+  var play=function(el,c){el.classList.remove('pop','drop');void el.offsetWidth;el.classList.add(c)};
+  f.addEventListener('change',function(e){
+    if(e.target.name!=='kind')return;
+    play(e.target.closest('.sup__o').querySelector('.sup__ic'),e.target.checked?'pop':'drop');check();
+  });
+  f.addEventListener('animationend',function(e){e.target.classList.remove('pop','drop')});
+})();
+
+/* "Bring Twiga to your school" in the footer fills the support form for a school: ticks School partner, starts the
+   message with the details the team needs, scrolls to the form and puts the cursor in the email field, ready to send */
+(function(){
+  var f=document.querySelector('.sup__f'); if(!f) return;
+  document.querySelectorAll('a[data-fill=school]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var box=f.querySelectorAll('input[name=kind]')[2];
+      if(box&&!box.checked){box.checked=true;box.dispatchEvent(new Event('change',{bubbles:true}))}
+      if(!f.message.value.trim())f.message.value=f.dataset.school;
+      f.querySelectorAll('[data-reveal]').forEach(function(el){el.style.opacity=1});
+      f.closest('section').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+      setTimeout(function(){f.email.focus({preventScroll:true})},700);
+    });
   });
 })();
