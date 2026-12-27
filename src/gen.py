@@ -222,7 +222,7 @@ def hero(t):
     <div class="hero__head">
       <h1 class="hero__t" aria-label="{t['hero_aria']}">{lines(t['hero_t'])}</h1>
     </div>
-    <div class="hero__cta"><svg class="hero__line" aria-hidden="true"><path/></svg><a class="btn btn--primary hero__watch" href="#ch03"><span class="hero__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span><span class="hero__wl">{t['watch']}</span></a><a class="btn btn--secondary" href="{WA}" {EXT}>{t['send_hi']}</a></div>
+    <div class="hero__cta"><svg class="hero__line" aria-hidden="true"><path/></svg><a class="btn btn--primary hero__watch" href="#ch03"><span class="hero__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span><span class="hero__wl">{t['watch']}</span></a><a class="btn btn--accent" href="{WA}" {EXT}>{t['send_hi']}</a></div>
     <div class="hero__belief">
       <blockquote class="hero__bq"><p class="hero__bt">&ldquo;{t['belief_t']}&rdquo;</p></blockquote>
     </div>
@@ -307,10 +307,10 @@ def gaps(t):
       (c_bars([(s[0],7,'hi'),(s[1],4),(s[2],2),(s[3],2),(s[4],2)],8,(1,k['one'])), cwb('page 20: lower secondary pupil-textbook ratios, from BEMIS 2021; budget used in FY2021/22', w)),
       (c_timeline([(2009,k['tl'][0],False),(2015,k['tl'][1],True),(2022,k['tl'][2],False)],2006,2025)
         +f'<p class="ch__t" style="margin-top:var(--s6)">{k["t3b"]}</p>'
-        +c_split([(20,'var(--lake)',*k['sp3'][0]),(80,'var(--lake-12)',*k['sp3'][1])]),
+        +c_split([(20,'var(--lake)',*k['sp3'][0]),(80,'var(--ink-30)',*k['sp3'][1])]),
        cwb('pages 15–16 and 22; the training figure is from the Controller and Auditor General, 2021', w)),
       (c_years(k['yrs']), cwb('pages 22–23: the switch from Kiswahili to English, its effect on results, and Standard 7 and Form 2 as exam years; Form 2 results, page 6', w)),
-      (c_split([(37,'var(--lake)','37%',k['sp5'][0]),(63,'var(--lake-12)','63%',k['sp5'][1])]), cwb('page 11: Form 4 national examination (CSEE), 2022', w))]
+      (c_split([(37,'var(--lake)','37%',k['sp5'][0]),(63,'var(--ink-30)','63%',k['sp5'][1])]), cwb('page 11: Form 4 national examination (CSEE), 2022', w))]
     def fig(i,extra=''):
         chart,src=charts[i]
         tw=t['gaps_tw'].get(i)  # what Twiga itself has seen, under the national figure
@@ -414,7 +414,7 @@ def tvoices(t):
 </section>'''
 
 # the film's opening card, drawn sharp: the mark in outline, in our colours: an evergreen ring and giraffe on sky, no filled disc; the size and place of the film's first frame
-FILM_MARK=read(H+'/../shared/logos/twiga-mark.svg').replace('<svg ','<svg class="film__mark" aria-hidden="true" focusable="false" ',1).replace('class="lg-disc"','fill="none" stroke="currentColor" stroke-width="22"').replace('class="lg-ink"','fill="currentColor"')
+FILM_MARK=read(H+'/../shared/logos/twiga-mark.svg').replace('<svg ','<svg class="film__mark" aria-hidden="true" focusable="false" ',1).replace('class="lg-disc"','fill="var(--page)" stroke="var(--ink)" stroke-width="22"').replace('class="lg-ink"','fill="var(--ink)"')
 def film(t):
     f=t['fc']
     data=' '.join(f'data-l-{k}="{v}"' for k,v in f.items())
@@ -560,8 +560,8 @@ DESC={'en':'A free AI teaching assistant on WhatsApp for Tanzania\'s secondary s
 TITLE={'en':'Twiga: AI teaching assistant for Tanzanian teachers, on WhatsApp',
        'sw':'Twiga: msaidizi wa AI kwa walimu wa Tanzania, kwenye WhatsApp'}
 URL={'en':SITE+'/','sw':SITE+'/sw/'}
-OG_ALT='Every teacher deserves a companion. Twiga, a free AI teaching assistant for Tanzania\'s secondary school teachers, on WhatsApp.'
-SKY='#F4F8FB'
+OG_ALT='Twiga, a companion for teachers. WhatsApp +255 743 464 912. Tanzania AI Community.'
+PAGE='#FFFFFF'
 def jsonld(lang):
     org={'@type':'Organization','@id':SITE+'/#org','name':'Twiga','alternateName':['Twiga AI','Twiga Tanzania'],'url':SITE+'/',
          'logo':{'@type':'ImageObject','url':SITE+'/logo.png','width':512,'height':512},'image':SITE+'/og.jpg',
@@ -588,7 +588,7 @@ def head(lang):
 <link rel="alternate" hreflang="en" href="{URL['en']}">
 <link rel="alternate" hreflang="sw" href="{URL['sw']}">
 <link rel="alternate" hreflang="x-default" href="{URL['en']}">
-<meta name="theme-color" content="{SKY}">
+<meta name="theme-color" content="{PAGE}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -652,7 +652,7 @@ root={'robots.txt':f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n',
  'sitemap.xml':'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+''.join(
    f'  <url><loc>{URL[l]}</loc><lastmod>{LASTMOD}</lastmod>'+''.join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{URL[a]}"/>' for a in ('en','sw'))+f'<xhtml:link rel="alternate" hreflang="x-default" href="{URL["en"]}"/></url>\n' for l in ('en','sw'))+
    ''.join(f'  <url><loc>{SITE}{p}</loc></url>\n' for p in ('/gaps/','/sw/gaps/','/guide/teachers','/guide/developers'))+'</urlset>\n',
- 'site.webmanifest':json.dumps({'name':'Twiga','short_name':'Twiga','description':DESC['en'],'start_url':'/','display':'browser','background_color':SKY,'theme_color':SKY,
+ 'site.webmanifest':json.dumps({'name':'Twiga','short_name':'Twiga','description':DESC['en'],'start_url':'/','display':'browser','background_color':PAGE,'theme_color':PAGE,
    'icons':[{'src':'/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'/icon-512.png','sizes':'512x512','type':'image/png'}]},indent=1)+'\n'}
 
 if __name__=='__main__':
